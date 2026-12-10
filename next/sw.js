@@ -1,6 +1,6 @@
 /* RAFIQ by OOS service worker.
    Network first, cache fallback. Bump CACHE on every release. */
-const CACHE = 'rafiq-next-v1';
+const CACHE = 'rafiq-next-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
