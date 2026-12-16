@@ -119,7 +119,7 @@
 </div>
 <script>
 /* fit pages to small screens */
-function fit(){const w=Math.min(1,(innerWidth-16)/794);document.querySelectorAll('.page').forEach(p=>p.style.zoom=w<1?w:'')}
+function fit(){const w=Math.min(1,(document.documentElement.clientWidth-16)/794);document.querySelectorAll('.page').forEach(p=>p.style.zoom=w<1?w:'')}
 addEventListener('resize',fit);fit();
 </script>
 </body>

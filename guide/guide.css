@@ -130,3 +130,4 @@ html[lang=ar] .p3 .oos .full{letter-spacing:.04em}
 /* RTL */
 html[dir=rtl] .p1 .lead,html[dir=rtl] .p1 .qs,html[dir=rtl] .p1 .big{left:auto;right:16mm}
 html[dir=rtl] .p1 .phone{right:auto;left:16mm}
+@media screen and (max-width:600px){.bar{flex-wrap:wrap;gap:6px;padding:8px}.bar a,.bar button{font-size:12px;padding:8px 12px}.pages{gap:4mm;padding:8px 0 24px}}
