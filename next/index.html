@@ -279,7 +279,7 @@ input,textarea,pre,.prompt{-webkit-user-select:text;user-select:text}
 <div class="sheet hidden" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const VERSION='2026.12.16-2';
+const VERSION='2026.12.16-3';
 'use strict';
 /* ===== RAFIQ core: storage, dates, numbers, money rules =====
    Keys: rafiq.v7 (data), rafiq.meta7 (UI state), rafiq.theme
@@ -966,7 +966,7 @@ function openAdd(type,preset){
 }
 function addHTML(){
   const t=ADD.type;let h='<div class="types">'+TYPES.map(x=>'<button class="pill'+(x[0]===t?' on':'')+'" data-type="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
-  if(t==='import')return h+'<p class="small muted">Open Wallet, copy your Apple Pay transactions, and paste them here. RAFIQ looks for amounts, dates and shop names.</p><textarea class="inp" id="apText" placeholder="Paste here"></textarea><button class="btn gold block" style="margin-top:10px" id="apGo">Read payments</button><div id="apOut"></div>';
+  if(t==='import')return h+'<p class="small muted">Paste your Apple Pay payments: from the RAFIQ inbox note (Wallet Shortcut), or copied from Wallet. RAFIQ finds amounts, dates and shop names, and skips ones already saved.</p><textarea class="inp" id="apText" placeholder="Paste here"></textarea><div class="btns" style="margin-top:10px"><button class="btn" id="apPaste" style="flex:1">Paste</button><button class="btn gold" style="flex:2" id="apGo">Read payments</button></div><div id="apOut"></div>';
   h+='<div class="amtShow num" id="amtShow">'+(ADD.amt||'0')+'<small>JOD</small></div>';
   if(t==='cash')h+='<p class="small muted" style="text-align:center;margin:0">Your real total right now. Bank plus wallet.</p>';
   if(t==='spend')h+='<div class="chips" style="justify-content:center">'+CATS.map(c=>'<button class="pill'+(c===ADD.cat?' on':'')+'" data-cat="'+c+'">'+c+'</button>').join('')+'</div>';
@@ -992,6 +992,7 @@ function bindAdd(sh){
       ADD.amt=a;$('#amtShow').innerHTML=(a||'0')+'<small>JOD</small>';if(navigator.vibrate)navigator.vibrate(5);return}
     if(b.id==='aSave')saveAdd();
     if(b.id==='apGo')parseApple();
+    if(b.id==='apPaste'){(navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():Promise.reject()).then(x=>{$('#apText').value=x;parseApple()}).catch(()=>toast('Tap the box, then Paste.'))}
     if(b.id==='apSave')saveApple();
   };
 }
@@ -1051,7 +1052,7 @@ function parseApple(){
     if(hasMoney&&!(dt&&!/(JOD|JD)|\d+[.,]\d{2,3}\b/.test(l.replace(/\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}/,'')))){
       const m=l.replace(/\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}/g,'').match(/(?:JOD|JD|د\.?أ)\s*(\d{1,6}(?:[.,]\d{1,3})?)|(\d{1,6}[.,]\d{2,3})\s*(?:JOD|JD|د\.?أ)?|(\d{1,6})\s*(?:JOD|JD|د\.?أ)/i);
       if(!m)continue;const a=num(m[1]||m[2]||m[3]);if(!(a>0))continue;
-      let name=l.replace(m[0],'').replace(/\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}/g,'').replace(/[-–·|,]+/g,' ').trim();
+      let name=l.replace(/[\u200e\u200f]/g,'').replace(m[0].replace(/[\u200e\u200f]/g,''),'').replace(/(JOD|JD|د\.?أ\.?)/gi,'').replace(/\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}/g,'').replace(/[-–·|,]+/g,' ').replace(/^[\s.]+|[\s.]+$/g,'').trim();
       if(name.length<2)name=pend;last={date:dt||today(),amount:r2(a),note:(name||'Apple Pay').slice(0,40),cat:guessCat(name||pend),on:true,refund:/refund|استرجاع/i.test(l)};AP.push(last);pend='';
     }else if(dt&&last&&last.date===today()&&!dt.startsWith('x')){last.date=dt}
     else pend=l;}
