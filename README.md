@@ -6,6 +6,8 @@ A personal money coach that lives on your iPhone. It tells you how much you can 
 - **Guide (EN):** https://oshakkman.github.io/Rafiq-by-OOS/guide/
 - **Guide (AR):** https://oshakkman.github.io/Rafiq-by-OOS/guide/ar.html
 - **Print PDFs:** `guide/RAFIQ-guide-EN.pdf`, `guide/RAFIQ-guide-AR.pdf`
+- **Privacy:** https://oshakkman.github.io/Rafiq-by-OOS/privacy/
+- **OOS social pack:** `oos-social/` (posts, reels, long video, captions in `CAPTIONS.md`)
 
 ## What is in this folder
 
@@ -20,7 +22,7 @@ A personal money coach that lives on your iPhone. It tells you how much you can 
 ## Where the data lives
 
 Only on the phone, inside Safari's storage for this site (`localStorage`, keys `rafiq.v7` and `rafiq.meta7`).
-Nothing goes to GitHub or any server. GitHub only stores the app's code, the same for everyone.
+Nothing goes to GitHub or any server. A Content-Security-Policy lock in `next/index.html` blocks the page from contacting any other server; keep it when you edit the app. GitHub only stores the app's code, the same for everyone.
 If someone deletes the app or clears Safari data, their numbers go too, so the weekly backup file matters.
 
 ## Releasing a change
