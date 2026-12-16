@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>OOS social studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Alexandria:wght@700&family=Readex+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* OOS — Order of Systems. Palette: Ink, White, Soft, Ocean, Gold. Two weights (400/700). No gradients. A dot ends every headline. */
+:root{--ink:#111214;--white:#fff;--soft:#F4F2ED;--ocean:#1A7AA3;--gold:#E2A811}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+body{font-family:'Readex Pro',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+#stage{position:relative;overflow:hidden}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;inset:0;transform-origin:50% 45%}
+.ink{background:var(--ink);color:#fff;--ac:var(--gold);--mu:rgba(255,255,255,.62);--ln:rgba(255,255,255,.16);--chip:rgba(255,255,255,.08)}
+.soft{background:var(--soft);color:var(--ink);--ac:var(--gold);--mu:rgba(17,18,20,.6);--ln:rgba(17,18,20,.14);--chip:#fff}
+.white{background:#fff;color:var(--ink);--ac:var(--gold);--mu:rgba(17,18,20,.6);--ln:rgba(17,18,20,.12);--chip:var(--soft)}
+.ocean{background:var(--ocean);color:#fff;--ac:var(--gold);--mu:rgba(255,255,255,.75);--ln:rgba(255,255,255,.22);--chip:rgba(255,255,255,.12)}
+.gold{background:var(--gold);color:var(--ink);--ac:#fff;--mu:rgba(17,18,20,.68);--ln:rgba(17,18,20,.18);--chip:rgba(255,255,255,.35)}
+.H{font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.98}
+[lang=ar] .H{font-family:'Alexandria',sans-serif;letter-spacing:0;line-height:1.22}
+.U{font-family:'Unbounded',sans-serif!important;font-weight:700;letter-spacing:-.03em}
+.d{font-style:normal;color:var(--ac)}
+b{font-weight:700}
+.mu{color:var(--mu)}
+.m{overflow:hidden;padding-bottom:.08em}
+.m>span{display:inline-block}
+.pill{display:inline-flex;align-items:center;height:1.9em;padding:0 .85em;border-radius:99px;border:3px solid currentColor;font-weight:700;white-space:nowrap}
+.wm{font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:-.03em;direction:ltr;unicode-bidi:isolate}
+.wm i{font-style:normal;color:var(--ac)}
+.chrome{position:absolute;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;align-items:center}
+.ln{height:3px;background:var(--ln)}
+.phone{border-radius:70px;border:16px solid #2C2C2E;background:#000;overflow:hidden;box-shadow:0 0 0 3px #3a3a3d}
+.phone img{display:block;width:100%}
+
+/* ---------- static posts 1080x1350 ---------- */
+.P{position:absolute;inset:0;padding:84px 84px 0}
+.P .top{display:flex;justify-content:space-between;align-items:center;font-size:30px}
+.P .top .wm{font-size:44px}
+.P .foot{position:absolute;left:84px;right:84px;bottom:58px;display:flex;justify-content:space-between;font-size:24px;color:var(--mu)}
+.P .foot .wm{font-size:24px;color:inherit}
+.P .foot .wm i{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const Q=new URLSearchParams(location.search);
+const LANG=Q.get('lang')||'en', ID=Q.get('id')||'r1';
+document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+const AR=LANG==='ar', DIR=AR?-1:1;
+const dot=s=>String(s).replace(/\.$/,'<i class="d">.</i>');
+const A=(t,s,d)=>' data-a="'+t+' '+s+' '+(d||.8)+'"';
+const M=(txt,s,cls,st,d)=>'<div class="m '+(cls||'')+'" style="'+(st||'')+'"'+A('mask',s,d||.85)+'><span>'+dot(txt)+'</span></div>';
+const IMG='../guide/img/';
+
+/* ===================== COPY ===================== */
+const T={
+en:{
+ areas:['Governance','Risk','Systems','Change','Performance'],
+ tagline:'Simple systems. Properly run.', call:'Book a 15-minute call', bio:'Link in bio',
+ a1:{tag:'Meet us',full:'Order of Systems',line:'We help growing businesses run on systems, not memory.'},
+ a2:{tag:'Meet us',h:['Systems,','not memory.'],cap:'person who knows everything?',body:'If work stops when one person is away, that is a risk, not a team. We write it down, build the tool, and keep it running with you.'},
+ a3:{tag:'Meet us',h:['Simple systems.','Properly run.'],vals:[['Simple','Easy for anyone on the team.'],['Owned','Accounts and files in your name.'],['Honest','Every number shows its basis.'],['Reliable','Works every day, not just launch day.'],['Respectful','Of your time and your team.']]},
+ svcTag:'Service', looks:'What it looks like', sign:'Sign you need it', svcFoot:'Services',
+ svc:[
+  {t:'Governance.',m:'Who decides what, and how. Written down, so it does not live in one head.',l:['A simple approval map','Roles on one page','A monthly owner review'],s:'Every decision still waits for the owner.'},
+  {t:'Risk.',m:'Know what can go wrong, before it does.',l:['A one-page risk list','An owner for each risk','A check every month'],s:'You hear about problems when a customer complains.'},
+  {t:'Systems.',m:'One place for the work. Not five WhatsApp groups.',l:['Forms and trackers','Bookings and customer lists','Clear steps for daily tasks'],s:'Work gets lost between people.'},
+  {t:'Change.',m:'A new way of working that actually sticks.',l:['Short training for the team','Small steps, not a big launch','Check-ins until it is habit'],s:'New tools nobody uses after a month.'},
+  {t:'Performance.',m:'Know your numbers. Every week.',l:['3 to 5 numbers that matter','A one-page weekly report','Targets the team can see'],s:'You learn the month’s result when it is too late.'}
+ ],
+ method:{tag:'Method',h:'How we work.',st:[['Diagnose','Find what breaks, and why.'],['Govern','Agree who decides, and how.'],['Systemise','Build simple tools and steps.'],['Sustain','Keep it running, every month.']]},
+ ladder:{tag:'Start here',h:'Start small.',st:[['Order Check','Fixed fee · about 2 weeks','A clear picture and a plan.'],['Order Build','6 to 10 weeks','We build it and set it up with your team.'],['Order Care','Monthly','Fixes, updates and a report.']],cap:'minutes. One call to start.'},
+ r1:[['Your business grew.'],['Your systems','did not.'],['Orders on WhatsApp.','Numbers in someone’s head.','Tasks on sticky notes.'],['That is not a team problem.','It is a systems problem.'],['We are OOS.','Order of Systems'],['Simple systems.','Properly run.']],
+ r2:{intro:['How we work,','in three words.'],w:[['Build it.','The tool your team actually uses.'],['Connect it.','One flow, from order to report.'],['Run it.','Every month: fixes, updates, a report.']],promise:['Simple.','Working.','Every month.']},
+ r3:{a:'We don’t just advise.',b:'We build.',app:'RAFIQ.',appl:'A money coach on your phone. Built by OOS.',rules:['One rule.','One number.','One habit.'],same:['Same method.','For your business.'],cta:'Try RAFIQ free · Book a call'},
+ lv:{hook:['Most growing businesses','run on one thing.'],mem:'Memory.',mems:['The owner’s memory.','A WhatsApp group.','A notebook.'],works:['It works.','Until it doesn’t.'],breaks:['Someone is sick.','An order is lost.','A number is wrong.'],growth:['Growth makes it worse.'],gl:'More people. More orders. Same memory.',why:['That is why','OOS exists.'],help:['We help you run on systems,','not memory.'],areasH:'Five areas.',areas:[['Governance','Who decides what.'],['Risk','What can go wrong.'],['Systems','One place for the work.'],['Change','New habits that stick.'],['Performance','Your numbers, every week.']],methodH:'Our method.',method:['Diagnose','Govern','Systemise','Sustain'],startH:'How to start.',start:[['Order Check','about 2 weeks'],['Order Build','6 to 10 weeks'],['Order Care','monthly']],proof:['We built RAFIQ','the same way.'],proofl:'A free money coach for your phone.',promise:['Simple.','Working.','Every month.']}
+},
+ar:{
+ areas:['الحوكمة','المخاطر','الأنظمة','التغيير','الأداء'],
+ tagline:'أنظمة بسيطة... شغّالة صح.', call:'احجزوا مكالمة 15 دقيقة', bio:'الرابط بالبايو',
+ a1:{tag:'تعرّفوا علينا',full:'Order of Systems',line:'بنساعد الشركات اللي عم تكبر تشتغل على أنظمة، مش على الذاكرة.'},
+ a2:{tag:'تعرّفوا علينا',h:['أنظمة،','مش ذاكرة.'],cap:'شخص واحد بيعرف كل شي؟',body:'إذا الشغل بوقف لما شخص واحد يغيب، هاي مخاطرة، مش فريق. إحنا بنكتبها، بنبني الأداة، وبنضل نشغّلها معكم.'},
+ a3:{tag:'تعرّفوا علينا',h:['أنظمة بسيطة...','شغّالة صح.'],vals:[['بسيط','سهل يفهمه أي حدا بالفريق.'],['ملككم','الحسابات والملفات باسمكم.'],['صادق','كل رقم بيوضّح أساسه.'],['بنعتمد عليه','بيشتغل كل يوم، مش بس يوم التسليم.'],['محترم','لوقتكم ولفريقكم.']]},
+ svcTag:'خدمة', looks:'كيف بيبين', sign:'علامة إنكم بحاجته', svcFoot:'خدمات',
+ svc:[
+  {t:'الحوكمة.',m:'مين بقرر شو، وكيف. مكتوب، عشان ما يضل براس شخص واحد.',l:['خريطة موافقات بسيطة','الأدوار على صفحة وحدة','مراجعة شهرية مع صاحب الشغل'],s:'كل قرار لسا بستنى صاحب الشغل.'},
+  {t:'المخاطر.',m:'اعرفوا شو ممكن يخرب، قبل ما يخرب.',l:['قائمة مخاطر بصفحة وحدة','مسؤول لكل خطر','فحص كل شهر'],s:'بتعرفوا بالمشكلة لما يشتكي زبون.'},
+  {t:'الأنظمة.',m:'مكان واحد للشغل. مش خمس جروبات واتساب.',l:['نماذج وجداول متابعة','حجوزات وقوائم زبائن','خطوات واضحة للشغل اليومي'],s:'الشغل بيضيع بين الناس.'},
+  {t:'التغيير.',m:'طريقة شغل جديدة بتثبت فعلاً.',l:['تدريب قصير للفريق','خطوات صغيرة، مش إطلاق كبير','متابعة لحد ما تصير عادة'],s:'أدوات جديدة ما حدا بستعملها بعد شهر.'},
+  {t:'الأداء.',m:'اعرفوا أرقامكم. كل أسبوع.',l:['3 لـ 5 أرقام مهمة','تقرير أسبوعي بصفحة وحدة','أهداف الفريق بشوفها'],s:'بتعرفوا نتيجة الشهر لما يكون فات الأوان.'}
+ ],
+ method:{tag:'طريقتنا',h:'كيف بنشتغل.',st:[['نشخّص','بنلاقي شو بيخرب، وليش.'],['نحوكم','بنتفق مين بقرر، وكيف.'],['ننظّم','بنبني أدوات وخطوات بسيطة.'],['نستمر','بنضل نشغّلها، كل شهر.']]},
+ ladder:{tag:'من وين نبدأ',h:'ابدأوا صغير.',st:[['Order Check','سعر ثابت · حوالي أسبوعين','صورة واضحة وخطة.'],['Order Build','6 لـ 10 أسابيع','بنبنيه وبنجهّزه مع فريقكم.'],['Order Care','شهري','تصليحات، تحديثات، وتقرير.']],cap:'دقيقة. مكالمة وحدة وبنبدأ.'},
+ r1:[['شغلكم كبر.'],['أنظمتكم','لأ.'],['الطلبات على واتساب.','الأرقام براس حدا.','المهام على أوراق لاصقة.'],['هاي مش مشكلة فريق.','هاي مشكلة أنظمة.'],['إحنا OOS.','Order of Systems'],['أنظمة بسيطة...','شغّالة صح.']],
+ r2:{intro:['كيف بنشتغل،','بثلاث كلمات.'],w:[['نبنيه.','الأداة اللي فريقكم فعلاً بستعملها.'],['نربطه.','مسار واحد، من الطلب للتقرير.'],['نشغّله.','كل شهر: تصليحات، تحديثات، وتقرير.']],promise:['بسيط.','شغّال.','كل شهر.']},
+ r3:{a:'إحنا ما بننصح وبس.',b:'إحنا بنبني.',app:'RAFIQ.',appl:'من OOS: رفيقكم بالمصاري على التلفون.',rules:['قاعدة وحدة.','رقم واحد.','عادة وحدة.'],same:['نفس الطريقة.','لشغلكم.'],cta:'جرّبوا RAFIQ ببلاش · احجزوا مكالمة'},
+ lv:{hook:['أغلب الشركات اللي عم تكبر','بتشتغل على شي واحد.'],mem:'الذاكرة.',mems:['ذاكرة صاحب الشغل.','جروب واتساب.','دفتر.'],works:['بتمشي.','لحد ما توقف.'],breaks:['حدا مرض.','طلب ضاع.','رقم غلط.'],growth:['النمو بيزيدها.'],gl:'ناس أكثر. طلبات أكثر. نفس الذاكرة.',why:['عشان هيك','OOS موجودة.'],help:['بنساعدكم تشتغلوا على أنظمة،','مش على الذاكرة.'],areasH:'خمس مجالات.',areas:[['الحوكمة','مين بقرر شو.'],['المخاطر','شو ممكن يخرب.'],['الأنظمة','مكان واحد للشغل.'],['التغيير','عادات جديدة بتثبت.'],['الأداء','أرقامكم، كل أسبوع.']],methodH:'طريقتنا.',method:['نشخّص','نحوكم','ننظّم','نستمر'],startH:'كيف تبدأوا.',start:[['Order Check','حوالي أسبوعين'],['Order Build','6 لـ 10 أسابيع'],['Order Care','شهري']],proof:['بنينا RAFIQ','بنفس الطريقة.'],proofl:'رفيق مجاني للمصاري على تلفونكم.',promise:['بسيط.','شغّال.','كل شهر.']}
+}};
+const L=T[LANG];
+const wm=(sz)=>'<span class="wm" style="font-size:'+sz+'px">OOS<i>.</i></span>';
+const lat=s=>'<span dir="ltr" style="unicode-bidi:isolate">'+s+'</span>';
+const fixOOS=s=>s.replace(/OOS/g,'<span class="U" dir="ltr" style="unicode-bidi:isolate">OOS</span>');
+
+/* ===================== STATIC POSTS (1080x1350) ===================== */
+function topRow(tag){return '<div class="top">'+wm(44)+'<span class="pill" style="font-size:26px">'+tag+'</span></div>'}
+function foot(name,i,n){return '<div class="foot"><span>'+wm(24)+'&nbsp; '+name+'</span><span class="U">'+String(i).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</span></div>'}
+const STATIC={
+ a1:()=>{const x=L.a1;return {bg:'ink',html:'<div class="P">'+topRow(x.tag)+
+   '<div style="margin-top:150px"><div class="wm" style="font-size:330px;line-height:.82;display:block;direction:ltr;text-align:'+(AR?'right':'left')+'">OOS<i>.</i></div>'+
+   '<div class="U" style="font-size:40px;margin-top:34px;color:var(--ac);direction:ltr;text-align:'+(AR?'right':'left')+';letter-spacing:.12em;text-transform:uppercase">'+x.full+'</div>'+
+   '<p style="font-size:50px;line-height:1.3;margin-top:46px;max-width:860px">'+x.line+'</p></div>'+
+   '<div style="position:absolute;left:84px;right:84px;bottom:140px;display:flex;flex-wrap:wrap;gap:14px;font-size:27px;color:var(--ac)">'+L.areas.map(a=>'<span class="pill">'+a+'</span>').join('')+'</div>'+
+   foot(AR?'تعرّفوا علينا':'Meet us',1,3)+'</div>'}},
+ a2:()=>{const x=L.a2;return {bg:'soft',html:'<div class="P">'+topRow(x.tag)+
+   '<h1 class="H" style="font-size:'+(AR?118:124)+'px;margin-top:90px">'+x.h.map(dot).join('<br>')+'</h1>'+
+   '<div class="row" style="gap:40px;margin-top:70px;align-items:flex-end"><span class="U" style="font-size:420px;line-height:.74;color:var(--gold)">1</span><p class="H" style="font-size:52px;max-width:520px;padding-bottom:6px">'+x.cap+'</p></div>'+
+   '<div class="ln" style="margin:64px 0 40px"></div><p style="font-size:38px;line-height:1.42;max-width:900px">'+x.body+'</p>'+
+   foot(AR?'تعرّفوا علينا':'Meet us',2,3)+'</div>'}},
+ a3:()=>{const x=L.a3;return {bg:'gold',html:'<div class="P">'+topRow(x.tag)+
+   '<h1 class="H" style="font-size:'+(AR?104:102)+'px;margin-top:70px">'+x.h.map(dot).join('<br>')+'</h1>'+
+   '<div style="margin-top:56px">'+x.vals.map((v,i)=>'<div class="row" style="gap:30px;padding:21px 0;border-top:3px solid var(--ln)'+(i==4?';border-bottom:3px solid var(--ln)':'')+'"><span class="H" style="font-size:42px;width:'+(AR?300:330)+'px;flex:none">'+v[0]+'</span><span style="font-size:32px">'+v[1]+'</span></div>').join('')+'</div>'+
+   '<div class="ink row" style="position:absolute;left:84px;right:84px;bottom:130px;border-radius:30px;padding:34px 40px;justify-content:space-between"><span class="H" style="font-size:40px">'+L.call+'</span><span style="font-size:28px;color:var(--gold);font-weight:700">'+L.bio+'</span></div>'+
+   foot(AR?'تعرّفوا علينا':'Meet us',3,3)+'</div>'}},
+};
+const SVC_BG=['ink','soft','ocean','white','gold'];
+L.svc.forEach((x,i)=>{STATIC['s'+(i+1)]=()=>{const bg=SVC_BG[i],box=bg==='ink'?'gold':bg==='gold'?'ink':'ink';
+ return {bg,html:'<div class="P">'+topRow(L.svcTag+'&nbsp;'+lat('0'+(i+1)))+
+  '<span class="U" style="position:absolute;'+(AR?'left':'right')+':70px;top:150px;font-size:300px;line-height:.8;color:'+(bg==='gold'?'var(--ink)':'var(--gold)')+'">0'+(i+1)+'</span>'+
+  '<h1 class="H" style="font-size:'+(AR?128:(x.t.length>11?100:120))+'px;margin-top:300px">'+dot(x.t)+'</h1>'+
+  '<p style="font-size:44px;line-height:1.32;margin-top:30px;max-width:900px">'+x.m+'</p>'+
+  '<p class="U" style="font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-top:54px">'+(AR?'<span style="font-family:Alexandria;letter-spacing:0;font-size:28px">'+L.looks+'</span>':L.looks)+'</p>'+
+  '<div style="margin-top:12px">'+x.l.map(t=>'<div class="row" style="gap:22px;padding:17px 0;border-top:3px solid var(--ln);font-size:34px"><i style="width:16px;height:16px;background:var(--ac);flex:none"></i>'+t+'</div>').join('')+'</div>'+
+  '<div class="'+box+'" style="position:absolute;left:84px;right:84px;bottom:128px;border-radius:28px;padding:30px 38px"><div style="font-size:24px;font-weight:700;opacity:.8">'+L.sign+'</div><div class="H" style="font-size:'+(AR?36:33)+'px;margin-top:10px;line-height:1.2">'+x.s+'</div></div>'+
+  foot(L.svcFoot,i+1,7)+'</div>'}}});
+STATIC.s6=()=>{const x=L.method;return {bg:'ink',html:'<div class="P">'+topRow(x.tag)+
+  '<h1 class="H" style="font-size:120px;margin-top:90px">'+dot(x.h)+'</h1>'+
+  '<div style="margin-top:80px">'+x.st.map((s,i)=>'<div class="row" style="gap:36px;padding:34px 0;border-top:3px solid var(--ln)'+(i==3?';border-bottom:3px solid var(--ln)':'')+'"><span class="U" style="font-size:44px;color:var(--gold);width:90px;flex:none">0'+(i+1)+'</span><div><div class="H" style="font-size:60px">'+s[0]+'</div><div class="mu" style="font-size:32px;margin-top:8px">'+s[1]+'</div></div></div>').join('')+'</div>'+
+  foot(L.svcFoot,6,7)+'</div>'}};
+STATIC.s7=()=>{const x=L.ladder,cl=['white','ocean','ink'];return {bg:'soft',html:'<div class="P">'+topRow(x.tag)+
+  '<h1 class="H" style="font-size:120px;margin-top:80px">'+dot(x.h)+'</h1>'+
+  '<div style="margin-top:56px;display:flex;flex-direction:column;gap:18px">'+x.st.map((s,i)=>'<div class="'+cl[i]+'" style="border-radius:30px;padding:30px 38px;margin-'+(AR?'right':'left')+':'+(i*70)+'px"><div class="row" style="justify-content:space-between;gap:20px"><span class="U" style="font-size:46px" dir="ltr">'+s[0]+'</span><span class="pill" style="font-size:22px;color:var(--ac)">'+s[1]+'</span></div><div style="font-size:31px;margin-top:12px">'+s[2]+'</div></div>').join('')+'</div>'+
+  '<div class="row" style="position:absolute;left:84px;right:84px;bottom:130px;gap:30px;align-items:flex-end"><span class="U" style="font-size:200px;line-height:.78;color:var(--gold)">15</span><span class="H" style="font-size:44px;padding-bottom:4px">'+x.cap+'</span></div>'+
+  foot(L.svcFoot,7,7)+'</div>'}};
+
+/* ===================== VIDEOS (1080x1920) ===================== */
+const PADX=96;
+const box=(inner,st)=>'<div style="position:absolute;left:'+PADX+'px;right:'+PADX+'px;'+(st||'top:560px')+'">'+inner+'</div>';
+const chrome=(i,n)=>'<div class="chrome" style="left:'+PADX+'px;right:'+PADX+'px;top:150px">'+wm(46)+(n?'<span class="U" dir="ltr" style="font-size:26px;color:var(--mu)">'+String(i).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</span>':'')+'</div>';
+const ctaScene=(d,bg)=>({d,bg:bg||'ink',wipe:1,hold:1,html:chrome()+box(
+  '<div'+A('scale',.15,.9)+' class="wm" style="font-size:300px;line-height:.82;display:block;text-align:'+(AR?'right':'left')+'">OOS<i>.</i></div>'+
+  '<div class="U" style="font-size:38px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-top:30px;direction:ltr;text-align:'+(AR?'right':'left')+'"'+A('up',.5)+'>Order of Systems</div>'+
+  M(L.tagline,.9,'H','font-size:'+(AR?78:74)+'px;margin-top:90px')+
+  '<div style="margin-top:70px"'+A('up',1.5)+'><span class="pill" style="font-size:40px;background:var(--gold);color:var(--ink);border-color:var(--gold);height:2.2em;padding:0 1.1em">'+L.call+'</span></div>'+
+  '<div class="mu" style="font-size:34px;margin-top:30px"'+A('up',1.8)+'>'+L.bio+'</div>','top:520px')});
+
+const VID={
+ r1:()=>{const r=L.r1;return [
+  {d:2.0,bg:'ink',html:chrome()+box(M(r[0][0],.15,'H','font-size:118px'),'top:760px')},
+  {d:2.2,bg:'ink',html:chrome()+box(M(r[1][0],.1,'H','font-size:118px')+M(r[1][1],.45,'H','font-size:118px;color:var(--gold)'),'top:700px')},
+  {d:3.6,bg:'soft',wipe:1,html:chrome()+box(r[2].map((t,i)=>'<div'+A('x',.35+i*.7,.6)+' class="row" style="gap:28px;padding:38px 0;border-top:3px solid var(--ln);font-size:56px;font-weight:700"><i style="width:22px;height:22px;background:var(--gold);flex:none"></i>'+t+'</div>').join(''),'top:640px')},
+  {d:3.0,bg:'ink',wipe:1,html:chrome()+box(M(r[3][0],.15,'','font-size:58px;color:var(--mu)')+M(r[3][1],.75,'H','font-size:100px;margin-top:30px'),'top:740px')},
+  {d:2.6,bg:'gold',wipe:1,html:chrome()+box(M(fixOOS(r[4][0]),.2,'H','font-size:132px')+'<div class="U" style="font-size:44px;letter-spacing:.1em;text-transform:uppercase;margin-top:34px;direction:ltr;text-align:'+(AR?'right':'left')+'"'+A('up',.7)+'>'+r[4][1]+'</div>','top:760px')},
+  ctaScene(4.4)]},
+ r2:()=>{const r=L.r2,bgs=['soft','ocean','gold'];return [
+  {d:2.6,bg:'ink',html:chrome()+box(M(r.intro[0],.15,'H','font-size:96px')+M(r.intro[1],.5,'H','font-size:96px;color:var(--gold)'),'top:760px')},
+  ...r.w.map((w,i)=>({d:3.0,bg:bgs[i],wipe:1,html:chrome(i+1,3)+
+    '<span class="U" style="position:absolute;'+(AR?'left':'right')+':80px;top:300px;font-size:380px;line-height:.8;color:'+(bgs[i]==='gold'?'var(--ink)':'var(--gold)')+'"'+A('count',.05,.7)+' data-to="'+(i+1)+'">0'+(i+1)+'</span>'+
+    box(M(w[0],.25,'H','font-size:150px')+'<p style="font-size:54px;line-height:1.3;margin-top:44px;max-width:860px"'+A('up',.75)+'>'+w[1]+'</p>','top:860px')})),
+  {d:3.0,bg:'ink',wipe:1,html:chrome()+box(r.promise.map((t,i)=>M(t,.15+i*.45,'H','font-size:130px'+(i==2?';color:var(--gold)':''))).join(''),'top:700px')},
+  ctaScene(4.2,'soft')]},
+ r3:()=>{const r=L.r3;return [
+  {d:2.2,bg:'ink',html:chrome()+box(M(r.a,.15,'H','font-size:'+(AR?100:96)+'px'),'top:780px')},
+  {d:1.8,bg:'gold',wipe:1,html:chrome()+box(M(r.b,.12,'H','font-size:150px'),'top:780px')},
+  {d:4.2,bg:'ink',wipe:1,html:chrome()+box(M('<span class="U" dir="ltr" style="unicode-bidi:isolate">RAFIQ<i class="d">.</i></span>',.1,'H','font-size:120px')+'<p style="font-size:44px;line-height:1.3;margin-top:24px;max-width:860px" class="mu"'+A('up',.4)+'>'+fixOOS(r.appl)+'</p>','top:300px')+
+    '<div class="phone" style="position:absolute;left:250px;width:580px;top:720px"'+A('phone',.5,1.1)+'><img src="'+IMG+'today.jpg"></div>'},
+  {d:3.2,bg:'soft',wipe:1,html:chrome()+'<div class="phone" style="position:absolute;'+(AR?'left':'right')+':-60px;width:500px;top:520px;transform:rotate(-6deg)"'+A('fadeR',.1,.9)+'><img src="'+IMG+'ahead.jpg"></div>'+
+    box(r.rules.map((t,i)=>M(t,.2+i*.45,'H','font-size:'+(AR?92:82)+'px;margin-bottom:22px'+(i==1?';color:var(--ocean)':''))).join(''),'top:760px;'+(AR?'left':'right')+':520px')},
+  {d:2.6,bg:'ocean',wipe:1,html:chrome()+box(M(r.same[0],.15,'H','font-size:110px')+M(r.same[1],.5,'H','font-size:110px;color:var(--gold)'),'top:760px')},
+  Object.assign(ctaScene(4.4),{html:ctaScene(4.4).html.replace(L.bio,r.cta)})]},
+ lv:()=>{const v=L.lv,big=(t,s,c,sz)=>M(t,s,'H','font-size:'+(sz||110)+'px'+(c?';color:'+c:''));return [
+  {d:3.6,bg:'ink',html:chrome()+box(M(v.hook[0],.2,'','font-size:60px;font-weight:700')+M(v.hook[1],.7,'','font-size:60px;font-weight:700;color:var(--mu)'),'top:760px')},
+  {d:2.6,bg:'gold',wipe:1,html:chrome()+box(big(v.mem,.15,0,AR?190:150),'top:820px')},
+  {d:4.0,bg:'soft',wipe:1,html:chrome()+box(v.mems.map((t,i)=>'<div'+A('x',.3+i*.8,.6)+' class="row" style="gap:28px;padding:40px 0;border-top:3px solid var(--ln);font-size:62px;font-weight:700"><i style="width:22px;height:22px;background:var(--gold);flex:none"></i>'+t+'</div>').join(''),'top:660px')},
+  {d:2.8,bg:'ink',wipe:1,html:chrome()+box(big(v.works[0],.15)+big(v.works[1],.7,'var(--gold)'),'top:760px')},
+  {d:3.6,bg:'ink',html:chrome()+box(v.breaks.map((t,i)=>M(t,.05+i*.6,'H','font-size:88px;margin-bottom:26px')).join(''),'top:700px')},
+  {d:3.8,bg:'ocean',wipe:1,html:chrome()+box(big(v.growth[0],.15,0,96)+'<p style="font-size:52px;line-height:1.35;margin-top:50px"'+A('up',.9)+'>'+v.gl+'</p>','top:720px')},
+  {d:3.4,bg:'gold',wipe:1,html:chrome()+box(big(v.why[0],.15,0,104)+big(fixOOS(v.why[1]),.5,'#fff',130)+'<div class="U" style="font-size:40px;letter-spacing:.1em;text-transform:uppercase;margin-top:34px;direction:ltr;text-align:'+(AR?'right':'left')+'"'+A('up',1.1)+'>Order of Systems</div>','top:700px')},
+  {d:3.6,bg:'ink',wipe:1,html:chrome()+box(M(v.help[0],.15,'H','font-size:80px')+M(v.help[1],.65,'H','font-size:80px;color:var(--gold)'),'top:760px')},
+  {d:2.2,bg:'soft',wipe:1,html:chrome()+box(big(v.areasH,.15,0,130),'top:820px')},
+  ...v.areas.map((a,i)=>({d:2.7,bg:SVC_BG[i],wipe:1,html:chrome(i+1,5)+
+    '<span class="U" style="position:absolute;'+(AR?'left':'right')+':80px;top:300px;font-size:340px;line-height:.8;color:'+(SVC_BG[i]==='gold'?'var(--ink)':'var(--gold)')+'"'+A('fade',.05,.5)+'>0'+(i+1)+'</span>'+
+    box(M(dot(a[0]+'.'),.15,'H','font-size:'+(AR?130:(a[0].length>10?96:120))+'px')+'<p style="font-size:58px;line-height:1.3;margin-top:40px"'+A('up',.55)+'>'+a[1]+'</p>','top:880px')})),
+  {d:5.4,bg:'ink',wipe:1,html:chrome()+box(M(v.methodH,.1,'H','font-size:110px')+'<div style="margin-top:70px">'+v.method.map((m,i)=>'<div'+A('x',.6+i*.8,.6)+' class="row" style="gap:36px;padding:34px 0;border-top:3px solid var(--ln)"><span class="U" style="font-size:46px;color:var(--gold);width:90px">0'+(i+1)+'</span><span class="H" style="font-size:76px">'+m+'</span></div>').join('')+'</div>','top:480px')},
+  {d:5.4,bg:'soft',wipe:1,html:chrome()+box(M(v.startH,.1,'H','font-size:110px')+'<div style="margin-top:60px;display:flex;flex-direction:column;gap:22px">'+v.start.map((s,i)=>'<div class="'+['white','ocean','ink'][i]+'"'+A('x',.6+i*.8,.6)+' style="border-radius:34px;padding:40px 44px;margin-'+(AR?'right':'left')+':'+(i*80)+'px"><div class="U" style="font-size:58px" dir="ltr">'+s[0]+'</div><div style="font-size:40px;margin-top:10px;color:var(--mu)">'+s[1]+'</div></div>').join('')+'</div>','top:480px')},
+  {d:5.0,bg:'ink',wipe:1,html:chrome()+box(M(v.proof[0],.1,'H','font-size:92px')+M(v.proof[1],.45,'H','font-size:92px;color:var(--gold)')+'<p class="mu" style="font-size:42px;margin-top:24px"'+A('up',.8)+'>'+v.proofl+'</p>','top:290px')+
+    '<div class="phone" style="position:absolute;left:250px;width:580px;top:800px"'+A('phone',.7,1.1)+'><img src="'+IMG+'today.jpg"></div>'},
+  {d:3.6,bg:'gold',wipe:1,html:chrome()+box(v.promise.map((t,i)=>M(t,.15+i*.5,'H','font-size:140px'+(i==2?';color:#fff':''))).join(''),'top:680px')},
+  ctaScene(5.5)]}
+};
+
+/* ===================== ENGINE ===================== */
+const stage=document.getElementById('stage');
+const clamp=v=>Math.max(0,Math.min(1,v));
+const eOut=t=>1-Math.pow(1-t,3), eExp=t=>t>=1?1:1-Math.pow(2,-10*t);
+const eBack=t=>{const c=1.5;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+let SC=[],TOTAL=0;
+function build(){
+  if(STATIC[ID]){stage.style.width='1080px';stage.style.height='1350px';const s=STATIC[ID]();
+    stage.innerHTML='<div class="sc '+s.bg+'" style="display:block">'+s.html+'</div>';window.STUDIO={static:1};return}
+  stage.style.width='1080px';stage.style.height='1920px';
+  SC=VID[ID]();TOTAL=0;stage.innerHTML='';
+  SC.forEach((s,i)=>{const el=document.createElement('div');el.className='sc '+s.bg;el.innerHTML='<div class="c">'+s.html+'</div>';stage.appendChild(el);
+    s.el=el;s.c=el.firstChild;s.t0=TOTAL;TOTAL+=s.d;s.an=[...el.querySelectorAll('[data-a]')].map(e=>{const [t,a,b]=e.dataset.a.split(' ');return {e,t,s:+a,d:+b}})});
+  SC.forEach((s,i)=>{s.noExit=!!(SC[i+1]&&SC[i+1].wipe)||s.hold});
+  window.STUDIO={duration:TOTAL,seek};
+}
+function draw(s,t){
+  for(const a of s.an){const p=clamp((t-a.s)/a.d),e=eOut(p),x=eExp(p),E=a.e.style;
+    if(a.t==='mask'){a.e.firstChild.style.transform='translateY('+((1-x)*112)+'%)'}
+    else if(a.t==='up'){E.opacity=e;E.transform='translateY('+((1-e)*50)+'px)'}
+    else if(a.t==='fade'){E.opacity=e}
+    else if(a.t==='x'){E.opacity=e;E.transform='translateX('+(DIR*-(1-x)*90)+'px)'}
+    else if(a.t==='scale'){E.opacity=e;E.transform='scale('+(0.86+0.14*eBack(p))+')';E.transformOrigin=AR?'right center':'left center'}
+    else if(a.t==='phone'){E.opacity=clamp(p*3);E.transform='translateY('+((1-x)*900)+'px) rotate('+((1-x)*-7)+'deg)'}
+    else if(a.t==='fadeR'){E.opacity=e;E.transform='translateY('+((1-x)*400)+'px) rotate(-6deg)'}
+    else if(a.t==='count'){E.opacity=e;E.transform='translateY('+((1-x)*-60)+'px)'}
+  }
+  const push=1+0.025*(t/s.d);let op=1,ty=0;
+  if(!s.noExit&&t>s.d-.35){const q=eOut(clamp((t-(s.d-.35))/.35));op=1-q;ty=-40*q}
+  s.c.style.opacity=op;s.c.style.transform='translateY('+ty+'px) scale('+push+')';
+  s.el.style.clipPath=s.wipe&&t<.55?'inset('+((1-eExp(clamp(t/.55)))*100)+'% 0 0 0)':'none';
+}
+function seek(T){
+  let cur=SC.length-1;for(let i=0;i<SC.length;i++){if(T<SC[i].t0+SC[i].d){cur=i;break}}
+  SC.forEach(s=>{s.el.style.display='none';s.el.style.zIndex=1});
+  const s=SC[cur],t=Math.min(T-s.t0,s.d);
+  if(s.wipe&&t<.55&&cur>0){const p=SC[cur-1];p.el.style.display='block';draw(p,p.d-.001)}
+  s.el.style.display='block';s.el.style.zIndex=2;draw(s,t);
+}
+build();
+if(window.STUDIO.seek&&!Q.get('render')){let t0=performance.now();(function loop(){const t=((performance.now()-t0)/1000)%TOTAL;seek(t);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
