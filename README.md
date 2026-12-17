@@ -5,6 +5,8 @@ A personal money coach that lives on your iPhone. It tells you how much you can 
 - **App:** https://oshakkman.github.io/Rafiq-by-OOS/ (opens `/next/`)
 - **Guide (EN):** https://oshakkman.github.io/Rafiq-by-OOS/guide/
 - **Guide (AR):** https://oshakkman.github.io/Rafiq-by-OOS/guide/ar.html
+- **Intro film (bilingual, portrait):** `guide/video/intro-4k.mp4` (2160x3840) and `guide/video/intro.mp4` (1080x1920), made by `guide/intro_video.py`
+- **Overview with live demo:** https://oshakkman.github.io/Rafiq-by-OOS/guide/overview.html
 - **Setup video (30 s):** `guide/video/setup-en.mp4`, `guide/video/setup-ar.mp4`
 - **Privacy:** https://oshakkman.github.io/Rafiq-by-OOS/privacy/
 - **OOS social pack:** `oos-social/` (posts, reels, long video, captions in `CAPTIONS.md`)
@@ -17,7 +19,7 @@ A personal money coach that lives on your iPhone. It tells you how much you can 
 | `next/index.html` | The whole app in one file: screens, maths, fonts, logo. |
 | `next/sw.js` | Lets the app work offline. Bump `CACHE` on every release. |
 | `next/manifest.webmanifest`, `next/icon-*.png` | Name and icons for "Add to Home Screen". |
-| `guide/` | The guide page (EN `index.html`, AR `ar.html`), its look (`guide.css`), copy (`build.py`), screens (`img/`) and the 30-second setup videos (`video/`, made by `video.py`). The pages remember the chosen language, and the privacy page follows it. |
+| `guide/` | The guide's front door (`index.html`, `ar.html`, made by `intro.py`): a full-screen intro film that plays by itself, then three choices (full guide, privacy, app). The intro film is made by `intro_video.py` (voice clips go in `video/vo/`). The overview page (EN `overview.html`, AR `overview-ar.html`), its look (`guide.css`), copy (`build.py`), screens (`img/`) and the 30-second setup videos (`video/`, made by `video.py`). The pages remember the chosen language, and the privacy page follows it. |
 
 ## Where the data lives
 

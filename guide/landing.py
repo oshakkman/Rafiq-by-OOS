@@ -1,4 +1,5 @@
-"""RAFIQ landing page ("Get to know RAFIQ"): guide/index.html (EN) and guide/ar.html (AR).
+"""RAFIQ overview page ("Get to know RAFIQ"): guide/overview.html (EN) and guide/overview-ar.html (AR).
+The guide's front door (index.html / ar.html) is now the intro film page, made by intro.py.
 Short, interactive, made for launch and sharing. The full magazine guide lives in full.html / full-ar.html.
 Built by build.py; looks come from landing.css."""
 import hashlib, pathlib
@@ -40,9 +41,9 @@ T = {
 def landing(c, ICON, dot, by, FONTS, APP, SITE):
     t = T[c['lang']]; ar = c['lang'] == 'ar'
     me, other = ('ar', 'en') if ar else ('en', 'ar')
-    other_url = './' if ar else 'ar.html'
+    other_url = 'overview.html' if ar else 'overview-ar.html'
     full = c['file']
-    redirect = "if(s==='en')location.replace('./');" if ar else "if(s==='ar'||(!s&&/^ar/i.test(navigator.language||'')))location.replace('ar.html');"
+    redirect = "if(s==='en')location.replace('overview.html');" if ar else "if(s==='ar'||(!s&&/^ar/i.test(navigator.language||'')))location.replace('overview-ar.html');"
     arrow = f'<span class="arw">{ICON["arrow"]}</span>'
     vid = f'video/setup-{c["lang"]}'
     how = ''.join(f'<li><span class="n u">0{k+1}</span><p><b>{a}</b> {b}</p></li>' for k, (a, b) in enumerate(c['how']))
@@ -65,7 +66,7 @@ def landing(c, ICON, dot, by, FONTS, APP, SITE):
 <meta property="og:image" content="{SITE}guide/{vid}.jpg">
 <meta name="theme-color" content="#F4F2ED">
 <link rel="icon" type="image/png" href="img/mark.png">
-<link rel="alternate" hreflang="en" href="{SITE}guide/"><link rel="alternate" hreflang="ar" href="{SITE}guide/ar.html">
+<link rel="alternate" hreflang="en" href="{SITE}guide/overview.html"><link rel="alternate" hreflang="ar" href="{SITE}guide/overview-ar.html">
 <script>try{{var s=localStorage.getItem('rafiq.lang');{redirect}}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
