@@ -143,3 +143,4 @@ footer .links{display:flex;justify-content:center;gap:18px;margin:0}
 
 .lat{white-space:nowrap;unicode-bidi:isolate}
 .ltr{direction:ltr;unicode-bidi:isolate}
+#setup{scroll-margin-top:72px}
