@@ -1,16 +1,35 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RAFIQ by OOS — الخصوصية</title>
+<link rel="icon" type="image/png" href="../guide/img/mark.png">
+<script>try{var s=localStorage.getItem('rafiq.lang');if(s==='en')location.replace('./');}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Readex+Pro:wght@400;500;600&family=Alexandria:wght@800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F2ED;color:#111214;font:17px/1.55 -apple-system,system-ui,'Segoe UI',sans-serif}
-main{max-width:640px;margin:0 auto;padding:40px 22px 60px}
-h1{font-size:32px;line-height:1.1;margin:0 0 6px} h1 i,h2 i{font-style:normal;color:#E2A811}
-h2{font-size:19px;margin:30px 0 6px} p,li{margin:0 0 10px} ul{padding-inline-start:20px}
-.box{background:#111214;color:#fff;border-radius:18px;padding:18px 20px;margin:22px 0}
-.mu{color:#6B6B70;font-size:14px} a{color:#1A7AA3}
-</style></head><body><main>
-
-<p class="mu"><a href="./">English</a> · آخر تحديث 16 كانون الأول 2026</p>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F2ED;color:#111214;font:400 17px/1.6 'Readex Pro',-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{position:sticky;top:0;background:rgba(244,242,237,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(17,18,20,.06)}
+.top div{max-width:760px;margin:0 auto;padding:0 22px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px 'Unbounded',sans-serif}
+.brand img{width:34px;height:34px;border-radius:9px}
+i{font-style:normal;color:#E2A811}
+nav{display:flex;gap:8px;align-items:center}
+.lang{padding:9px 14px;border-radius:999px;border:1px solid #DCD7CD;background:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.btn{padding:10px 16px;border-radius:999px;background:#111214;color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:44px 22px 60px}
+h1,h2{font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+[dir=rtl] h1,[dir=rtl] h2{font-family:'Alexandria',sans-serif;font-weight:800;letter-spacing:0;line-height:1.35}
+h1{font-size:clamp(40px,8vw,64px);margin-bottom:14px}
+h2{font-size:21px;margin:34px 0 8px}
+p,li{margin:0 0 10px} ul{padding-inline-start:20px}
+.box{background:#111214;color:#fff;border-radius:22px;padding:22px 24px;margin:26px 0;font-size:18px}
+.mu{color:#6B6B70;font-size:14px}
+footer{max-width:760px;margin:0 auto;padding:0 22px 40px;color:#6B6B70;font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+</style></head><body>
+<header class="top"><div><a class="brand" href="../guide/ar.html"><img src="../guide/img/mark.png" alt=""><span>rafiq<i>.</i></span></a>
+<nav><a class="lang" href="./" data-lang="en">English</a><a class="btn" href="../next/">افتحوا التطبيق</a></nav></div></header>
+<main>
 <h1>الخصوصية<i>.</i></h1>
 <p>RAFIQ by OOS رفيقكم بالمصاري، وبيشتغل على تلفونكم.</p>
 <div class="box"><b>باختصار:</b> أرقامكم بتضل على تلفونكم. إحنا ما بنشوفها، ولا أي حدا غيرنا.</div>
@@ -32,4 +51,9 @@ h2{font-size:19px;margin:30px 0 6px} p,li{margin:0 0 10px} ul{padding-inline-sta
 <p>RAFIQ بيساعدكم تخططوا، وما بيعطي نصيحة مالية أو قانونية أو ضريبية.</p>
 <h2>تواصل<i>.</i></h2>
 <p>OOS — Order of Systems.</p>
-</main></body></html>
+<p class="mu">آخر تحديث 16 كانون الأول 2026</p>
+</main>
+<footer><a href="../guide/ar.html">الدليل</a><a href="./" data-lang="en">English</a></footer>
+<script>try{localStorage.setItem('rafiq.lang','ar')}catch(e){}
+document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('rafiq.lang',a.dataset.lang)}catch(e){}})});</script>
+</body></html>
