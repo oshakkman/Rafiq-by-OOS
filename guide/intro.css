@@ -20,7 +20,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   color:var(--soft);background:rgba(17,18,20,.42);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(244,242,237,.16)}
 .skip{top:calc(env(safe-area-inset-top) + 14px);right:calc(env(safe-area-inset-right) + 14px)}
 .skip i{width:1px;height:12px;background:rgba(244,242,237,.3)}
-.snd{bottom:calc(env(safe-area-inset-bottom) + 26px);left:50%;transform:translateX(-50%);padding:12px 20px;font-size:15px}
+.snd{bottom:calc(env(safe-area-inset-bottom) + 26px);left:50%;transform:translateX(-50%);padding:12px 18px;font-size:14px;white-space:nowrap;max-width:calc(100vw - 32px)}
 .snd .lb{display:flex;gap:10px}
 .snd .lb span+span::before{content:'·';margin-inline-end:10px;opacity:.5}
 .snd.on{opacity:.0;pointer-events:none;transition:opacity .6s}
