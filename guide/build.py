@@ -477,9 +477,9 @@ def print_page(c):
 </body></html>'''
 
 from landing import landing
-import intro
+import front
 if __name__ == '__main__':
-    intro.build()                                   # front door: index.html + ar.html (intro film, then three choices)
+    front.build(C, ICON, dot, by, FONTS, APP, SITE)  # front door: index.html + ar.html (scroll story, then the guide in five steps)
     for c in C.values():
         open(os.path.join(HERE, 'overview.html' if c['lang'] == 'en' else 'overview-ar.html'), 'w', encoding='utf-8').write(landing(c, ICON, dot, by, FONTS, APP, SITE))
         open(os.path.join(HERE, c['file']), 'w', encoding='utf-8').write(page(c))

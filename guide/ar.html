@@ -1,81 +1,171 @@
 <!DOCTYPE html>
-<html lang="ar" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RAFIQ · مدرّب مصاريكم</title>
-<meta name="description" content="شوفوا المقدّمة، وبعدين اقرأوا الدليل أو افتحوا التطبيق. مجاني، خاص، بدون تسجيل.">
+<meta name="description" content="رقم واحد هادي كل صبح: قديش بتقدروا تصرفوا اليوم بأمان وتضلّوا واصلين للراتب. مجاني، خاص، بدون تسجيل. دليل قصير بخمس خطوات.">
 <meta property="og:title" content="RAFIQ · مدرّب مصاريكم">
-<meta property="og:description" content="شوفوا المقدّمة، وبعدين اقرأوا الدليل أو افتحوا التطبيق. مجاني، خاص، بدون تسجيل.">
-<meta property="og:image" content="https://oshakkman.github.io/Rafiq-by-OOS/guide/video/intro-share.jpg">
+<meta property="og:description" content="رقم واحد هادي كل صبح: قديش بتقدروا تصرفوا اليوم بأمان وتضلّوا واصلين للراتب. مجاني، خاص، بدون تسجيل. دليل قصير بخمس خطوات.">
+<meta property="og:image" content="https://oshakkman.github.io/Rafiq-by-OOS/guide/video/setup-ar.jpg">
 <meta name="theme-color" content="#111214">
 <link rel="icon" type="image/png" href="img/mark.png">
-<link rel="apple-touch-icon" href="../next/icon-180.png">
 <link rel="alternate" hreflang="en" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/"><link rel="alternate" hreflang="ar" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/ar.html">
+<script>try{var s=localStorage.getItem('rafiq.lang');if(s==='en')location.replace('index.html');}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="intro.css?8ee4ec3a">
-<script>try{if(sessionStorage.getItem('rafiq.intro')==='done')document.documentElement.className='seen'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;700&family=Readex+Pro:wght@300;400;500;600&family=Alexandria:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="front.css?87c55f6b">
 </head>
-<body>
-<section class="film" id="film" aria-label="RAFIQ intro film">
-  <video id="v" playsinline webkit-playsinline muted autoplay preload="auto" poster="video/intro.jpg" disablepictureinpicture></video>
-  <button class="skip" id="skip" type="button"><span lang="en">Skip</span><i aria-hidden="true"></i><span lang="ar">تخطّي</span></button>
-  <button class="snd" id="snd" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lb"><span lang="en">Tap for sound</span><span lang="ar">اضغطوا للصوت</span></span></button>
-  <button class="play" id="play" type="button" aria-label="Play · شغّلوا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
-  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<body class="ar" data-tone="ink">
+<a class="sk" href="#guide">روحوا للدليل</a>
+
+<header class="top clear" id="top">
+  <div class="bar">
+    <a class="brand" href="#hero"><img src="img/mark.png" alt="" width="28" height="28"><span class="u">rafiq<i>.</i></span></a>
+    <nav class="mid"><a class="lk" href="#get">شو بتاخدوا</a><a class="lk" href="#how">كيف بيشتغل</a><a class="lk" href="#guide">الدليل</a><a class="lk" href="#privacy">الخصوصية</a></nav>
+    <div class="rt"><a class="lang" href="index.html" data-lang="en" hreflang="en">English</a><a class="btn gp" href="../next/">افتحوا التطبيق</a>
+      <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="افتحوا القائمة" data-l="افتحوا القائمة|سكّروا القائمة"><i></i><i></i></button></div>
+  </div>
+  <nav class="mm" id="mm" hidden><a href="#get">شو بتاخدوا</a><a href="#how">كيف بيشتغل</a><a href="#guide">الدليل</a><a href="#privacy">الخصوصية</a><a class="btn gp" href="../next/">افتحوا التطبيق</a></nav>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="sn" aria-label="الأقسام"><ol id="snl"></ol></nav>
+<p class="cur" aria-hidden="true"><b class="u" id="snN">01</b><span id="snOf" data-of="من"></span><span id="snT"></span></p>
+
+<main>
+<section class="hero" id="hero" data-tone="ink" data-name="RAFIQ">
+  <div class="hstg" id="hstg">
+    <svg class="cash" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+      <g class="grid"><path d="M0 100H1000M0 200H1000M0 300H1000"/></g>
+      <path class="ln" pathLength="1" d="M0 250L70 262L140 276L210 292L280 305L320 312L320 120L400 140L480 160L560 182L640 204L720 228L800 252L860 268L860 96L930 112L1000 128"/>
+      <circle class="pd" cx="320" cy="120" r="6"/><circle class="pd" cx="860" cy="96" r="6"/>
+    </svg>
+    <div class="pnl l" aria-hidden="true"></div><div class="pnl r" aria-hidden="true"></div>
+    <div class="ttl"><h1 class="wm u" dir="ltr" aria-label="RAFIQ"><span aria-hidden="true">r</span><span class="tl" aria-hidden="true"><b>a</b><b>f</b><b>i</b><b>q</b></span><i aria-hidden="true">.</i></h1></div>
+    <p class="meta m1">مدرّب مصاريكم</p><p class="meta m2">مجاني · خاص · بدون تسجيل</p><p class="meta m3" aria-hidden="true">انزلوا لتحت<span class="mo"></span></p>
+    <div class="aft" id="aft">
+      <p class="pitch">رقم واحد هادي، كل صبح<i>.</i></p>
+      <div class="num"><b class="u" dir="ltr">10.0 JOD</b><span>آمن تصرفوه اليوم</span></div>
+      <p class="ps">قديش بتقدروا تصرفوا اليوم بأمان، وتضلّوا واصلين للراتب.</p>
+      <div class="ctas"><a class="btn gp big" href="../next/">افتحوا RAFIQ<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ghost" href="#get">شوفوا كيف بيشتغل<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></div>
+    </div>
+  </div>
 </section>
 
-<main class="menu" id="menu">
-  <div class="in">
-    <header class="hd">
-      <img class="mk" src="img/mark.png" alt="" width="64" height="64">
-      <h1 class="u">rafiq<i>.</i></h1>
-      <p class="tag"><span lang="en">Your money coach.</span><span class="sep" aria-hidden="true"></span><span lang="ar" dir="rtl">مدرّب مصاريكم.</span></p>
-    </header>
-    <ol class="opts">
-      <li class="opt "><span class="n u">01</span>
-  <a class="en" lang="en" dir="ltr" href="full.html" data-lang="en"><span>Read the full guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="ar" lang="ar" dir="rtl" href="full-ar.html" data-lang="ar"><span>اقرأوا الدليل الكامل</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li><li class="opt "><span class="n u">02</span>
-  <a class="en" lang="en" dir="ltr" href="../privacy/" data-lang="en"><span>Privacy policy</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="ar" lang="ar" dir="rtl" href="../privacy/ar.html" data-lang="ar"><span>سياسة الخصوصية</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></li>
-      <li class="opt go"><span class="n u">03</span><a href="../next/" data-lang="keep"><span lang="en">Open the app</span><span lang="ar" dir="rtl">افتحوا التطبيق</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-    </ol>
-    <footer class="ft">
-      <button class="replay" id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span lang="en">Watch again</span><span lang="ar">شوفوها مرّة ثانية</span></button>
-      <p class="more"><a href="overview.html" data-lang="en">Live demo</a><a href="overview-ar.html" data-lang="ar" lang="ar">جرّبوا التطبيق</a></p>
-      <p class="by"><span>brought to you by</span><img src="img/logo-white.png" alt="OOS" height="18"></p>
-    </footer>
-  </div>
-</main>
-<noscript><style>.film{display:none}.menu{opacity:1;visibility:visible}</style></noscript>
+<section class="prob" id="problem" data-tone="ink" data-name="الراتب بيخلص قبل 20 بالشهر؟">
+  <div class="stage"><div class="say"><p class="ph" aria-hidden="true">الراتب بيخلص قبل 20 بالشهر؟</p><p class="ph" aria-hidden="true">الفواتير بتفاجئكم؟</p><p class="ph" aria-hidden="true">مش متأكدين رح توصلوا للراتب؟</p><h2 class="ph ans">رقم واحد بيحلّها<i>.</i></h2></div></div>
+</section>
 
-<script>
-(function(){
-var d=document,root=d.documentElement,v=d.getElementById('v'),film=d.getElementById('film'),menu=d.getElementById('menu'),
-    snd=d.getElementById('snd'),play=d.getElementById('play'),bar=d.getElementById('bar'),wantSound=false,shown=false;
-/* the sharpest file the screen can use: 4K portrait on big, sharp screens with a good connection */
-var c=navigator.connection||{},px=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1);
-var hi=px>=2400&&!c.saveData&&!/(^|-)(2g|3g)$/.test(c.effectiveType||'');
-v.src='video/'+(hi?'intro-4k.mp4':'intro.mp4');
-function showMenu(){if(shown)return;shown=true;try{sessionStorage.setItem('rafiq.intro','done')}catch(e){}
-  root.classList.add('done');v.pause();menu.querySelector('a').focus({preventScroll:true})}
-function start(){var p=v.play();if(p&&p.catch)p.catch(function(){root.classList.add('tap')})}
-function sound(on){wantSound=on;v.muted=!on;v.volume=1;snd.setAttribute('aria-pressed',on);snd.classList.toggle('on',on);if(on){root.classList.remove('tap');start()}}
-if(root.classList.contains('seen')){shown=true;root.classList.add('done');v.preload='metadata'}
-else{start();v.addEventListener('playing',function(){root.classList.remove('tap');root.classList.add('playing')})}
-v.addEventListener('timeupdate',function(){if(v.duration)bar.style.transform='scaleX('+(v.currentTime/v.duration)+')'});
-v.addEventListener('ended',showMenu);
-d.getElementById('skip').addEventListener('click',function(e){e.stopPropagation();showMenu()});
-snd.addEventListener('click',function(e){e.stopPropagation();sound(v.muted)});
-play.addEventListener('click',function(e){e.stopPropagation();sound(true)});
-/* a first tap anywhere on the film turns the sound on (browsers only allow sound after a tap) */
-film.addEventListener('click',function(){if(v.muted)sound(true);else if(v.paused)start()});
-d.getElementById('replay').addEventListener('click',function(){shown=false;root.classList.remove('done','seen');v.currentTime=0;bar.style.transform='scaleX(0)';sound(true)});
-d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!shown)showMenu()});
-/* remember the language people pick, so the guide and privacy pages open in it */
-d.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){var l=a.dataset.lang;if(l!=='keep')try{localStorage.setItem('rafiq.lang',l)}catch(e){}})});
-})();
-</script>
+<section class="band get" id="get" data-tone="soft" data-name="شو بتاخدوا">
+  <div class="hd rv"><p class="kk"><span class="kn">شو بتاخدوا</span></p><h2>حسبة أقل. راحة أكثر<i>.</i></h2></div>
+  <ul class="cards"><li class="rv"><figure class="shotf"><img src="img/today.jpg" alt="" width="780" height="1688" loading="lazy"></figure><h3>اعرفوا رقم اليوم<i>.</i></h3><p>بتصحوا وبتعرفوا قديش بتقدروا تصرفوا. بدون حسابات.</p></li><li class="rv"><figure class="shotf"><img src="img/ahead.jpg" alt="" width="780" height="1688" loading="lazy"></figure><h3>شوفوا الراتب جاي<i>.</i></h3><p>مصاريكم لـ 45 يوم لقدّام، مع يوم الراتب.</p></li><li class="rv"><figure class="shotf"><img src="img/debts.jpg" alt="" width="780" height="1688" loading="lazy"></figure><h3>خلّصوا ديونكم أسرع<i>.</i></h3><p>شوفوا التاريخ، وشو بيغيّر لو دفعتوا شوي زيادة.</p></li></ul>
+  <ul class="chips rv"><li>مجاني</li><li>خاص</li><li>بدون تسجيل</li><li>بيشتغل بدون إنترنت</li></ul>
+</section>
+
+<section class="band how" id="how" data-tone="white" data-name="كيف بيشتغل">
+  <div class="hd rv"><p class="kk"><span class="kn">كيف بيشتغل</span></p><h2>ثلاث سطور. رقم واحد<i>.</i></h2></div>
+  <div class="hgrid">
+    <ol class="lines"><li class="rv"><span class="n u">01</span><p><b>انتو بتدخّلوا</b> شو معكم وشو عليكم.</p></li><li class="rv"><span class="n u">02</span><p><b>RAFIQ بيحجز</b> كل فاتورة وقسط مستحق قبل الراتب.</p></li><li class="rv"><span class="n u">03</span><p><b>وبتاخدوا</b> اللي ضايل، مقسوم على الأيام لحد الراتب.</p></li></ol>
+    <figure class="split rv" aria-label="وين بتروح الـ 420 دينار">
+      <figcaption>وين بتروح الـ 420 دينار</figcaption>
+      <div class="sbar" dir="ltr"><span class="b1" style="--w:45.2%"><em class="u">190</em></span><span class="b2" style="--w:4.8%"></span><span class="b3" style="--w:50%"><em class="u">210</em></span></div>
+      <ul class="lg"><li><i class="k1"></i>فواتير وأقساط <b class="u" dir="ltr">190</b></li><li><i class="k2"></i>مصاريف ثابتة <b class="u" dir="ltr">20</b></li><li><i class="k3"></i>حر لحد الراتب <b class="u" dir="ltr">210</b></li></ul>
+      <p class="div">÷ 12 يوم لحد الراتب</p>
+      <div class="tiles" dir="ltr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="per"><b class="u" dir="ltr">17.5 JOD</b> <span>آمن تصرفوه كل يوم</span></p>
+    </figure>
+  </div>
+  <div class="calc rv">
+    <h3>جرّبوا رقمكم<i>.</i></h3>
+    <div class="cbox">
+      <div class="sl">
+        <label><span>المصاري اللي معكم</span><output id="o1" class="u">420</output><input type="range" id="i1" min="0" max="2000" step="10" value="420"></label>
+        <label><span>فواتير وأقساط قبل الراتب</span><output id="o2" class="u">190</output><input type="range" id="i2" min="0" max="1000" step="5" value="190"></label>
+        <label><span>أيام لحد الراتب</span><output id="o3" class="u">12</output><input type="range" id="i3" min="1" max="31" step="1" value="12"></label>
+      </div>
+      <div class="out"><p class="res"><b class="u" id="res">19.1</b><span class="u">JOD</span></p><p class="rl">آمن تصرفوه اليوم</p><div class="dots" id="dots" aria-hidden="true"></div><p class="cn">نسخة مبسّطة عشان تاخدوا فكرة. التطبيق بيحسب كل اشي.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gdiv" id="guide" data-tone="ink" data-name="الدليل">
+  <div class="hd rv"><p class="kk"><span class="kn">الدليل</span></p><h2 class="huge">خمس خطوات قصيرة<i>.</i></h2><p class="sub">بتعملوها مرة وحدة. وبعدها عشر ثواني باليوم.</p></div>
+  <ol class="gtoc rv"><li><a href="#s1"><span class="n u">01</span><span>جيبوه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li><li><a href="#s2"><span class="n u">02</span><span>جهّزوه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li><li><a href="#s3"><span class="n u">03</span><span>روتينكم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li><li><a href="#s4"><span class="n u">04</span><span>أربع شاشات</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li><li><a href="#s5"><span class="n u">05</span><span>إضافات</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li></ol>
+</section>
+
+<section class="band step s1" id="s1" data-tone="ink" data-name="جيبوه">
+  <div class="sh rv"><p class="kk"><span class="u">خطوة 01</span><span class="kn">جيبوه</span></p><h2>جيبوه على تلفونكم<i>.</i></h2><p class="sub">بدون App Store. بيفتح من رابط، وبيضل على الشاشة الرئيسية.</p></div>
+  <div class="sgrid">
+    <div class="inst rv" aria-hidden="true">
+      <div class="phn">
+        <div class="st t1"><div class="bub">اضغطوا مشاركة.</div><div class="fing">&#x1F447;</div></div>
+        <div class="st t2"><div class="menu"><span><svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg>Copy</span><span class="hi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Add to Home Screen</span><span><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20v-5"/></svg>Add Bookmark</span></div><div class="bub b2">وبعدين Add to Home Screen.</div><div class="fing f2">&#x1F447;</div></div>
+        <div class="st t3"><div class="home"><span></span><span></span><span class="app"><img src="img/mark.png" alt=""><em>RAFIQ</em></span><span></span></div><div class="bub b3">افتحوا RAFIQ. خلصنا.</div></div>
+        <div class="sbr"><i><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></i><b>oshakkman.github.io</b><i class="sh"><svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg></i></div>
+      </div>
+    </div>
+    <div>
+      <ol class="steps"><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span><div><h3>افتحوا الرابط على Safari</h3><p>أو امسحوا الكود بكاميرا التلفون.</p></div></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg></span><div><h3>اضغطوا مشاركة، وبعدين Add to Home Screen</h3><p>هيك بيفتح زي التطبيق، حتى بدون إنترنت.</p></div></li></ol>
+      <dl class="devs rv"><div><dt>أندرويد</dt><dd>من قائمة Chrome ⋮، اختاروا Add to Home screen.</dd></div><div><dt>آيباد، ويندوز، ماك</dt><dd>افتحوا الرابط بأي متصفح واحفظوه بالمفضّلة.</dd></div></dl>
+      <figure class="qr rv"><img src="img/qr.svg" alt="" width="96" height="96"><figcaption>على الكمبيوتر؟ امسحوا الكود بتلفونكم.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band step s2" id="s2" data-tone="soft" data-name="جهّزوه">
+  <div class="sh rv"><p class="kk"><span class="u">خطوة 02</span><span class="kn">جهّزوه</span></p><h2>جهّزوه بدقيقتين<i>.</i></h2><p class="sub">جهّزوا هدول، وبعدين جاوبوا على كم سؤال.</p></div>
+  <div class="sgrid r">
+    <div><h3 class="lh">جهّزوا هدول<i>.</i></h3><ul class="ready"><li class="rv" style="--i:0"><span class="tick" aria-hidden="true"></span><div><b>المصاري اللي معكم</b><span>اللي بالبنك وبالجزدان اليوم.</span></div></li><li class="rv" style="--i:1"><span class="tick" aria-hidden="true"></span><div><b>الراتب ويوم الراتب</b><span>الراتب الشهري واليوم اللي بينزل فيه.</span></div></li><li class="rv" style="--i:2"><span class="tick" aria-hidden="true"></span><div><b>الفواتير</b><span>المبلغ، يوم الاستحقاق، وكل قديش (شهري، سنوي أو مرة وحدة).</span></div></li><li class="rv" style="--i:3"><span class="tick" aria-hidden="true"></span><div><b>الديون</b><span>قديش عليكم، القسط الشهري، ونسبة الفايدة إذا بتعرفوها.</span></div></li><li class="rv" style="--i:4"><span class="tick" aria-hidden="true"></span><div><b>مصاريف ثابتة</b><span>اختياري. مصاريف ما إلها تاريخ محدد، زي البنزين أو الاشتراكات.</span></div></li></ul></div>
+    <div><h3 class="lh">وبعدين ضغطتين.</h3><ol class="steps lt"><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg></span><div><h3>اضغطوا <span class="lat">Set up in 2 minutes</span></h3><p>جاوبوا على كم سؤال. القائمة تحت هي كل اللي بدكم إياه.</p></div></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span><div><h3>اضغطوا <span class="lat">Show my number</span></h3><p>المبلغ الآمن لليوم جاهز.</p></div></li></ol>
+      <div class="mini rv" aria-hidden="true"><span class="ok">On track</span><b class="u" id="mini">0.0</b><span class="ml">آمن تصرفوه اليوم</span><i class="mb2"></i></div></div>
+  </div>
+</section>
+
+<section class="band step s3" id="s3" data-tone="gold" data-name="روتينكم">
+  <div class="sh rv"><p class="kk"><span class="u">خطوة 03</span><span class="kn">روتينكم</span></p><h2>روتينكم اليومي<i>.</i></h2><p class="sub">عشر ثواني باليوم. هاي كل العادة.</p></div>
+  <div class="sgrid r">
+    <ol class="rhythm"><li class="rv" style="--i:0"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></span><span class="when">الصبح</span><b>افتحوا RAFIQ واقرأوا رقمكم.</b></li><li class="rv" style="--i:1"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="when">لما تدفعوا</span><b>اضغطوا + وسجّلوها. عشر ثواني.</b></li><li class="rv" style="--i:2"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span class="when">ما صرفتوا اشي؟</span><b>اضغطوا <span class="lat">Nothing</span>. هيك الأرقام بتضل مزبوطة.</b></li><li class="rv" style="--i:3"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><span class="when">يوم الراتب</span><b>اضغطوا <span class="lat">Got it</span> لما ينزل الراتب.</b></li></ol>
+    <figure class="shotf mid rv"><img src="img/add.jpg" alt="" width="780" height="1688" loading="lazy"><figcaption>تسجيل دفعة: المبلغ، النوع، وحفظ.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band step s4" id="s4" data-tone="ink" data-name="أربع شاشات">
+  <div class="sh rv"><p class="kk"><span class="u">خطوة 04</span><span class="kn">أربع شاشات</span></p><h2>أربع شاشات. أربع أجوبة<i>.</i></h2><p class="sub">اضغطوا على شاشة لتشوفوا شو بتجاوب.</p></div>
+  <div class="tabs rv"><div class="tl2" role="tablist" id="tabs"><button class="tab" type="button" role="tab" id="tb0" aria-controls="tp0" aria-selected="true" tabindex="0"><span class="n u">01</span><span class="tn" dir="ltr">Today</span><span class="tq">قديش أصرف اليوم؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="tab" type="button" role="tab" id="tb1" aria-controls="tp1" aria-selected="false" tabindex="-1"><span class="n u">02</span><span class="tn" dir="ltr">Ahead</span><span class="tq">رح أوصل للراتب؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="tab" type="button" role="tab" id="tb2" aria-controls="tp2" aria-selected="false" tabindex="-1"><span class="n u">03</span><span class="tn" dir="ltr">Debts</span><span class="tq">إمتى أخلص ديوني؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="tab" type="button" role="tab" id="tb3" aria-controls="tp3" aria-selected="false" tabindex="-1"><span class="n u">04</span><span class="tn" dir="ltr">Coach</span><span class="tq">كيف وضعي؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div><div class="tps"><div class="tp" role="tabpanel" id="tp0" aria-labelledby="tb0"><figure class="shotf big"><img src="img/today.jpg" alt="RAFIQ · Today" width="780" height="1688" loading="lazy"></figure><div><p class="tg" dir="ltr">Today</p><h3>قديش أصرف اليوم؟</h3><p>رقمكم الآمن، اللي ضايل لليوم، وزر +.</p></div></div><div class="tp" role="tabpanel" id="tp1" aria-labelledby="tb1" hidden><figure class="shotf big"><img src="img/ahead.jpg" alt="RAFIQ · Ahead" width="780" height="1688" loading="lazy"></figure><div><p class="tg" dir="ltr">Ahead</p><h3>رح أوصل للراتب؟</h3><p>مصاريكم لـ 45 يوم. بدّلوا بين الخطة ومصروفكم الحقيقي.</p></div></div><div class="tp" role="tabpanel" id="tp2" aria-labelledby="tb2" hidden><figure class="shotf big"><img src="img/debts.jpg" alt="RAFIQ · Debts" width="780" height="1688" loading="lazy"></figure><div><p class="tg" dir="ltr">Debts</p><h3>إمتى أخلص ديوني؟</h3><p>كل ديونكم، تاريخ الخلاص، ومؤشر الدفع الزيادة.</p></div></div><div class="tp" role="tabpanel" id="tp3" aria-labelledby="tb3" hidden><figure class="shotf big"><img src="img/coach.jpg" alt="RAFIQ · Coach" width="780" height="1688" loading="lazy"></figure><div><p class="tg" dir="ltr">Coach</p><h3>كيف وضعي؟</h3><p>صحة مصاريكم، تنبيهات، <span class="lat">can I afford it?</span> ووعودكم.</p></div></div></div></div>
+</section>
+
+<section class="band step s5" id="s5" data-tone="soft" data-name="إضافات">
+  <div class="sh rv"><p class="kk"><span class="u">خطوة 05</span><span class="kn">إضافات</span></p><h2>ثلاث إضافات بتستاهل دقيقتين<i>.</i></h2><p class="sub">اختياري، وكل وحدة بتستاهل دقيقتين.</p></div>
+  <div class="exs"><details class="ex rv" open><summary><span class="n u">01</span><span class="et">دفعات Apple Pay بتنكتب لحالها.</span><span class="pm" aria-hidden="true"></span></summary><ol><li>بتطبيق <b>Notes</b>، اعملوا نوت اسمها <code>RAFIQ inbox</code>.</li><li>بـ <b>Shortcuts</b>: <b>Automation</b> ← <b>+</b> ← <b>Transaction</b>. اختاروا بطاقاتكم و<b>Run Immediately</b>.</li><li>اضغطوا <b>New Blank Automation</b>. ضيفوا <b>Text</b> فيه <b>Current Date</b> · <b>Merchant</b> · <b>Amount</b> (صيغة التاريخ <code>yyyy-MM-dd</code>).</li><li>ضيفوا <b>Append to Note</b> ← <code>RAFIQ inbox</code>. خلصنا.</li><li>وقت ما بدكم: انسخوا النوت. بـ RAFIQ اضغطوا <b>+</b> ← <b>Apple Pay import</b> ← <b>Paste</b> ← <b>Save</b>.</li></ol><p class="note">iOS 17 أو أحدث. الدفعات المحفوظة قبل بتنتجاهل.</p></details><details class="ex rv"><summary><span class="n u">02</span><span class="et">تذكيرات على الآيفون.</span><span class="pm" aria-hidden="true"></span></summary><ol><li>روحوا على <b>My data</b> ← <b>Reminders and iPhone alerts</b>.</li><li>اختاروا شو بدكم يذكّركم: التسجيل، فحص المصاري، الفواتير، الراتب، النسخة الاحتياطية.</li><li>اضغطوا <b>Make my iPhone alerts</b>، افتحوا الملف، وبعدين <b>Add All</b>.</li></ol><p class="note">التذكيرات بتنحفظ بالتقويم. RAFIQ نفسه ما بيبعت اشي.</p></details><details class="ex rv"><summary><span class="n u">03</span><span class="et">نسخة احتياطية كل أسبوع.</span><span class="pm" aria-hidden="true"></span></summary><ol><li>روحوا على <b>My data</b> ← <b>Save backup</b>. احفظوا الملف على Files أو iCloud Drive.</li><li>تلفون جديد؟ ضيفوا RAFIQ للشاشة الرئيسية، وبعدين <b>Restore a backup file</b>.</li></ol><p class="note">بياناتكم موجودة بس على هالتلفون، فالنسخة الاحتياطية هي أمانكم.</p></details></div>
+</section>
+
+<section class="band priv" id="privacy" data-tone="ocean" data-name="الخصوصية">
+  <div class="hd rv"><span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg></span><p class="kk"><span class="kn">الخصوصية</span></p><h2>أرقامكم ما بتطلع من تلفونكم<i>.</i></h2><p class="sub">بدون حساب. بدون سيرفر. بدون تتبّع.</p></div>
+  <ul class="store"><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><p>محفوظة بس بذاكرة المتصفح على هالآيفون، لـ RAFIQ لحاله.</p></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/></svg></span><p>في قاعدة أمان بالتطبيق بتمنعه يبعت بيانات لأي مكان.</p></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4 16.5v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><p>إذا شلتوا RAFIQ من الشاشة الرئيسية، بياناته بتروح معه. خلّوا عندكم نسخة احتياطية.</p></li></ul>
+  <p class="rv"><a class="btn wt" href="../privacy/ar.html">سياسة الخصوصية<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
+</section>
+
+<section class="band final" id="start" data-tone="gold" data-name="جاهزين">
+  <div class="fgrid">
+    <div class="rv"><h2 class="huge">جاهزين<i>؟</i></h2><p class="sub">مجاني، وبياخد دقيقتين.</p>
+      <p class="ctas"><a class="btn dk big" href="../next/">افتحوا RAFIQ<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
+      <figure class="qr"><img src="img/qr.svg" alt="" width="96" height="96"><figcaption>امسحوا الكود وافتحوا RAFIQ</figcaption></figure></div>
+    <ul class="more rv">
+      <li><a href="full-ar.html"><b>اقرأوا الدليل الكامل</b><span>كل شاشة وكل رقم، مشروح.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a href="overview-ar.html"><b>جرّبوا التطبيق</b><span>التطبيق الحقيقي بأرقام مثال.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a href="../privacy/ar.html"><b>سياسة الخصوصية</b><span>بدون حساب. بدون سيرفر. بدون تتبّع.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a href="RAFIQ-guide-AR.pdf" download><b>نزّلوا الـ PDF</b><span>PDF · A4</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="by"><span class="bt">من</span><img src="img/logo-black.png" alt="OOS"><span class="sep" aria-hidden="true"></span><span class="eg" dir="ltr" lang="en">engineering change<b>.</b></span></p>
+  <p class="legal">RAFIQ بيساعدكم تخططوا، ومش نصيحة مالية. الأرقام بالصور مثال.</p>
+  <p class="links"><a href="../privacy/ar.html">سياسة الخصوصية</a><a href="full-ar.html">اقرأوا الدليل الكامل</a><a href="index.html" data-lang="en" hreflang="en">English</a></p>
+</footer>
+<script>try{localStorage.setItem('rafiq.lang','ar')}catch(e){}</script>
+<script src="front.js?ae793c77"></script>
 </body>
 </html>

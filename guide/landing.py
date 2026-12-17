@@ -1,5 +1,5 @@
 """RAFIQ overview page ("Get to know RAFIQ"): guide/overview.html (EN) and guide/overview-ar.html (AR).
-The guide's front door (index.html / ar.html) is now the intro film page, made by intro.py.
+The guide's front door (index.html / ar.html) is made by front.py and links here as the live demo.
 Short, interactive, made for launch and sharing. The full magazine guide lives in full.html / full-ar.html.
 Built by build.py; looks come from landing.css."""
 import hashlib, pathlib
