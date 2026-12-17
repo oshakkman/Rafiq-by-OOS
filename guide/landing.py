@@ -9,7 +9,7 @@ T = {
   title='RAFIQ · Know what you can spend today',
   desc='One number every morning: what you can safely spend and still reach payday. Free, private, no sign-up. Try the live demo.',
   kick='Get to know RAFIQ',
-  sub='One number every morning: what you can safely spend today and still reach payday. Free, private, on your iPhone.',
+  sub='Your money coach. One calm number every morning: what you can safely spend today and still reach payday. Free, private, on any phone, tablet or computer.',
   try_='Try the live demo', tour='Take the guided tour', demo='The real app, with sample numbers. Tap anything.',
   wH='What it does, in three lines.',
   calcH='Try your own number.', calcS='Move the sliders. RAFIQ does this every morning, with your bills, debts and regular costs.',
@@ -18,12 +18,13 @@ T = {
   setH='set up in 2 minutes.', bubble=('Tap Share.', 'Then Add to Home Screen.', 'Open RAFIQ. Done.'), a2h='Add to Home Screen',
   vidH='Watch the 30-second setup.', snd=('Sound on', 'Sound off'),
   full='Read the full guide', fullS='Every screen, every number, explained.',
-  free='Free', priv='Private', nosign='No sign-up', off='Works offline'),
+  free='Free', priv='Private', nosign='No sign-up', off='Works offline', anyd='Any device',
+  dev=('Android', 'Chrome menu ⋮, then Add to Home screen.', 'iPad, Windows, Mac', 'Open the link in any browser. Bookmark it, or tap Install in the address bar.')),
 'ar': dict(
   title='RAFIQ · اعرفوا قديش بتقدروا تصرفوا اليوم',
   desc='رقم واحد كل صبح: قديش بتقدروا تصرفوا بأمان وتضلّوا واصلين للراتب. مجاني، خاص، بدون تسجيل. جرّبوه هلّق.',
   kick='تعرّفوا على RAFIQ',
-  sub='رقم واحد كل صبح: قديش بتقدروا تصرفوا اليوم بأمان وتضلّوا واصلين للراتب. مجاني، خاص، على الآيفون.',
+  sub='مدرّب مصاريكم. رقم واحد هادي كل صبح: قديش بتقدروا تصرفوا اليوم بأمان وتضلّوا واصلين للراتب. مجاني، خاص، على أي تلفون أو تابلت أو كمبيوتر.',
   try_='جرّبوا التطبيق', tour='خذوا جولة', demo='هاد التطبيق الحقيقي بأرقام مثال، وواجهته بالإنجليزي حالياً. اضغطوا على أي اشي.',
   wH='شو بيعمل، بثلاث سطور.',
   calcH='جرّبوا رقمكم.', calcS='حرّكوا المؤشرات. RAFIQ بيعمل هالحسبة كل صبح، مع فواتيركم وديونكم ومصاريفكم الثابتة.',
@@ -32,7 +33,8 @@ T = {
   setH='جهّزوه بدقيقتين.', bubble=('اضغطوا مشاركة.', 'وبعدين Add to Home Screen.', 'افتحوا RAFIQ. خلصنا.'), a2h='Add to Home Screen',
   vidH='شوفوا التجهيز بـ 30 ثانية.', snd=('شغّلوا الصوت', 'سكّروا الصوت'),
   full='اقرأوا الدليل الكامل', fullS='كل شاشة وكل رقم، مشروح.',
-  free='مجاني', priv='خاص', nosign='بدون تسجيل', off='بيشتغل بدون إنترنت'),
+  free='مجاني', priv='خاص', nosign='بدون تسجيل', off='بيشتغل بدون إنترنت', anyd='على أي جهاز',
+  dev=('أندرويد', 'من قائمة Chrome ⋮، اختاروا Add to Home screen.', 'آيباد، ويندوز، ماك', 'افتحوا الرابط بأي متصفح. احفظوه بالمفضّلة، أو اضغطوا Install بشريط العنوان.')),
 }
 
 def landing(c, ICON, dot, by, FONTS, APP, SITE):
@@ -46,7 +48,7 @@ def landing(c, ICON, dot, by, FONTS, APP, SITE):
     how = ''.join(f'<li><span class="n u">0{k+1}</span><p><b>{a}</b> {b}</p></li>' for k, (a, b) in enumerate(c['how']))
     steps = ''.join(f'<li><span class="ic">{ICON[i]}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, h, p in c['steps'])
     vals = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in c['vals'][:3])
-    chips = ''.join(f'<li>{x}</li>' for x in (t['free'], t['priv'], t['nosign'], t['off']))
+    chips = ''.join(f'<li>{x}</li>' for x in (t['free'], t['priv'], t['nosign'], t['off'], t['anyd']))
     share = '<svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg>'
     plus = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'
     back = '<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>'
@@ -121,7 +123,7 @@ def landing(c, ICON, dot, by, FONTS, APP, SITE):
         <div class="bar"><i>{back}</i><b>oshakkman.github.io</b><i class="sh">{share}</i></div>
       </div>
     </div>
-    <ol class="steps">{steps}</ol>
+    <div><ol class="steps">{steps}</ol><dl class="devs"><div><dt>{t['dev'][0]}</dt><dd>{t['dev'][1]}</dd></div><div><dt>{t['dev'][2]}</dt><dd>{t['dev'][3]}</dd></div></dl></div>
   </div>
   <div class="vid"><div class="vbox"><video id="v" src="{vid}.mp4" poster="{vid}.jpg" playsinline muted loop preload="metadata" width="1080" height="1350"></video>
     <button class="snd" id="snd" type="button" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span><em>{t['snd'][0]}</em></button></div>

@@ -222,3 +222,9 @@ footer.wrap{padding-top:40px;padding-bottom:56px;border-top:2px solid var(--ink)
   .vid{margin-top:64px;gap:30px;text-align:center}
   .more{grid-template-columns:1fr}
 }
+.devs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 0}
+.devs div{border:1px dashed #3a3b40;border-radius:18px;padding:16px 18px}
+.devs dt{font:700 13px 'Unbounded',sans-serif;color:var(--gold);margin-bottom:4px}
+.ar .devs dt{font:800 14px 'Alexandria',sans-serif}
+.devs dd{margin:0;color:#a4a4aa;font-size:14px}
+@media (max-width:720px){.devs{grid-template-columns:1fr}}
