@@ -381,7 +381,7 @@ form{display:grid;gap:20px}
     <p class="lead">Tell us where it gets messy.</p>
   </div>
   <div class="rv" id="fwrap">
-    <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="website" novalidate aria-describedby="st"><input type="hidden" name="subject" value="New message from the OOS website">
+    <form id="f" novalidate aria-describedby="st">
       <div class="fl"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" maxlength="80" required aria-describedby="fn-e"><span class="err" id="fn-e"></span></div>
       <div class="fl"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="fe-e" spellcheck="false"><span class="err" id="fe-e"></span></div>
       <div class="fl"><label for="fc">Company <span class="opt">(optional)</span></label><input id="fc" name="company" autocomplete="organization" maxlength="100"></div>
@@ -591,7 +591,8 @@ sizeTails();D.fonts?.ready.then(()=>{sizeTails();portal()});addEventListener('re
 
 
 
-/* ---------- contact form: Netlify Forms ---------- */
+/* ---------- contact form: FormSubmit (free). Put the receiving address, or FormSubmit's private code for it, in FORM_TO ---------- */
+const FORM_TO='';
 const f=$('#f'),st=$('#st'),btn=$('#fs'),KEY='oos-draft';
 try{const dr=JSON.parse(localStorage.getItem(KEY)||'null');if(dr)for(const k of['name','email','company','message'])if(dr[k])f.elements[k].value=dr[k]}catch(e){}
 f.addEventListener('input',e=>{try{const d=Object.fromEntries(new FormData(f));delete d.website;localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}if(e.target.getAttribute('aria-invalid')==='true')check(e.target.name)});
@@ -603,8 +604,10 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();if(btn.disabled)retur
   const d=Object.fromEntries(new FormData(f));if(d.website){thanks(d.name.trim());return}
   btn.disabled=true;btn.classList.add('sending');btn.textContent='Sending…';f.setAttribute('aria-busy','true');st.className='st';st.textContent='Sending your message…';
   const fail=m=>{st.className='st bad';st.textContent=m;btn.disabled=false;btn.classList.remove('sending');btn.textContent='Try again';f.removeAttribute('aria-busy')};
-  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-    if(!r.ok)throw new Error('HTTP '+r.status);try{localStorage.removeItem(KEY)}catch(e){}thanks(d.name.trim())}
+  if(!FORM_TO)return fail("Sending isn't switched on yet. Your message is kept on this device. Please try again soon.");
+  try{const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({name:d.name.trim(),email:d.email.trim(),company:(d.company||'').trim(),message:d.message.trim(),_subject:'New message from the OOS website',_template:'table',_captcha:'false'})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error('HTTP '+r.status);try{localStorage.removeItem(KEY)}catch(e){}thanks(d.name.trim())}
   catch(e){console.warn(e);fail("That didn't send. Your message is still here. Please try again.")}});
 function thanks(name){const box=mk('div','done');box.tabIndex=-1;
   box.innerHTML='<svg class="ck" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#111214"/><path d="M19 33l9 9 17-19" fill="none" stroke="#E2A811" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>';
