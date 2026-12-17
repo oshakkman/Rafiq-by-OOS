@@ -186,10 +186,10 @@ def front(c, ICON, dot, by, FONTS, APP, SITE):
     <ol class="lines">{how}</ol>
     <figure class="split rv" aria-label="{sx[0]}">
       <figcaption>{sx[0]}</figcaption>
-      <div class="sbar" dir="ltr"><span class="b1" style="--w:45.2%"><em class="u">190</em></span><span class="b2" style="--w:4.8%"></span><span class="b3" style="--w:50%"><em class="u">210</em></span></div>
+      <div class="sbar"><span class="b1" style="--w:45.2%"><em class="u">190</em></span><span class="b2" style="--w:4.8%"></span><span class="b3" style="--w:50%"><em class="u">210</em></span></div>
       <ul class="lg"><li><i class="k1"></i>{sx[1]} <b class="u" dir="ltr">190</b></li><li><i class="k2"></i>{sx[2]} <b class="u" dir="ltr">20</b></li><li><i class="k3"></i>{sx[3]} <b class="u" dir="ltr">210</b></li></ul>
       <p class="div">{sx[4]}</p>
-      <div class="tiles" dir="ltr">{tiles}</div>
+      <div class="tiles">{tiles}</div>
       <p class="per"><b class="u" dir="ltr">17.5 JOD</b> <span>{sx[5]}</span></p>
     </figure>
   </div>
