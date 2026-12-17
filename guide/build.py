@@ -5,6 +5,8 @@ The setup videos live in guide/video/ and are made by guide/video.py."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = '../next/'
+import hashlib, pathlib
+CSSV = hashlib.md5(pathlib.Path(__file__).with_name('guide.css').read_bytes()).hexdigest()[:8]
 SITE = 'https://oshakkman.github.io/Rafiq-by-OOS/'
 
 C = {
@@ -125,7 +127,7 @@ def page(c):
 <script>try{{var s=localStorage.getItem('rafiq.lang');{redirect}}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide.css?{CSSV}">
 </head>
 <body class="{me}">
 <header class="top"><div class="wrap">
