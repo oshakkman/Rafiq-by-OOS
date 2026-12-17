@@ -13,7 +13,7 @@ L = lambda s: f'<span class="lat">{s}</span>'   # app words stay in English, iso
 
 C = {
 'en': dict(
-  lang='en', dir='ltr', file='index.html', other='ar.html', priv='../privacy/', pdf='RAFIQ-guide-EN.pdf',
+  lang='en', dir='ltr', file='full.html', other='full-ar.html', home='./', priv='../privacy/', pdf='RAFIQ-guide-EN.pdf',
   title='RAFIQ guide · Know what you can spend today',
   desc='What RAFIQ is, why it helps, how to set it up, how to use it, and exactly what it tracks. Free, private, no sign-up.',
   switch='عربي', open='Open the app', dl='Download the PDF',
@@ -110,7 +110,7 @@ C = {
   pdf_scan='Scan to open RAFIQ', pdf_page='RAFIQ guide'),
 
 'ar': dict(
-  lang='ar', dir='rtl', file='ar.html', other='./', priv='../privacy/ar.html', pdf='RAFIQ-guide-AR.pdf',
+  lang='ar', dir='rtl', file='full-ar.html', other='full.html', home='ar.html', priv='../privacy/ar.html', pdf='RAFIQ-guide-AR.pdf',
   title='دليل RAFIQ · اعرفوا قديش بتقدروا تصرفوا اليوم',
   desc='شو هو RAFIQ، ليش بيفرق، كيف تجهزوه، كيف تستعملوه، وشو بالزبط بيحسب. مجاني، خاص، بدون تسجيل.',
   switch='English', open='افتحوا التطبيق', dl='نزّلوا الـ PDF',
@@ -301,7 +301,7 @@ def parts(c, pr=False):
 def page(c):
     ar = c['lang'] == 'ar'
     me, other = ('ar', 'en') if ar else ('en', 'ar')
-    redirect = "if(s==='en')location.replace('./');" if ar else "if(s==='ar'||(!s&&/^ar/i.test(navigator.language||'')))location.replace('ar.html');"
+    redirect = "if(s==='en')location.replace('full.html');" if ar else "if(s==='ar')location.replace('full-ar.html');"
     arrow = f'<span class="arw">{ICON["arrow"]}</span>'
     vid = f'video/setup-{c["lang"]}'
     P, ic = parts(c)
@@ -322,7 +322,7 @@ def page(c):
 <meta property="og:image" content="{SITE}guide/{vid}.jpg">
 <meta name="theme-color" content="#F4F2ED">
 <link rel="icon" type="image/png" href="img/mark.png">
-<link rel="alternate" hreflang="en" href="{SITE}guide/"><link rel="alternate" hreflang="ar" href="{SITE}guide/ar.html">
+<link rel="alternate" hreflang="en" href="{SITE}guide/full.html"><link rel="alternate" hreflang="ar" href="{SITE}guide/full-ar.html">
 <script>try{{var s=localStorage.getItem('rafiq.lang');{redirect}}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
@@ -330,7 +330,7 @@ def page(c):
 </head>
 <body class="{me}">
 <header class="top"><div class="wrap">
-  <a class="brand" href="./"><img src="img/mark.png" alt=""><span class="u">rafiq<i>.</i></span></a>
+  <a class="brand" href="{c['home']}"><img src="img/mark.png" alt=""><span class="u">rafiq<i>.</i></span></a>
   <nav><a class="lang" href="{c['other']}" data-lang="{other}" hreflang="{other}">{c['switch']}</a><a class="btn sm" href="{APP}">{c['open']}{arrow}</a></nav>
 </div>
 <div class="chap"><div class="wrap">{nav}</div><span class="prog" aria-hidden="true"></span></div></header>
@@ -476,8 +476,10 @@ def print_page(c):
   {foot(6)}</section>
 </body></html>'''
 
+from landing import landing
 if __name__ == '__main__':
     for c in C.values():
+        open(os.path.join(HERE, c['home'] if c['home'] != './' else 'index.html'), 'w', encoding='utf-8').write(landing(c, ICON, dot, by, FONTS, APP, SITE))
         open(os.path.join(HERE, c['file']), 'w', encoding='utf-8').write(page(c))
         open(os.path.join(HERE, f'print-{c["lang"]}.html'), 'w', encoding='utf-8').write(print_page(c))
     print('built', ', '.join(c['file'] for c in C.values()), '+ print-en.html, print-ar.html')

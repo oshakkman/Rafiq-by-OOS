@@ -25,23 +25,7 @@ const TAGS = {
   },
 };
 
-const REELCAP = {
-  r01: ['Order of Systems: when the work runs the same way every day, whoever is in the room. Follow for one useful system every week.', 'ترتيب الأنظمة: لما الشغل يمشي بنفس الطريقة كل يوم، مهما كان مين موجود. تابعونا: كل أسبوع نظام واحد مفيد.'],
-  r02: ['Three phrases that quietly cost money. Decide once. Write it down. Which one do you hear most?', 'تلات جمل بتكلفنا مصاري بهدوء. قرّروا مرة واكتبوها. أي وحدة بتسمعوها أكثر؟'],
-  r03: ['If everything connects through you, the business stops when you do. Write down one thing only you do. Start there.', 'إذا كل اشي بيمر من عندكم، المشروع بيوقف لما توقفوا. اكتبوا شغلة وحدة بس انتو بتعملوها. ومن هون ابدأوا.'],
-  r04: ['Five things to sort before you take leave. Save this for your next holiday.', 'خمس أشياء رتّبوها قبل الإجازة. احفظوها لإجازتكم الجاية.'],
-  r05: ['Chat groups are for talking. Tasks, files and decisions need a home. Move the work out of the group.', 'الجروب للحكي. المهام والملفات والقرارات بدها مكان. انقلوا الشغل من الجروب.'],
-  r06: ['Likely (1 to 3) × Impact (1 to 3). A 9 means act this week. Try it on one risk today.', 'الاحتمال (1 لـ 3) × الأثر (1 لـ 3). العلامة 9 يعني تحرّكوا هالأسبوع. جرّبوها على خطر واحد اليوم.'],
-  r07: ['A standard operating procedure (SOP) is just verbs. One line each. One page. Save this.', 'الـ SOP (طريقة الشغل المكتوبة) مجرد أفعال. سطر لكل وحدة. صفحة وحدة. احفظوها.'],
-  r08: ['One approval rule can give you days back. Set a limit. Below it, people decide.', 'قاعدة موافقة وحدة بترجعلكم أيام. حطوا حد. تحته، الناس بتقرر.'],
-  r09: ['Five numbers, once a month. That is your report. Save it for the 1st.', 'خمس أرقام، مرة بالشهر. هاد تقريركم. احفظوها لأول الشهر.'],
-  r10: ['Four versions of one file is zero versions. One source of truth.', 'أربع نسخ من نفس الملف يعني ولا نسخة. مصدر واحد للحقيقة.'],
-  r11: ['Every meeting ends with an owner, a date and a next step. Or it was just a chat.', 'كل اجتماع لازم يخلص بمسؤول وتاريخ وخطوة جاية. وإلا كان مجرد حكي.'],
-  r12: ['The work is fast. The waiting is slow. Find your longest wait and fix it first.', 'الشغل سريع. الانتظار هو البطيء. لاقوا أطول انتظار وصلّحوه أول.'],
-  r13: ['Hustle gets you started. Systems get you further. Small steps, every week.', 'التعب بيبلّشكم. الأنظمة بتوصّلكم. خطوات صغيرة، كل أسبوع.'],
-  r14: ['We built RAFIQ: one number every morning, what is safe to spend today. Free, private, on your phone. Guide in bio.', 'عملنا RAFIQ: رقم واحد كل صبح، قديش آمن تصرفوا اليوم. مجاني، خاص، على تلفونكم. الدليل بالبايو.'],
-  r15: ['Could your business run two weeks without you? Comment "not yet". Next week, we start there.', 'مشروعكم بيمشي أسبوعين بدونكم؟ اكتبوا "لسا". الأسبوع الجاي، من هون بنبلّش.'],
-};
+const REELCAP = Object.fromEntries(C.reels.map(r => [r.id, [r.cap.en, r.cap.ar]]));
 
 const T = {
   en: {
@@ -57,11 +41,11 @@ const T = {
     ],
     s2: '2. Where to post and how',
     plat: [
-      ['Instagram', 'Feed: upload the PNG slides of a post as one carousel (4:5, 1080×1350). Reels: upload the MP4 and add trending audio inside Instagram (the files have a silent track on purpose). Pick the cover frame or upload the `-cover.jpg`.'],
-      ['LinkedIn', 'Upload the `LinkedIn-…pdf` as a document post: it shows as a swipeable carousel. Give the document a title (use the post headline). Single posts: upload the PNG. Post from your personal profile first and reshare to the OOS page: personal posts reach more people.'],
-      ['YouTube', 'Upload reels as Shorts (vertical, under 60 s). Title = reel headline + #Shorts. Use the Community tab for single posts and polls.'],
-      ['TikTok', 'Reels as videos (add trending audio in-app). Carousels as photo posts.'],
-      ['Facebook', 'Same as Instagram (cross-post from Meta Business Suite).'],
+      ['Instagram', 'Feed: upload the PNG slides of a post as one carousel (4:5, 1080×1350). Reels: upload the MP4 from `out/reels/instagram-tiktok-shorts/`. Each one already has its own music bed, so post it as is (or swap in a trending sound in-app if you like). Pick the cover frame or upload the cover from `out/reels/covers/`.'],
+      ['LinkedIn', 'Upload the `LinkedIn-…pdf` as a document post: it shows as a swipeable carousel. Give the document a title (use the post headline). Single posts: upload the PNG. Videos: use the square files in `out/reels/linkedin/`: they fill more of the feed than vertical ones. Post from your personal profile first and reshare to the OOS page: personal posts reach more people.'],
+      ['YouTube', 'Two ways. Shorts: the vertical files in `out/reels/instagram-tiktok-shorts/`, title = reel headline + #Shorts. Regular videos: the widescreen files in `out/reels/youtube-facebook/`, or the 2-minute `OOS-15-systems-EN.mp4` as one video. Use the Community tab for single posts and polls.'],
+      ['TikTok', 'Reels from `out/reels/instagram-tiktok-shorts/` (music included). Carousels as photo posts.'],
+      ['Facebook', 'Feed posts: same as Instagram (cross-post from Meta Business Suite). Videos: the widescreen files in `out/reels/youtube-facebook/` play well on desktop and in the Watch tab; Reels use the vertical files.'],
       ['X and Threads', 'Post the first slide + the caption shortened to its first two lines. Optional.'],
     ],
     s3: '3. Profile setup',
@@ -107,11 +91,11 @@ const T = {
     ],
     s2: '2. وين ننشر وكيف',
     plat: [
-      ['إنستغرام', 'الفيد: نزّلوا صور البوست ككاروسيل واحد (4:5، 1080×1350). الريلز: نزّلوا الـ MP4 وزيدوا صوت ترند من داخل إنستغرام (الملفات فيها صوت صامت عن قصد). اختاروا صورة الغلاف أو نزّلوا ملف `-cover.jpg`.'],
-      ['لينكدإن', 'نزّلوا ملف `LinkedIn-…pdf` كـ document post: بيطلع كاروسيل بينسحب. سمّوا الملف بعنوان البوست. البوستات المفردة: نزّلوا الصورة. انشروا من حسابكم الشخصي أول وبعدين شاركوها على صفحة OOS: الحساب الشخصي بيوصل لناس أكثر.'],
-      ['يوتيوب', 'الريلز كـ Shorts. العنوان = عنوان الريل + #Shorts. استعملوا تبويب Community للبوستات المفردة والاستفتاءات.'],
-      ['تيك توك', 'الريلز كفيديوهات (زيدوا صوت ترند من التطبيق). الكاروسيل كبوست صور.'],
-      ['فيسبوك', 'نفس إنستغرام (انشروا مع بعض من Meta Business Suite).'],
+      ['إنستغرام', 'الفيد: نزّلوا صور البوست ككاروسيل واحد (4:5، 1080×1350). الريلز: نزّلوا الـ MP4 من `out/reels/instagram-tiktok-shorts/`. كل ريل فيه موسيقى خاصة فيه، فانشروه زي ما هو (أو بدّلوا بصوت ترند من التطبيق إذا حبيتوا). اختاروا صورة الغلاف أو نزّلوها من `out/reels/covers/`.'],
+      ['لينكدإن', 'نزّلوا ملف `LinkedIn-…pdf` كـ document post: بيطلع كاروسيل بينسحب. سمّوا الملف بعنوان البوست. البوستات المفردة: نزّلوا الصورة. الفيديوهات: استعملوا الملفات المربعة من `out/reels/linkedin/`: بتعبّي الفيد أكثر من العمودية. انشروا من حسابكم الشخصي أول وبعدين شاركوها على صفحة OOS: الحساب الشخصي بيوصل لناس أكثر.'],
+      ['يوتيوب', 'طريقتين. Shorts: الملفات العمودية من `out/reels/instagram-tiktok-shorts/`، والعنوان = عنوان الريل + #Shorts. فيديوهات عادية: الملفات العريضة من `out/reels/youtube-facebook/`، أو فيديو `OOS-15-systems-AR.mp4` اللي مدته دقيقتين. استعملوا تبويب Community للبوستات المفردة والاستفتاءات.'],
+      ['تيك توك', 'الريلز من `out/reels/instagram-tiktok-shorts/` (الموسيقى موجودة). الكاروسيل كبوست صور.'],
+      ['فيسبوك', 'البوستات: نفس إنستغرام (انشروا مع بعض من Meta Business Suite). الفيديوهات: الملفات العريضة من `out/reels/youtube-facebook/` بتظهر منيح على الكمبيوتر وبتبويب Watch، والريلز بالملفات العمودية.'],
       ['X وثريدز', 'أول صورة + أول سطرين من الكابشن. اختياري.'],
     ],
     s3: '3. تجهيز الحسابات',
@@ -205,6 +189,6 @@ for (const l of ['en', 'ar']) {
 const q = s => '"' + String(s).replace(/"/g, '""') + '"';
 const rows = [['type', 'id', 'lang', 'files', 'caption', 'hashtags']];
 for (const p of C.posts) for (const l of ['en', 'ar']) rows.push(['post', p.id, l, dir(p, l), p.cap[l], `${TAGS[l].core} ${TAGS[l][p.series]}`]);
-for (const r of C.reels) for (const l of ['en', 'ar']) rows.push(['reel', r.id, l, `out/reels/${l}/${r.id}-${r.slug}.mp4`, REELCAP[r.id][l === 'en' ? 0 : 1], `${TAGS[l].core} ${TAGS[l].s101}`]);
+for (const r of C.reels) for (const l of ['en', 'ar']) rows.push(['reel', r.id, l, `out/reels/instagram-tiktok-shorts/${l}/${r.id}-${r.slug}.mp4`, REELCAP[r.id][l === 'en' ? 0 : 1], `${TAGS[l].core} ${TAGS[l].s101}`]);
 fs.writeFileSync(path.join(D, 'captions.csv'), '\ufeff' + rows.map(r => r.map(q).join(',')).join('\n'));
 console.log('playbook written');

@@ -39,28 +39,45 @@ async function pdfs(b) {
   }
   console.log('pdfs done');
 }
-async function reel(b, r, lang) {
-  const d = path.join(OUT, 'reels', lang); mk(d);
+const FMTS = { '9x16': ['instagram-tiktok-shorts', 1080, 1920], '1x1': ['linkedin', 1080, 1080], '16x9': ['youtube-facebook', 1920, 1080] };
+const MOOD = { r01: 'deep', r02: 'drive', r03: 'deep', r04: 'bright', r05: 'drive', r06: 'drive', r07: 'bright', r08: 'launch', r09: 'bright', r10: 'launch', r11: 'drive', r12: 'deep', r13: 'drive', r14: 'bright', r15: 'launch' };
+function music(r) { // original track per reel, cached in .music/ (not committed)
+  const d = path.join(ROOT, '.music'); mk(d); const f = path.join(d, `${r.id}.wav`);
+  if (!fs.existsSync(f)) require('child_process').execFileSync('python3', [path.join(ROOT, 'music.py'), f, String(r.dur), MOOD[r.id], String(r.dur - 1.3), String(C.reels.indexOf(r) + 3)]);
+  return f;
+}
+async function reel(b, r, lang, fmt) {
+  const [folder, W, H] = FMTS[fmt], d = path.join(OUT, 'reels', folder, lang); mk(d);
   const file = path.join(d, `${r.id}-${r.slug}.mp4`), FPS = 30, N = r.dur * FPS;
-  const pg = await open(b, `kind=reel&id=${r.id}&lang=${lang}`, 1080, 1920);
+  const pg = await open(b, `kind=reel&id=${r.id}&lang=${lang}&fmt=${fmt}`, W, H);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', file]);
+    '-i', music(r), '-filter:a', 'loudnorm=I=-16:TP=-1.5:LRA=7', '-ar', '48000', '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', file]);
   for (let i = 0; i < N; i++) {
     await pg.evaluate(t => window.STUDIO.seek(t), i / FPS);
     const buf = await pg.screenshot({ type: 'jpeg', quality: 92 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
   }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); await pg.close();
-  console.log('reel', lang, r.id);
+  console.log('reel', fmt, lang, r.id);
 }
 async function reels(b) {
-  const jobs = []; for (const r of C.reels) if (!only || r.id === only) for (const lang of (process.env.LANGS || 'en,ar').split(',')) jobs.push([r, lang]);
-  await pool(jobs, 4, ([r, lang]) => reel(b, r, lang));
+  const jobs = []; for (const fmt of (process.env.FMTS || '9x16,1x1,16x9').split(','))
+    for (const r of C.reels) if (!only || r.id === only) for (const lang of (process.env.LANGS || 'en,ar').split(',')) jobs.push([r, lang, fmt]);
+  C.reels.forEach(music);
+  await pool(jobs, 4, ([r, lang, fmt]) => reel(b, r, lang, fmt));
+  // one long YouTube video per language: all 15 widescreen reels back to back
+  if (!only) for (const lang of ['en', 'ar']) {
+    const d = path.join(OUT, 'reels', 'youtube-facebook', lang), list = path.join(d, 'list.txt');
+    if (!fs.existsSync(d)) continue;
+    fs.writeFileSync(list, C.reels.map(r => `file '${r.id}-${r.slug}.mp4'`).join('\n'));
+    require('child_process').execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', path.join(OUT, 'reels', 'youtube-facebook', `OOS-15-systems-${lang.toUpperCase()}.mp4`)]);
+    fs.unlinkSync(list);
+  }
 }
 async function covers(b) { // reel cover frames (for the grid) at 1080x1920
   for (const r of C.reels) if (!only || r.id === only) for (const lang of ['en', 'ar']) {
-    const d = path.join(OUT, 'reels', lang); mk(d);
+    const d = path.join(OUT, 'reels', 'covers', lang); mk(d);
     const pg = await open(b, `kind=reel&id=${r.id}&lang=${lang}&t=${r.dur - 2.6}`, 1080, 1920);
     await pg.screenshot({ path: path.join(d, `${r.id}-${r.slug}-cover.jpg`), type: 'jpeg', quality: 92 }); await pg.close();
   }
