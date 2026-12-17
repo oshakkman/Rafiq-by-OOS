@@ -132,6 +132,23 @@ i.d{font-style:normal;color:var(--dot)}
 .bub{position:absolute;padding:26px 34px;border-radius:30px;font-size:40px;background:#fff;color:var(--ink);box-shadow:6px 6px 0 var(--gold);max-width:640px;border:2px solid var(--ink)}
 .box{border:3px solid var(--fg);border-radius:26px;background:var(--card);box-shadow:8px 8px 0 var(--dot)}
 .chip{position:absolute;padding:22px 30px;border-radius:18px;font:600 34px 'Readex Pro';background:var(--card);border:2px solid var(--fg);direction:ltr;white-space:nowrap}
+/* ---------- reel formats: 1x1 (LinkedIn) and 16x9 (YouTube/Facebook) ---------- */
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.wide{position:absolute;inset:0;background:var(--bg);color:var(--fg);overflow:hidden}
+.clip{position:absolute;overflow:hidden}
+.side{position:absolute;display:flex;flex-direction:column;justify-content:space-between}
+.side .kk{display:inline-flex;align-items:center;gap:14px;font:600 24px 'Readex Pro';letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.ar .side .kk{letter-spacing:0;font-size:28px}
+.side .kk::before{content:'';width:40px;height:4px;border-radius:2px;background:var(--dot)}
+.side .cap{font:700 50px/1.18 'Unbounded';letter-spacing:-.02em;max-width:820px}
+.ar .side .cap{font:800 52px/1.45 'Alexandria';letter-spacing:0}
+.side .fol{font:500 26px 'Readex Pro';color:var(--mut);margin-top:26px}
+.side .brand .lg{width:120px;height:32px}.side .brand .eg{font-size:20px}
+.side .brand .eg{direction:ltr;unicode-bidi:isolate}
+.gend{position:absolute;inset:0;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;z-index:30}
+.gend .lg{width:340px;height:92px;background:url(assets/logo-white.png) center/contain no-repeat}
+.gend .eg{font:700 38px 'Unbounded';color:var(--soft);direction:ltr;unicode-bidi:isolate}.gend .eg b{color:var(--gold)}
+.gend .fl{font:500 26px 'Readex Pro';color:#9da0a6}
 /* ---------- assets ---------- */
 .asset{display:flex;align-items:center;justify-content:center}
 /* index */
@@ -295,7 +312,7 @@ REEL.r15=(d,dur)=>{const F=frame('gold');const c=el(F.f,'<div class="ctr"></div>
   const op=[d.a,d.b].map((o,i)=>el(c,`<div class="box" style="margin-top:${i?26:70}px;height:150px;display:flex;align-items:center;gap:30px;padding:0 40px;font:700 56px ${AR?'Alexandria':'Unbounded'};background:#fff;color:var(--ink);position:relative;overflow:hidden"><span class="fill" style="position:absolute;inset:0;background:var(--ink);transform-origin:${AR?'right':'left'};transform:scaleX(0)"></span><span style="position:relative;width:54px;height:54px;border-radius:50%;border:5px solid currentColor;display:grid;place-items:center"><i style="width:26px;height:26px;border-radius:50%;background:var(--gold);transform:scale(0)"></i></span><span style="position:relative">${o}</span></div>`));
   const tap=el(F.f,'<div style="position:absolute;width:120px;height:120px;border-radius:50%;border:6px solid var(--ink);opacity:0"></div>');
   const e=el(c,`<p class="r-b" style="margin-top:60px;font-size:50px;font-weight:600">${d.end}</p>`);
-  return t=>{up(q,P(t,.1,.5));op.forEach((o,i)=>up(o,P(t,.7+i*.25,.45)));const pk=op[d.pick];const r=pk.getBoundingClientRect();
+  return t=>{up(q,P(t,.1,.5));op.forEach((o,i)=>up(o,P(t,.7+i*.25,.45)));const pk=op[d.pick];const r0=pk.getBoundingClientRect(),fr=F.f.getBoundingClientRect(),sk=fr.width/1080,r={left:(r0.left-fr.left)/sk,top:(r0.top-fr.top)/sk,width:r0.width/sk,height:r0.height/sk};
     const tp=clamp((t-3.2)/.7);tap.style.left=(r.left+r.width*(AR?.25:.75)-60)+'px';tap.style.top=(r.top+r.height/2-60)+'px';tap.style.opacity=tp>0&&tp<1?1-tp:0;tap.style.transform=`scale(${.4+tp*1.4})`;
     const f=P(t,3.3,.6);pk.querySelector('.fill').style.transform=`scaleX(${f})`;pk.style.color=f>.5?'var(--soft)':'var(--ink)';pk.querySelector('i').style.transform=`scale(${f})`;up(e,P(t,4.6,.6));endCard(F,t,dur)}};
 
@@ -315,10 +332,30 @@ function asset(id){const f=document.createElement('div');f.className='f asset';r
     f.style.background='var(--ink)';f.style.flexDirection='column';f.style.gap='70px';f.innerHTML=`<span style="width:520px;height:520px;border-radius:50%;background:var(--gold);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:250px;height:250px;fill:none;stroke:#111214;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="${H6[2]}"/></svg></span><p style="font:${AR?'800 92px Alexandria':'700 80px Unbounded'};color:var(--soft)">${AR?H6[1]:H6[0]}</p>`}
 }
 
+/* Wraps a 1080x1920 scene into a square or widescreen frame. The scene's busy band (y 170-1730) is kept; a side panel adds context in 16x9. */
+function wide(r,draw,FMT){
+  const W=innerWidth,H=innerHeight,Y0=170,CH=1560,s=H/CH,cw=1080*s;
+  const sc=root.querySelector('.f'),tone=[...sc.classList].find(c=>c.startsWith('t-'));
+  const w=document.createElement('div');w.className=`wide ${tone} ${AR?'ar':''}`;document.body.appendChild(w);
+  const clip=document.createElement('div');clip.className='clip';w.appendChild(clip);clip.appendChild(root);
+  sc.querySelector('.endc').style.display='none';sc.querySelector('.prog').style.display='none';
+  const ge=document.createElement('div');ge.className='gend';ge.innerHTML=`<span class="lg"></span><span class="eg">engineering change<b>.</b></span><span class="fl">${AR?'تابعوا OOS: كل أسبوع نظام واحد مفيد.':'Follow OOS for one useful system every week.'}</span>`;w.appendChild(ge);
+  const n=C.reels.indexOf(r)+1,cap=r.cap?r.cap[LANG]:'';
+  let side=null;
+  if(FMT==='16x9'){const x=AR?110:W-cw-110;Object.assign(clip.style,{left:x+'px',top:'0px',width:cw+'px',height:H+'px'});
+    side=document.createElement('div');side.className='side';Object.assign(side.style,{top:'110px',bottom:'100px',[AR?'right':'left']:'130px',width:(W-cw-110-130-90)+'px'});
+    side.innerHTML=`<span class="kk">OOS · ${AR?'ريل':'Reel'} ${String(n).padStart(2,'0')}</span><div><p class="cap">${esc(cap)}</p><p class="fol">${AR?'كل أسبوع نظام واحد مفيد.':'One useful system, every week.'}</p></div>${brand()}`;w.appendChild(side);}
+  else{Object.assign(clip.style,{left:(W-cw)/2+'px',top:'0px',width:cw+'px',height:H+'px'})}
+  root.style.transform=`translate(0,${-Y0*s}px) scale(${s})`;
+  const kids=side?[...side.children]:[];
+  return t=>{draw(t);const p=P(t,r.dur-1.3,.45);ge.style.opacity=p;ge.querySelector('.lg').style.transform=`scale(${.9+.1*p})`;
+    kids.forEach((k,i)=>{const q=P(t,.2+i*.25,.6);k.style.opacity=q;k.style.transform=`translateY(${(1-q)*30}px)`})}}
 /* ---------- boot ---------- */
 window.STUDIO={duration:0,seek:()=>{}};
 if(KIND==='post'){const p=C.posts.find(x=>x.id===ID);const f=renderPost(p,N,LANG);root.appendChild(f);document.fonts.ready.then(()=>{fit(f);document.body.dataset.ready=1})}
-else if(KIND==='reel'){const r=C.reels.find(x=>x.id===ID);const draw=REEL[ID](r[LANG],r.dur);window.STUDIO={duration:r.dur,seek:t=>draw(t)};document.fonts.ready.then(()=>{draw(+(Q.get('t')||0));document.body.dataset.ready=1})}
+else if(KIND==='reel'){const r=C.reels.find(x=>x.id===ID);const FMT=Q.get('fmt')||'9x16';let draw=REEL[ID](r[LANG],r.dur);
+  if(FMT!=='9x16')draw=wide(r,draw,FMT);
+  window.STUDIO={duration:r.dur,seek:t=>draw(t)};document.fonts.ready.then(()=>{draw(+(Q.get('t')||0));document.body.dataset.ready=1})}
 else if(KIND==='asset'){asset(ID);document.fonts.ready.then(()=>document.body.dataset.ready=1)}
 </script>
 </body>

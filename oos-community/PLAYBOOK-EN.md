@@ -10,11 +10,11 @@ Everything you need to launch and run the OOS social presence: what to post, whe
 - Risk: posting stops after week 3. Fix: schedule the first 6 weeks in one sitting (Meta Business Suite and LinkedIn both allow scheduling).
 
 ## 2. Where to post and how
-- **Instagram:** Feed: upload the PNG slides of a post as one carousel (4:5, 1080×1350). Reels: upload the MP4 and add trending audio inside Instagram (the files have a silent track on purpose). Pick the cover frame or upload the `-cover.jpg`.
-- **LinkedIn:** Upload the `LinkedIn-…pdf` as a document post: it shows as a swipeable carousel. Give the document a title (use the post headline). Single posts: upload the PNG. Post from your personal profile first and reshare to the OOS page: personal posts reach more people.
-- **YouTube:** Upload reels as Shorts (vertical, under 60 s). Title = reel headline + #Shorts. Use the Community tab for single posts and polls.
-- **TikTok:** Reels as videos (add trending audio in-app). Carousels as photo posts.
-- **Facebook:** Same as Instagram (cross-post from Meta Business Suite).
+- **Instagram:** Feed: upload the PNG slides of a post as one carousel (4:5, 1080×1350). Reels: upload the MP4 from `out/reels/instagram-tiktok-shorts/`. Each one already has its own music bed, so post it as is (or swap in a trending sound in-app if you like). Pick the cover frame or upload the cover from `out/reels/covers/`.
+- **LinkedIn:** Upload the `LinkedIn-…pdf` as a document post: it shows as a swipeable carousel. Give the document a title (use the post headline). Single posts: upload the PNG. Videos: use the square files in `out/reels/linkedin/`: they fill more of the feed than vertical ones. Post from your personal profile first and reshare to the OOS page: personal posts reach more people.
+- **YouTube:** Two ways. Shorts: the vertical files in `out/reels/instagram-tiktok-shorts/`, title = reel headline + #Shorts. Regular videos: the widescreen files in `out/reels/youtube-facebook/`, or the 2-minute `OOS-15-systems-EN.mp4` as one video. Use the Community tab for single posts and polls.
+- **TikTok:** Reels from `out/reels/instagram-tiktok-shorts/` (music included). Carousels as photo posts.
+- **Facebook:** Feed posts: same as Instagram (cross-post from Meta Business Suite). Videos: the widescreen files in `out/reels/youtube-facebook/` play well on desktop and in the Watch tab; Reels use the vertical files.
 - **X and Threads:** Post the first slide + the caption shortened to its first two lines. Optional.
 
 ## 3. Profile setup

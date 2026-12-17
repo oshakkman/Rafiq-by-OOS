@@ -1,6 +1,6 @@
 """Builds the RAFIQ guide: guide/index.html (EN) and guide/ar.html (AR),
 plus print pages guide/print-en.html and guide/print-ar.html (A4, for the PDFs).
-Five chapters, in this order: what it is, why it helps, set it up, use it, what it tracks.
+v4 magazine layout. Five chapters, in this order: what it is, why it helps, set it up, use it, what it tracks.
 Edit the copy below, then run:  python3 guide/build.py   and   node guide/pdf.js
 The setup videos live in guide/video/ and are made by guide/video.py."""
 import os, hashlib, pathlib
@@ -13,7 +13,7 @@ L = lambda s: f'<span class="lat">{s}</span>'   # app words stay in English, iso
 
 C = {
 'en': dict(
-  lang='en', dir='ltr', file='index.html', other='ar.html', priv='../privacy/', pdf='RAFIQ-guide-EN.pdf',
+  lang='en', dir='ltr', file='full.html', other='full-ar.html', home='./', priv='../privacy/', pdf='RAFIQ-guide-EN.pdf',
   title='RAFIQ guide · Know what you can spend today',
   desc='What RAFIQ is, why it helps, how to set it up, how to use it, and exactly what it tracks. Free, private, no sign-up.',
   switch='عربي', open='Open the app', dl='Download the PDF',
@@ -110,7 +110,7 @@ C = {
   pdf_scan='Scan to open RAFIQ', pdf_page='RAFIQ guide'),
 
 'ar': dict(
-  lang='ar', dir='rtl', file='ar.html', other='./', priv='../privacy/ar.html', pdf='RAFIQ-guide-AR.pdf',
+  lang='ar', dir='rtl', file='full-ar.html', other='full.html', home='ar.html', priv='../privacy/ar.html', pdf='RAFIQ-guide-AR.pdf',
   title='دليل RAFIQ · اعرفوا قديش بتقدروا تصرفوا اليوم',
   desc='شو هو RAFIQ، ليش بيفرق، كيف تجهزوه، كيف تستعملوه، وشو بالزبط بيحسب. مجاني، خاص، بدون تسجيل.',
   switch='English', open='افتحوا التطبيق', dl='نزّلوا الـ PDF',
@@ -202,6 +202,21 @@ C = {
   pdf_scan='امسحوا الكود وافتحوا RAFIQ', pdf_page='دليل RAFIQ'),
 }
 
+
+# ---------- v4 "magazine" extras: layout labels only; the approved copy above is unchanged ----------
+X = {
+ 'en': dict(issue='The RAFIQ guide', no='No. 01', inside='Inside', brief='In brief',
+            toc=['A daily number for your money', 'Six problems it solves', 'Two minutes, four taps', 'Ten seconds a day', 'Every number, explained'],
+            groups=['Today', 'Your pace', 'What’s ahead', 'Debts', 'Planning'], split='Where 420 JOD goes', perday='per day, for 12 days',
+            q='Q', fold='The RAFIQ guide'),
+ 'ar': dict(issue='دليل RAFIQ', no='العدد 01', inside='بهالعدد', brief='باختصار',
+            toc=['رقم يومي لمصاريكم', 'ست مشاكل بيحلّها', 'دقيقتين، أربع ضغطات', 'عشر ثواني باليوم', 'كل رقم، مشروح'],
+            groups=['اليوم', 'معدّل صرفكم', 'اللي جاي', 'الديون', 'التخطيط'], split='وين بتروح الـ 420 دينار', perday='باليوم، لمدة 12 يوم',
+            q='س', fold='دليل RAFIQ'),
+}
+for k in C: C[k].update(X[k])
+GROUPS = [(0, 5), (5, 8), (8, 9), (9, 11), (11, 15)]
+
 ICON = {
  'safari': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>',
  'share': '<svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg>',
@@ -211,7 +226,16 @@ ICON = {
  'arrow': '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  'lock': '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg>',
  'down': '<svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>',
+ 'sun': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>',
+ 'plus': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg>',
+ 'check': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>',
+ 'wallet': '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg>',
+ 'phone': '<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+ 'shield': '<svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/></svg>',
+ 'save': '<svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4 16.5v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>',
 }
+RH_IC = ['sun', 'plus', 'check', 'wallet']
+ST_IC = ['phone', 'shield', 'save']
 
 def dot(s):
     """Headlines end in a gold full stop."""
@@ -219,52 +243,73 @@ def dot(s):
     if s.endswith('؟'): return s[:-1] + '<i>؟</i>'
     return s
 
-FONTS = ('https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Readex+Pro:wght@300;400;500;600'
+FONTS = ('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;700&family=Readex+Pro:wght@300;400;500;600'
          '&family=Alexandria:wght@700;800&display=swap')
 IDS = ['what', 'why', 'setup', 'use', 'tracks']
-
-def cn(c, k):  # chapter label
-    return f'<p class="cn"><span class="u">0{k+1}</span>{c["chap"][k]}</p>'
 
 def by(c):
     return (f'<p class="by"><span class="bt">{c["by"]}</span><img src="img/logo-black.png" alt="OOS">'
             f'<span class="sep" aria-hidden="true"></span><span class="eg" dir="ltr" lang="en">engineering change<b>.</b></span></p>')
 
-def fx_html(c):
+def opener(c, k, h, deck):
+    """Magazine chapter opener: running head, big numeral, title, deck."""
+    return (f'<header class="op"><div class="rh"><span><b class="u">0{k+1}</b> {c["chap"][k]}</span><span>{c["fold"]}</span></div>'
+            f'<div class="opg"><span class="bign u" aria-hidden="true">0{k+1}</span><div><h2>{dot(h)}</h2><p class="deck">{deck}</p></div></div></header>')
+
+def split(c):
+    """The worked example as a picture: 420 split into bills, regular costs and free money, then 12 daily tiles."""
+    xr = c['xr']
+    seg = [('b', xr[1][0], '190', 45.24), ('r', xr[2][0], '20', 4.76), ('f', xr[3][0], '210', 50)]
+    bar = ''.join(f'<span class="s {k}" style="flex:{w}"><b class="u">{v}</b></span>' for k, _, v, w in seg)
+    key = ''.join(f'<li><i class="{k}"></i>{t}<b class="u">{v}</b></li>' for k, t, v, _ in seg)
+    tiles = ''.join('<span class="t"></span>' for _ in range(12))
+    return (f'<figure class="xv"><figcaption><span class="kk">{c["xH"]}</span><b>{c["split"]}</b></figcaption>'
+            f'<div class="bar">{bar}</div><ul class="key">{key}</ul>'
+            f'<div class="days"><div class="tiles">{tiles}</div><p><span class="u res">{c["xo"][1]}</span><span>{c["xo"][0]} · {c["perday"]}</span></p></div>'
+            f'<p class="note">{c["xn"]}</p></figure>')
+
+def blocks(c):
+    """The formula as coloured blocks."""
     a = c['fx']
-    return (f'<div class="fx"><p class="fxl"><b>{a[0]}</b> <span class="eq">{a[1]}</span></p>'
-            + ''.join(f'<p class="fxt">{x}</p>' for x in a[2:6]) + f'<p class="fxd">{a[6]}</p></div>')
+    clean = lambda s: s.replace('( ', '').replace(' )', '').replace('− ', '')
+    parts = [('cash', clean(a[2]), ''), ('bills', clean(a[3]), '−'), ('reg', clean(a[4]), '−'), ('jar', clean(a[5]), '−'), ('days', a[6].replace('÷ ', ''), '÷')]
+    out = ''.join(f'{f"<span class=op>{o}</span>" if o else ""}<span class="bk {k}">{t}</span>' for k, t, o in parts)
+    return f'<div class="fxb">{out}<span class="op">=</span><span class="bk res"><b>{a[0]}</b></span></div>'
 
-def xmp(c):
-    rows = ''.join(f'<tr><td>{a}</td><td class="num">{b}</td></tr>' for a, b in c['xr'])
-    return (f'<div class="xm"><h3>{c["xH"]}</h3><table>{rows}<tr class="out"><td>{c["xo"][0]}</td><td class="num">{c["xo"][1]}</td></tr></table>'
-            f'<p class="note">{c["xn"]}</p></div>')
+def index(c):
+    h = c['colh']; g = ''
+    for gi, (a, b) in enumerate(GROUPS):
+        rows = ''.join(f'<tr><th scope="row">{x}</th><td>{y}</td><td>{z}</td></tr>' for x, y, z in c['dts'][a:b])
+        g += f'<tbody><tr class="gh"><td colspan="3"><span class="u">{gi+1:02d}</span>{c["groups"][gi]}</td></tr>{rows}</tbody>'
+    return f'<table class="ix"><thead><tr><th>{h[0]}</th><th>{h[1]}</th><th>{h[2]}</th></tr></thead>{g}</table>'
 
-def table(c):
-    h = c['colh']
-    rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{x}</td></tr>' for a, b, x in c['dts'])
-    return f'<table class="dt"><thead><tr><th>{h[0]}</th><th>{h[1]}</th><th>{h[2]}</th></tr></thead><tbody>{rows}</tbody></table>'
+def parts(c, pr=False):
+    """Shared bits for web and print."""
+    ic = ICON if not pr else {k: v.replace('<svg ', '<svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ') for k, v in ICON.items()}
+    P = {}
+    P['toc'] = ''.join(f'<li><a href="#{IDS[k]}"><span class="u">0{k+1}</span><b>{c["chap"][k]}</b><em>{c["toc"][k]}</em></a></li>' for k in range(5))
+    P['how'] = ''.join(f'<li><span class="u n">0{k+1}</span><p><b>{a}</b> {b}</p></li>' for k, (a, b) in enumerate(c['how']))
+    P['chips'] = ''.join(f'<li>{x}</li>' for x in c['chips'])
+    P['vals'] = ''.join(f'<li><span class="u n">{k+1:02d}</span><h3>{a}</h3><p>{b}</p></li>' for k, (a, b) in enumerate(c['vals']))
+    P['facts'] = ''.join(f'<li><b class="u">{a}</b><span>{b}</span></li>' for a, b in c['facts'])
+    P['steps'] = ''.join(f'<li><span class="ic">{ic[i]}</span><span class="n u">0{k+1}</span><h3>{h}</h3><p>{p}</p></li>' for k, (i, h, p) in enumerate(c['steps']))
+    P['ready'] = ''.join(f'<li><span class="tick"></span><div><b>{a}</b><span>{b}</span></div></li>' for a, b in c['ready'])
+    P['rhythm'] = ''.join(f'<li><span class="ic">{ic[RH_IC[k]]}</span><span class="when">{w}</span><b>{h}</b></li>' for k, (w, h) in enumerate(c['rhythm']))
+    P['store'] = ''.join(f'<li><span class="ic">{ic[ST_IC[k]]}</span><p>{x}</p></li>' for k, x in enumerate(c['st_']))
+    return P, ic
 
 def page(c):
     ar = c['lang'] == 'ar'
     me, other = ('ar', 'en') if ar else ('en', 'ar')
-    redirect = "if(s==='en')location.replace('./');" if ar else "if(s==='ar'||(!s&&/^ar/i.test(navigator.language||'')))location.replace('ar.html');"
+    redirect = "if(s==='en')location.replace('full.html');" if ar else "if(s==='ar')location.replace('full-ar.html');"
     arrow = f'<span class="arw">{ICON["arrow"]}</span>'
     vid = f'video/setup-{c["lang"]}'
+    P, ic = parts(c)
     nav = ''.join(f'<a href="#{IDS[k]}"><span class="u">0{k+1}</span>{t}</a>' for k, t in enumerate(c['chap']))
-    chips = ''.join(f'<li>{x}</li>' for x in c['chips'])
-    how = ''.join(f'<li><span class="u">0{k+1}</span><b>{a}</b> {b}</li>' for k, (a, b) in enumerate(c['how']))
-    vals = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in c['vals'])
-    facts = ''.join(f'<li><b class="u">{a}</b><span>{b}</span></li>' for a, b in c['facts'])
-    steps = ''.join(f'<li><span class="ic">{ICON[i]}</span><span class="n u">0{k+1}</span><div><h3>{h}</h3><p>{p}</p></div></li>'
-                    for k, (i, h, p) in enumerate(c['steps']))
-    ready = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in c['ready'])
-    rhythm = ''.join(f'<li><span class="when">{w}</span><b>{h}</b></li>' for w, h in c['rhythm'])
-    screens = ''.join(f'<li><img class="shot" src="img/{s}.jpg" alt="{t}" loading="lazy" width="780" height="1688"><span class="tag">{t}</span><h3>{q}</h3><p>{d}</p></li>'
+    screens = ''.join(f'<li><figure><img class="shot" src="img/{s}.jpg" alt="{t}" width="780" height="1688"></figure><span class="tag">{t}</span><h3>{q}</h3><p>{d}</p></li>'
                       for s, t, q, d in c['screens'])
-    ex = ''.join(f'<details><summary>{h}</summary><ol>{"".join(f"<li>{x}</li>" for x in li)}</ol><p class="note">{n}</p></details>'
-                 for h, li, n in c['ex'])
-    st_ = ''.join(f'<li>{x}</li>' for x in c['st_'])
+    ex = ''.join(f'<details><summary><span class="u n">0{k+1}</span><span class="t">{h}</span><span class="pm" aria-hidden="true"></span></summary><ol>{"".join(f"<li>{x}</li>" for x in li)}</ol><p class="note">{n}</p></details>'
+                 for k, (h, li, n) in enumerate(c['ex']))
     return f'''<!DOCTYPE html>
 <html lang="{c['lang']}" dir="{c['dir']}">
 <head>
@@ -277,7 +322,7 @@ def page(c):
 <meta property="og:image" content="{SITE}guide/{vid}.jpg">
 <meta name="theme-color" content="#F4F2ED">
 <link rel="icon" type="image/png" href="img/mark.png">
-<link rel="alternate" hreflang="en" href="{SITE}guide/"><link rel="alternate" hreflang="ar" href="{SITE}guide/ar.html">
+<link rel="alternate" hreflang="en" href="{SITE}guide/full.html"><link rel="alternate" hreflang="ar" href="{SITE}guide/full-ar.html">
 <script>try{{var s=localStorage.getItem('rafiq.lang');{redirect}}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
@@ -285,73 +330,78 @@ def page(c):
 </head>
 <body class="{me}">
 <header class="top"><div class="wrap">
-  <a class="brand" href="./"><img src="img/mark.png" alt=""><span class="u">rafiq<i>.</i></span></a>
+  <a class="brand" href="{c['home']}"><img src="img/mark.png" alt=""><span class="u">rafiq<i>.</i></span></a>
   <nav><a class="lang" href="{c['other']}" data-lang="{other}" hreflang="{other}">{c['switch']}</a><a class="btn sm" href="{APP}">{c['open']}{arrow}</a></nav>
 </div>
-<div class="chap"><div class="wrap">{nav}</div></div></header>
+<div class="chap"><div class="wrap">{nav}</div><span class="prog" aria-hidden="true"></span></div></header>
 
 <main>
-<section class="hero wrap" id="what">
-  <div class="copy">
-    {cn(c,0)}
-    <h1>{dot(c['h1'])}</h1>
-    <p class="sub">{c['sub']}</p>
-    <div class="ctas"><a class="btn big" href="{APP}">{c['cta']}{arrow}</a><a class="play" href="#setup"><span>{ICON['play']}</span>{c['watch']}</a></div>
-    <ul class="chips">{chips}</ul>
+<section class="cover" id="what"><div class="wrap">
+  <div class="mast"><span>{c['issue']}</span><span class="u">{c['no']}</span><span>{c['chips'][0]} · {c['chips'][1]} · {c['chips'][3]}</span></div>
+  <div class="cg">
+    <div class="copy">
+      <h1>{dot(c['h1'])}</h1>
+      <p class="sub">{c['sub']}</p>
+      <div class="ctas"><a class="btn big" href="{APP}">{c['cta']}{arrow}</a><a class="play" href="#setup"><span>{ICON['play']}</span>{c['watch']}</a></div>
+    </div>
+    <div class="visual"><span class="ring" aria-hidden="true"></span><img class="shot" src="img/today.jpg" alt="RAFIQ · Today" width="780" height="1688"><div class="sticker"><b class="u">{c['st'][0]}</b><span>{c['st'][1]}</span></div></div>
+    <nav class="toc" aria-label="{c['inside']}"><p class="kk">{c['inside']}</p><ol>{P['toc']}</ol></nav>
   </div>
-  <div class="visual"><img class="shot" src="img/today.jpg" alt="RAFIQ · Today" width="780" height="1688"><div class="sticker"><b class="u">{c['st'][0]}</b><span>{c['st'][1]}</span></div></div>
-</section>
-<section class="how wrap"><h2>{dot(c['howH'])}</h2><ol>{how}</ol></section>
+</div></section>
 
-<section class="vals wrap" id="why">
-  {cn(c,1)}
-  <h2>{dot(c['vH'])}</h2><p class="lead">{c['vS']}</p>
-  <ul>{vals}</ul>
-  {xmp(c)}
-  <div class="facts"><ul>{facts}</ul></div>
-</section>
+<section class="brief"><div class="wrap">
+  <p class="kk">{c['brief']}</p><h2>{dot(c['howH'])}</h2>
+  <ol class="how">{P['how']}</ol>
+  <ul class="chips">{P['chips']}</ul>
+</div></section>
 
-<section class="setup" id="setup"><div class="wrap">
-  <div class="vh">{cn(c,2)}<h2>{dot(c['sH'])}</h2><p>{c['sS']}</p></div>
+<section class="ch why" id="why"><div class="wrap">
+  {opener(c, 1, c['vH'], c['vS'])}
+  <ol class="vals">{P['vals']}</ol>
+  {split(c)}
+  <ul class="facts">{P['facts']}</ul>
+</div></section>
+
+<section class="ch setup" id="setup"><div class="wrap">
+  {opener(c, 2, c['sH'], c['sS'])}
   <div class="vgrid">
     <div class="vbox"><video id="v" src="{vid}.mp4" poster="{vid}.jpg" playsinline muted controls preload="metadata" width="1080" height="1350"></video></div>
-    <ol class="steps">{steps}</ol>
+    <ol class="steps">{P['steps']}</ol>
   </div>
-  <div class="ready"><h3>{c['readyH']}</h3><ul>{ready}</ul></div>
+  <div class="ready"><h3>{c['readyH']}</h3><ul>{P['ready']}</ul></div>
   <p class="vcta"><a class="btn big gold" href="{APP}">{c['cta']}{arrow}</a></p>
 </div></section>
 
-<section class="use wrap" id="use">
-  {cn(c,3)}
-  <h2>{dot(c['uH'])}</h2><p class="lead">{c['uS']}</p>
+<section class="ch use" id="use"><div class="wrap">
+  {opener(c, 3, c['uH'], c['uS'])}
   <h3 class="sh">{c['rhythmH']}</h3>
-  <ul class="rhythm">{rhythm}</ul>
+  <ol class="rhythm">{P['rhythm']}</ol>
   <h3 class="sh">{c['scrH']}</h3>
   <ul class="scr">{screens}</ul>
   <h3 class="sh">{c['exH']}</h3>
-  {ex}
-</section>
-
-<section class="tracks wrap" id="tracks">
-  {cn(c,4)}
-  <h2>{dot(c['tH'])}</h2><p class="lead">{c['tS']}</p>
-  <h3 class="sh">{c['fxH']}</h3>
-  {fx_html(c)}
-  <p class="note">{c['fxN']}</p>
-  <div class="tw">{table(c)}</div>
-  <h3 class="sh">{c['stH']}</h3>
-  <ul class="store">{st_}</ul>
-</section>
-
-<section class="priv wrap"><div class="pbox">
-  <span class="ic">{ICON['lock']}</span>
-  <div><h2>{dot(c['pH'])}</h2><p>{c['pS']} <a href="{c['priv']}">{c['pL']}</a></p></div>
+  <div class="exs">{ex}</div>
 </div></section>
 
-<section class="final wrap">
-  <h2>{dot(c['fH'])}</h2><p>{c['fS']}</p>
-  <div class="ctas cc"><a class="btn big" href="{APP}">{c['cta']}{arrow}</a><a class="play" href="{c['pdf']}" download><span>{ICON['down']}</span>{c['dl']}</a></div>
-</section>
+<section class="ch tracks" id="tracks"><div class="wrap">
+  {opener(c, 4, c['tH'], c['tS'])}
+  <h3 class="sh">{c['fxH']}</h3>
+  {blocks(c)}
+  <p class="note">{c['fxN']}</p>
+  <div class="tw">{index(c)}</div>
+  <h3 class="sh">{c['stH']}</h3>
+  <ul class="store">{P['store']}</ul>
+</div></section>
+
+<section class="priv"><div class="wrap">
+  <span class="ic">{ICON['lock']}</span>
+  <h2>{dot(c['pH'])}</h2><p>{c['pS']} <a href="{c['priv']}">{c['pL']}</a></p>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <div><h2>{dot(c['fH'])}</h2><p>{c['fS']}</p>
+  <div class="ctas"><a class="btn big" href="{APP}">{c['cta']}{arrow}</a><a class="play" href="{c['pdf']}" download><span>{ICON['down']}</span>{c['dl']}</a></div></div>
+  <figure class="qr"><img src="img/qr.svg" alt=""><figcaption>{c['pdf_scan']}</figcaption></figure>
+</div></section>
 </main>
 
 <footer class="wrap">
@@ -366,61 +416,70 @@ document.querySelectorAll('[data-lang]').forEach(function(a){{a.addEventListener
 var v=document.getElementById('v');
 if('IntersectionObserver' in window&&v){{new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{var p=v.play();if(p&&p.catch)p.catch(function(){{}})}}else v.pause()}})}},{{threshold:.6}}).observe(v)}}
 var cl=document.querySelectorAll('.chap a'),ss=['what','why','setup','use','tracks'].map(function(i){{return document.getElementById(i)}});
-if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{var k=ss.indexOf(e.target);cl.forEach(function(a,j){{a.classList.toggle('on',j===k)}});var a=cl[k];if(a&&a.scrollIntoView&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({{left:a.offsetLeft-20,behavior:'smooth'}})}}}})}},{{rootMargin:'-45% 0px -50% 0px'}});ss.forEach(function(s){{s&&io.observe(s)}})}}
+if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{var k=ss.indexOf(e.target);cl.forEach(function(a,j){{a.classList.toggle('on',j===k)}});var a=cl[k];if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({{left:a.offsetLeft-20,behavior:'smooth'}})}}}})}},{{rootMargin:'-45% 0px -50% 0px'}});ss.forEach(function(s){{s&&io.observe(s)}})}}
+var pg=document.querySelector('.prog');function sp(){{var h=document.documentElement;pg.style.transform='scaleX('+Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'}}addEventListener('scroll',sp,{{passive:true}});sp();
+if('IntersectionObserver' in window){{document.documentElement.classList.add('js');var ro=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');ro.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -12% 0px'}});document.querySelectorAll('.op,.vals li,.xv,.facts,.steps li,.ready,.rhythm,.scr li,.fxb,.ix,.store li').forEach(function(x){{ro.observe(x)}})}}
 </script>
 </body>
 </html>
 '''
 
-# ---------- print version: A4, five pages, one chapter each (rendered by pdf.js) ----------
+# ---------- print version: A4 magazine, cover + five chapters (rendered by pdf.js) ----------
 def print_page(c):
-    ar = c['lang'] == 'ar'
-    ic = {k: v.replace('<svg ', '<svg fill="none" stroke="#E2A811" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ') for k, v in ICON.items()}
-    def head(k): return f'<div class="ph"><span class="u">rafiq<i>.</i></span><span class="pn"><span class="u">0{k+1}</span> / 05 · {c["chap"][k]}</span></div>'
-    def foot(): return f'<div class="pf">{by(c)}<span class="url">oshakkman.github.io/Rafiq-by-OOS</span></div>'
-    how = ''.join(f'<li><span class="u">0{k+1}</span><b>{a}</b> {b}</li>' for k, (a, b) in enumerate(c['how']))
-    vals = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in c['vals'])
-    facts = ''.join(f'<li><b class="u">{a}</b><span>{b}</span></li>' for a, b in c['facts'])
-    steps = ''.join(f'<li><span class="ic">{ic[i]}</span><span class="n u">0{k+1}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for k, (i, h, p) in enumerate(c['steps']))
-    ready = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in c['ready'])
-    rhythm = ''.join(f'<li><span class="when">{w}</span><b>{h}</b></li>' for w, h in c['rhythm'])
+    P, ic = parts(c, pr=True)
+    def head(k): return f'<div class="ph"><span class="u">rafiq<i>.</i></span><span class="pn"><b class="u">0{k+1}</b> {c["chap"][k]}</span></div>'
+    def foot(n): return f'<div class="pf">{by(c)}<span class="fo"><span class="url">oshakkman.github.io/Rafiq-by-OOS</span><b class="u">{n:02d}</b></span></div>'
+    def op(k, h, d): return f'<div class="opg"><span class="bign u">0{k+1}</span><div><h2>{dot(h)}</h2><p class="deck">{d}</p></div></div>'
     shots = ''.join(f'<li><img class="shot" src="img/{s}.jpg"><span class="tag">{t}</span><h3>{q}</h3><p>{d}</p></li>' for s, t, q, d in c['screens'])
-    ex = ''.join(f'<div class="exb"><h3>{h}</h3><ol>{"".join(f"<li>{x}</li>" for x in li)}</ol><p class="note">{n}</p></div>' for h, li, n in c['ex'])
-    st_ = ''.join(f'<li>{x}</li>' for x in c['st_'])
+    ex = ''.join(f'<div class="exb"><h3><span class="u n">0{k+1}</span>{h}</h3><ol>{"".join(f"<li>{x}</li>" for x in li)}</ol><p class="note">{n}</p></div>' for k, (h, li, n) in enumerate(c['ex']))
+    toc = ''.join(f'<li><span class="u">0{k+1}</span><b>{c["chap"][k]}</b><em>{c["toc"][k]}</em><span class="u pgn">{k+2:02d}</span></li>' for k in range(5))
     return f'''<!DOCTYPE html><html lang="{c['lang']}" dir="{c['dir']}"><head><meta charset="utf-8">
 <link href="{FONTS}" rel="stylesheet"><link rel="stylesheet" href="print.css"></head>
 <body class="{c['lang']}">
+<section class="pg cov">
+  <div class="mast"><span class="u logo">rafiq<i>.</i></span><span>{c['issue']} · <b class="u">{c['no']}</b></span></div>
+  <h1>{dot(c['h1'])}</h1>
+  <div class="cvg">
+    <div class="vis"><span class="ring"></span><img class="shot" src="img/today.jpg"><div class="sticker"><b class="u">{c['st'][0]}</b><span>{c['st'][1]}</span></div></div>
+    <div class="side"><p class="kk">{c['inside']}</p><ol class="toc">{toc}</ol>
+      <div class="qr"><img src="img/qr.svg"><div><b>{c['pdf_scan']}</b><span class="url">oshakkman.github.io/Rafiq-by-OOS</span></div></div></div>
+  </div>
+  <ul class="chips">{P['chips']}</ul>
+  {foot(1)}</section>
 <section class="pg p1">{head(0)}
-  <div class="hero"><div class="copy"><h1>{dot(c['h1'])}</h1><p class="sub">{c['sub']}</p>
-    <ul class="chips">{''.join(f'<li>{x}</li>' for x in c['chips'])}</ul></div>
-    <div class="vis"><img class="shot" src="img/today.jpg"><div class="sticker"><b class="u">{c['st'][0]}</b><span>{c['st'][1]}</span></div></div></div>
-  <div class="how"><h2>{dot(c['howH'])}</h2><ol>{how}</ol></div>
-  <div class="qr"><img src="img/qr.svg"><div><h3>{c['pdf_scan']}</h3><p class="url">oshakkman.github.io/Rafiq-by-OOS</p></div></div>
-  {foot()}</section>
+  {op(0, c['howH'], c['sub'])}
+  <ol class="how">{P['how']}</ol>
+  <ul class="facts">{P['facts']}</ul>
+  {foot(2)}</section>
 <section class="pg p2">{head(1)}
-  <h2>{dot(c['vH'])}</h2><p class="lead">{c['vS']}</p><ul class="vals">{vals}</ul>{xmp(c)}<ul class="facts">{facts}</ul>
-  {foot()}</section>
+  {op(1, c['vH'], c['vS'])}
+  <ol class="vals">{P['vals']}</ol>
+  {split(c)}
+  {foot(3)}</section>
 <section class="pg p3">{head(2)}
-  <h2>{dot(c['sH'])}</h2><ol class="steps">{steps}</ol>
-  <div class="ready"><h3>{c['readyH']}</h3><ul>{ready}</ul></div>
-  {foot()}</section>
+  {op(2, c['sH'], c['sS'])}
+  <ol class="steps">{P['steps']}</ol>
+  <div class="ready"><h3>{c['readyH']}</h3><ul>{P['ready']}</ul></div>
+  {foot(4)}</section>
 <section class="pg p4">{head(3)}
-  <h2>{dot(c['uH'])}</h2>
-  <h3 class="sh">{c['rhythmH']}</h3><ul class="rhythm">{rhythm}</ul>
+  {op(3, c['uH'], c['uS'])}
+  <ol class="rhythm">{P['rhythm']}</ol>
   <ul class="scr">{shots}</ul>
-  <h3 class="sh">{c['exH']}</h3><div class="exs">{ex}</div>
-  {foot()}</section>
+  <div class="exs">{ex}</div>
+  {foot(5)}</section>
 <section class="pg p5">{head(4)}
-  <h2>{dot(c['tH'])}</h2><p class="lead">{c['tS']}</p>
-  {fx_html(c)}<p class="note">{c['fxN']}</p>
-  {table(c)}
-  <div class="store"><h3>{c['stH']}</h3><ul>{st_}</ul></div>
+  {op(4, c['tH'], c['tS'])}
+  {blocks(c)}<p class="note">{c['fxN']}</p>
+  {index(c)}
+  <div class="store"><h3>{c['stH']}</h3><ul>{P['store']}</ul></div>
   <p class="legal">{c['legal']}</p>
-  {foot()}</section>
+  {foot(6)}</section>
 </body></html>'''
 
+from landing import landing
 if __name__ == '__main__':
     for c in C.values():
+        open(os.path.join(HERE, c['home'] if c['home'] != './' else 'index.html'), 'w', encoding='utf-8').write(landing(c, ICON, dot, by, FONTS, APP, SITE))
         open(os.path.join(HERE, c['file']), 'w', encoding='utf-8').write(page(c))
         open(os.path.join(HERE, f'print-{c["lang"]}.html'), 'w', encoding='utf-8').write(print_page(c))
     print('built', ', '.join(c['file'] for c in C.values()), '+ print-en.html, print-ar.html')
