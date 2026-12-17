@@ -34,7 +34,7 @@ T = {
   s2S='Have these ready, then answer a few questions.', s2T='Then two taps.',
   s3S='Ten seconds a day. That is the whole habit.', s3C='Logging a payment: amount, type, save.',
   s4S='Tap a screen to see what it answers.',
-  s5S='Optional, and worth two minutes each.',
+  s5S='Optional. Open one when you have a moment.',
   privK='Privacy',
   liveDemo='Try the live demo', fullS='Every screen and every number, explained.', demoS='The real app with sample numbers.',
   full='Read the full guide', sec='Sections', of='of'),
@@ -65,7 +65,7 @@ T = {
   s2S='جهّزوا هدول، وبعدين جاوبوا على كم سؤال.', s2T='وبعدين ضغطتين.',
   s3S='عشر ثواني باليوم. هاي كل العادة.', s3C='تسجيل دفعة: المبلغ، النوع، وحفظ.',
   s4S='اضغطوا على شاشة لتشوفوا شو بتجاوب.',
-  s5S='اختياري، وكل وحدة بتستاهل دقيقتين.',
+  s5S='اختياري. افتحوا وحدة لما يكون عندكم وقت.',
   privK='الخصوصية',
   liveDemo='جرّبوا التطبيق', fullS='كل شاشة وكل رقم، مشروح.', demoS='التطبيق الحقيقي بأرقام مثال.',
   full='اقرأوا الدليل الكامل', sec='الأقسام', of='من'),
@@ -99,7 +99,7 @@ def front(c, ICON, dot, by, FONTS, APP, SITE):
         return (f'<div class="sh rv"><p class="kk"><span class="u">{t["step"]} 0{k+1}</span><span class="kn">{names[k]}</span></p>'
                 f'<h2>{dot(h)}</h2><p class="sub">{s}</p></div>')
     inst = ''.join(f'<li class="rv"><span class="ic">{ICON[i]}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, h, p in c['steps'][:2])
-    taps = ''.join(f'<li class="rv"><span class="ic">{ICON[i]}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, h, p in c['steps'][2:])
+    taps = ''.join(f'<li class="rv"><span class="ic">{ICON[i]}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, h, p in c['steps'][2:]).replace('The list below is all you need.', 'The list above is all you need.').replace('القائمة تحت هي', 'القائمة فوق هي')
     ready = ''.join(f'<li class="rv" style="--i:{k}"><span class="tick" aria-hidden="true"></span><div><b>{a}</b><span>{b}</span></div></li>' for k, (a, b) in enumerate(c['ready']))
     RH = ['sun', 'plus', 'check', 'wallet']
     rhythm = ''.join(f'<li class="rv" style="--i:{k}"><span class="ic">{ICON[RH[k]]}</span><span class="when">{w}</span><b>{h}</b></li>' for k, (w, h) in enumerate(c['rhythm']))
