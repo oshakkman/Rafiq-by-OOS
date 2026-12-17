@@ -37,8 +37,8 @@ var mini=$('#mini');if(mini){var mo=new IntersectionObserver(function(es){es.for
 var hero=$('#hero'),hstg=$('#hstg'),aft=$('#aft'),wm=$('.wm'),tl=$('.wm .tl'),chars=$$('.wm .tl b');
 function sizeTail(){wm.classList.add('measure');tl.style.setProperty('--mw',Math.ceil(tl.scrollWidth+2)+'px');wm.classList.remove('measure')}
 function portal(){var span=Math.max(1,hero.offsetHeight-H),q=RM?1:clamp(scrollY/span);
-  var P=clamp(q/.5),O=clamp((q-.05)/.6),X=clamp((q-.12)/.42),C=clamp((q-.55)/.3);
-  hstg.style.setProperty('--p',P);hstg.style.setProperty('--o',O);hstg.style.setProperty('--x',X);hstg.style.setProperty('--c',ez(C));
+  var P=clamp(q/.5),O=clamp((q-.05)/.6),X=clamp((q-.12)/.42),W=clamp((q-.48)/.22),C=clamp((q-.66)/.24);
+  hstg.style.setProperty('--p',P);hstg.style.setProperty('--o',O);hstg.style.setProperty('--x',X);hstg.style.setProperty('--w',ez(W));hstg.style.setProperty('--c',ez(C));
   aft.classList.toggle('on',C>.6);
   var n=chars.length;chars.forEach(function(c,k){c.style.setProperty('--a',ez(clamp(X*n*1.15-k-.15)))})}
 
