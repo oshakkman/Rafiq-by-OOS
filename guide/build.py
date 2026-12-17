@@ -29,7 +29,7 @@ C = {
   screens=[('today', 'Today', 'How much can I spend today?'), ('ahead', 'Ahead', 'Will I make it to payday?'),
            ('debts', 'Debts', 'When will I be debt-free?'), ('coach', 'Coach', 'How am I doing?')],
   hH='10 seconds a day.',
-  habit=[('Morning', 'Read your number.'), ('When you pay', 'Tap + and log it.'), ('Payday', 'Tap “Got it”.'), ('Weekly', 'My data → Backup.')],
+  habit=[('Morning', 'Read your number.'), ('When you pay', 'Tap + and log it.'), ('Payday', 'Tap <span class="lat">“Got it”</span>.'), ('Weekly', '<span class=\"ltr\"><span class=\"lat\">My data</span> → <span class=\"lat\">Backup</span></span>.')],
   apH='Pay with Apple Pay? Let it note your payments.',
   ap=['In <b>Notes</b>, make a note called <code>RAFIQ inbox</code>.',
       'In <b>Shortcuts</b>: <b>Automation</b> → <b>+</b> → <b>Transaction</b>. Pick your cards, choose <b>Run Immediately</b>.',
@@ -37,7 +37,7 @@ C = {
       'Add <b>Append to Note</b> → <code>RAFIQ inbox</code>. Done.',
       'Any time: copy the note. In RAFIQ tap <b>+</b> → <b>Apple Pay import</b> → <b>Paste</b> → <b>Save</b>.'],
   apN='iOS 17 or later. Payments you already saved are skipped.',
-  pH='your numbers never leave your phone.', pS='No account. No server. No tracking.', pL='Privacy policy',
+  pH='your numbers stay on your phone.', pS='No account. No server. No tracking.', pL='Privacy policy',
   fH='ready?', fS='Free. Takes two minutes.',
   by='brought to you by', legal='RAFIQ helps you plan. It is not financial advice. Screens show sample numbers.',
   pdf_scan='Scan to open RAFIQ', pdf_watch='Scan to watch the 30-second setup', pdf_page='RAFIQ guide'),
@@ -59,10 +59,10 @@ C = {
          ('list', 'دخّلوا الأساسيات', 'المصاري اللي معكم، الراتب، يوم الراتب، وأي ديون.'),
          ('spark', 'اقرأوا رقمكم', 'المبلغ الآمن لليوم جاهز.')],
   sH='أربع شاشات. أربع أجوبة.',
-  screens=[('today', 'Today', 'قديش بقدر أصرف اليوم؟'), ('ahead', 'Ahead', 'رح أوصل للراتب؟'),
-           ('debts', 'Debts', 'إمتى بخلص من الديون؟'), ('coach', 'Coach', 'كيف وضعي؟')],
+  screens=[('today', 'Today', 'قديش أصرف اليوم؟'), ('ahead', 'Ahead', 'رح أوصل للراتب؟'),
+           ('debts', 'Debts', 'إمتى أخلص ديوني؟'), ('coach', 'Coach', 'كيف وضعي؟')],
   hH='10 ثواني باليوم.',
-  habit=[('الصبح', 'اقرأوا رقمكم.'), ('لما تدفعوا', 'اضغطوا + وسجّلوها.'), ('يوم الراتب', 'اضغطوا «Got it».'), ('كل أسبوع', 'My data ← Backup.')],
+  habit=[('الصبح', 'اقرأوا رقمكم.'), ('لما تدفعوا', 'اضغطوا + وسجّلوها.'), ('يوم الراتب', 'اضغطوا <span class="lat">Got it</span>.'), ('كل أسبوع', '<span class=\"ltr\"><span class=\"lat\">My data</span> → <span class=\"lat\">Backup</span></span>')],
   apH='بتدفعوا بـ Apple Pay؟ خلّوا الدفعات تنكتب لحالها.',
   ap=['بتطبيق <b>Notes</b>، اعملوا نوت اسمها <code>RAFIQ inbox</code>.',
       'بـ <b>Shortcuts</b>: <b>Automation</b> ← <b>+</b> ← <b>Transaction</b>. اختاروا بطاقاتكم و<b>Run Immediately</b>.',
@@ -196,11 +196,13 @@ if('IntersectionObserver' in window&&v){{new IntersectionObserver(function(es){{
 
 # ---------- print version (A4, for WeasyPrint) ----------
 def print_page(c, img, qr_app, qr_guide):
+    # PDF renderers ignore CSS colours on inline icons, so spell them out
+    ICON = {k: v.replace('<svg ', '<svg fill="none" stroke="#E2A811" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ') for k, v in globals()['ICON'].items()}
     def foot(n): return f'<div class="foot"><table><tr><td class="by">{c["by"]} <img src="{img}/logo-black.png"></td><td class="pn">{c["pdf_page"]} · 0{n} / 03</td></tr></table></div>'
     facts = ''.join(f'<td><b class="u">{a}</b><span>{b}</span></td>' for a, b in c['facts'])
     chips = ''.join(f'<span class="chip">{x}</span>' for x in c['chips'])
     steps = ''.join(f'<tr><td class="ic">{ICON[i]}</td><td class="n u">0{k+1}</td><td class="tx"><h3>{h}</h3><p>{p}</p></td></tr>' for k, (i, h, p) in enumerate(c['steps']))
-    habit = ''.join(f'<td><span class="when">{w}</span><b>{h}</b></td>' for w, h in c['habit'])
+    habit = ''.join(f'<td><div class="hc"><span class="when">{w}</span><b>{h}</b></div></td>' for w, h in c['habit'])
     shots = ''.join(f'<td><img class="shot" src="{img}/{s}.jpg"><span class="tag">{t}</span><h3>{q}</h3></td>' for s, t, q in c['screens'])
     return f'''<!DOCTYPE html><html lang="{c['lang']}" dir="{c['dir']}"><head><meta charset="utf-8"><link rel="stylesheet" href="print.css"></head>
 <body class="{c['lang']}">
