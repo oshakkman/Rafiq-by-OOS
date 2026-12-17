@@ -181,7 +181,7 @@ def page(c):
 </main>
 
 <footer class="wrap">
-  <p class="by"><span class="bt">{c['by']}</span><img src="img/logo-black.png" alt="OOS"><span class="sep" aria-hidden="true"></span><span class="eg" dir="ltr" lang="en">Engineering change<b>.</b></span></p>
+  <p class="by"><span class="bt">{c['by']}</span><img src="img/logo-black.png" alt="OOS"><span class="sep" aria-hidden="true"></span><span class="eg" dir="ltr" lang="en">engineering change<b>.</b></span></p>
   <p class="legal">{c['legal']}</p>
   <p class="links"><a href="{c['priv']}">{c['pL']}</a><a href="{c['other']}" data-lang="{other}" hreflang="{other}">{c['switch']}</a></p>
 </footer>
