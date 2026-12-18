@@ -3,169 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RAFIQ · Your money coach</title>
-<meta name="description" content="One calm number every morning: what you can safely spend today and still reach payday. Free, private, no sign-up. A short guide in five steps.">
-<meta property="og:title" content="RAFIQ · Your money coach">
-<meta property="og:description" content="One calm number every morning: what you can safely spend today and still reach payday. Free, private, no sign-up. A short guide in five steps.">
-<meta property="og:image" content="https://oshakkman.github.io/Rafiq-by-OOS/guide/video/setup-en.jpg">
-<meta name="theme-color" content="#111214">
+<title>RAFIQ app guide · How much can I spend today?</title>
+<meta name="description" content="RAFIQ is a free money app for your phone. It tells you how much you can spend each day so your money lasts until payday. This guide shows what it does and how to start.">
+<meta property="og:title" content="RAFIQ app guide · How much can I spend today?">
+<meta property="og:description" content="RAFIQ is a free money app for your phone. It tells you how much you can spend each day so your money lasts until payday. This guide shows what it does and how to start.">
+<meta property="og:image" content="https://oshakkman.github.io/Rafiq-by-OOS/guide/img/today.jpg">
+<meta name="theme-color" content="#F4F2ED">
 <link rel="icon" type="image/png" href="img/mark.png">
 <link rel="alternate" hreflang="en" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/"><link rel="alternate" hreflang="ar" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/ar.html">
 <script>try{var s=localStorage.getItem('rafiq.lang');if(s==='ar'||(!s&&/^ar/i.test(navigator.language||'')))location.replace('ar.html');}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;700&family=Readex+Pro:wght@300;400;500;600&family=Alexandria:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="front.css?84dd5f6b">
+<link rel="stylesheet" href="home.css?6dac7820">
 </head>
-<body class="en" data-tone="ink">
-<a class="sk" href="#guide">Skip to the guide</a>
+<body class="en">
 
-<header class="top clear" id="top">
-  <div class="bar">
-    <a class="brand" href="#hero"><img src="img/mark.png" alt="" width="28" height="28"><span class="u">rafiq<i>.</i></span></a>
-    <nav class="mid"><a class="lk" href="#get">What you get</a><a class="lk" href="#how">How it works</a><a class="lk" href="#guide">The guide</a><a class="lk" href="#privacy">Privacy</a></nav>
-    <div class="rt"><a class="lang" href="ar.html" data-lang="ar" hreflang="ar">عربي</a><a class="btn gp" href="../next/">Open the app</a>
-      <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Open menu" data-l="Open menu|Close menu"><i></i><i></i></button></div>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="RAFIQ"><img src="img/mark.png" alt="" width="36" height="36"><span class="nm" dir="ltr">RAFIQ</span><span class="byo" dir="ltr">by OOS</span></a>
+    <nav class="links" aria-label="On this page">
+      <span class="lang"><a href="index.html" data-lang="en" hreflang="en" lang="en" aria-current="page">English</a><a href="ar.html" data-lang="ar" hreflang="ar" lang="ar">العربية</a></span>
+      <a class="priv" href="../privacy/">Privacy policy</a>
+      <a class="btn sm" href="../next/">Open RAFIQ</a>
+    </nav>
   </div>
-  <nav class="mm" id="mm" hidden><a href="#get">What you get</a><a href="#how">How it works</a><a href="#guide">The guide</a><a href="#privacy">Privacy</a><a class="btn gp" href="../next/">Open the app</a></nav>
-  <div class="prog" id="prog"></div>
 </header>
-<nav class="sn" aria-label="Sections"><ol id="snl"></ol></nav>
-<p class="cur" aria-hidden="true"><b class="u" id="snN">01</b><span id="snOf" data-of="of"></span><span id="snT"></span></p>
 
-<main>
-<section class="hero" id="hero" data-tone="ink" data-name="RAFIQ">
-  <div class="hstg" id="hstg">
-    <svg class="cash" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
-      <g class="grid"><path d="M0 100H1000M0 200H1000M0 300H1000"/></g>
-      <path class="ln" pathLength="1" d="M0 250L70 262L140 276L210 292L280 305L320 312L320 120L400 140L480 160L560 182L640 204L720 228L800 252L860 268L860 96L930 112L1000 128"/>
-      <circle class="pd" cx="320" cy="120" r="6"/><circle class="pd" cx="860" cy="96" r="6"/>
-    </svg>
-    <div class="pnl l" aria-hidden="true"></div><div class="pnl r" aria-hidden="true"></div>
-    <div class="ttl"><h1 class="wm u" dir="ltr" aria-label="RAFIQ"><span aria-hidden="true">r</span><span class="tl" aria-hidden="true"><b>a</b><b>f</b><b>i</b><b>q</b></span><i aria-hidden="true">.</i></h1></div>
-    <p class="meta m1">Your money coach</p><p class="meta m2">Free · Private · No sign-up</p><p class="meta m3" aria-hidden="true">Scroll to open<span class="mo"></span></p>
-    <div class="aft" id="aft">
-      <p class="pitch">One calm number, every morning<i>.</i></p>
-      <div class="num"><b class="u" dir="ltr">10.0 JOD</b><span>safe to spend today</span></div>
-      <p class="ps">What you can safely spend today, and still reach payday.</p>
-      <div class="ctas"><a class="btn gp big" href="../next/">Open RAFIQ<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ghost" href="#get">See how it works<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-<section class="prob" id="problem" data-tone="ink" data-name="Salary gone by the 20th?">
-  <div class="stage"><div class="say"><p class="ph" aria-hidden="true">Salary gone by the 20th?</p><p class="ph" aria-hidden="true">Bills catch you off guard?</p><p class="ph" aria-hidden="true">Not sure you’ll reach payday?</p><h2 class="ph ans">One number fixes that<i>.</i></h2></div></div>
-</section>
-
-<section class="band get" id="get" data-tone="soft" data-name="What you get">
-  <div class="hd rv"><p class="kk"><span class="kn">What you get</span></p><h2>Less guessing. More calm<i>.</i></h2></div>
-  <ul class="cards"><li class="rv"><figure class="shotf"><img src="img/today.jpg" alt="" width="780" height="1688" loading="lazy"></figure><h3>Know today’s number<i>.</i></h3><p>Wake up to what you can spend. Nothing to work out.</p></li><li class="rv"><figure class="shotf"><img src="img/ahead.jpg" alt="" width="780" height="1688" loading="lazy"></figure><h3>See payday coming<i>.</i></h3><p>Your cash for the next 45 days, payday included.</p></li><li class="rv"><figure class="shotf"><img src="img/debts.jpg" alt="" width="780" height="1688" loading="lazy"></figure><h3>Get debt-free sooner<i>.</i></h3><p>See the date, and what a little extra changes.</p></li></ul>
-  <ul class="chips rv"><li>Free</li><li>Private</li><li>No sign-up</li><li>Works offline</li></ul>
-</section>
-
-<section class="band how" id="how" data-tone="white" data-name="How it works">
-  <div class="hd rv"><p class="kk"><span class="kn">How it works</span></p><h2>Three lines. One number<i>.</i></h2></div>
-  <div class="hgrid">
-    <ol class="lines"><li class="rv"><span class="n u">01</span><p><b>You enter</b> what you have and what you owe.</p></li><li class="rv"><span class="n u">02</span><p><b>RAFIQ sets aside</b> every bill and debt payment due before payday.</p></li><li class="rv"><span class="n u">03</span><p><b>You get</b> what is left, split across the days until payday.</p></li></ol>
-    <figure class="split rv" aria-label="Where 420 JOD goes">
-      <figcaption>Where 420 JOD goes</figcaption>
-      <div class="sbar"><span class="b1" style="--w:45.2%"><em class="u">190</em></span><span class="b2" style="--w:4.8%"></span><span class="b3" style="--w:50%"><em class="u">210</em></span></div>
-      <ul class="lg"><li><i class="k1"></i>Bills and debts <b class="u" dir="ltr">190</b></li><li><i class="k2"></i>Regular costs <b class="u" dir="ltr">20</b></li><li><i class="k3"></i>Free until payday <b class="u" dir="ltr">210</b></li></ul>
-      <p class="div">÷ 12 days to payday</p>
-      <div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="per"><b class="u" dir="ltr">17.5 JOD</b> <span>safe to spend each day</span></p>
-    </figure>
-  </div>
-  <div class="calc rv">
-    <h3>Try your own number<i>.</i></h3>
-    <div class="cbox">
-      <div class="sl">
-        <label><span>Cash now</span><output id="o1" class="u">420</output><input type="range" id="i1" min="0" max="2000" step="10" value="420"></label>
-        <label><span>Bills and debt payments before payday</span><output id="o2" class="u">190</output><input type="range" id="i2" min="0" max="1000" step="5" value="190"></label>
-        <label><span>Days to payday</span><output id="o3" class="u">12</output><input type="range" id="i3" min="1" max="31" step="1" value="12"></label>
-      </div>
-      <div class="out"><p class="res"><b class="u" id="res">19.1</b><span class="u">JOD</span></p><p class="rl">safe to spend today</p><div class="dots" id="dots" aria-hidden="true"></div><p class="cn">A simplified version, to get a feel. The app counts everything.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band gdiv" id="guide" data-tone="ink" data-name="The guide">
-  <div class="hd rv"><p class="kk"><span class="kn">The guide</span></p><h2 class="huge">Five short steps<i>.</i></h2><p class="sub">Do them once. After that, it takes ten seconds a day.</p></div>
-  <ol class="gtoc rv"><li><a href="#s1"><span class="n u">01</span><span>Get it</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li><li><a href="#s2"><span class="n u">02</span><span>Set it up</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li><li><a href="#s3"><span class="n u">03</span><span>Daily rhythm</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li><li><a href="#s4"><span class="n u">04</span><span>Four screens</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li><li><a href="#s5"><span class="n u">05</span><span>Extras</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></li></ol>
-</section>
-
-<section class="band step s1" id="s1" data-tone="ink" data-name="Get it">
-  <div class="sh rv"><p class="kk"><span class="u">Step 01</span><span class="kn">Get it</span></p><h2>Get it on your phone<i>.</i></h2><p class="sub">No App Store. It opens from a link, then lives on your Home Screen.</p></div>
-  <div class="sgrid">
-    <div class="inst rv" aria-hidden="true">
-      <div class="phn">
-        <div class="st t1"><div class="bub">Tap Share.</div><div class="fing">&#x1F447;</div></div>
-        <div class="st t2"><div class="menu"><span><svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg>Copy</span><span class="hi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Add to Home Screen</span><span><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20v-5"/></svg>Add Bookmark</span></div><div class="bub b2">Then Add to Home Screen.</div><div class="fing f2">&#x1F447;</div></div>
-        <div class="st t3"><div class="home"><span></span><span></span><span class="app"><img src="img/mark.png" alt=""><em>RAFIQ</em></span><span></span></div><div class="bub b3">Open RAFIQ. Done.</div></div>
-        <div class="sbr"><i><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></i><b>oshakkman.github.io</b><i class="sh"><svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg></i></div>
-      </div>
-    </div>
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-in">
     <div>
-      <ol class="steps"><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span><div><h3>Open the link in Safari</h3><p>Or scan the code with your camera.</p></div></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg></span><div><h3>Tap Share, then Add to Home Screen</h3><p>RAFIQ now opens like an app, even offline.</p></div></li></ol>
-      <dl class="devs rv"><div><dt>Android</dt><dd>Chrome menu ⋮, then Add to Home screen.</dd></div><div><dt>iPad, Windows, Mac</dt><dd>Open the link in any browser and bookmark it.</dd></div></dl>
-      <figure class="qr rv"><img src="img/qr.svg" alt="" width="96" height="96"><figcaption>On a computer? Scan this with your phone.</figcaption></figure>
+      <p class="kick">App guide</p>
+      <h1>RAFIQ tells you how much money you can spend today<i>.</i></h1>
+      <p class="lead">RAFIQ is a free app for your phone. You type in your money, your bills and your payday. RAFIQ works out how much you can spend each day, so your money lasts until your next salary.</p>
+      <ul class="chips"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Free</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>No sign-up</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Private</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Works offline</li></ul>
+      <p class="ctas"><a class="btn" href="../next/">Open RAFIQ<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn ghost" href="#start">How to start</a></p>
     </div>
+    <figure class="phone"><img src="img/today.jpg" alt="The RAFIQ Today screen showing the amount you can spend today" width="780" height="1688"></figure>
   </div>
 </section>
 
-<section class="band step s2" id="s2" data-tone="soft" data-name="Set it up">
-  <div class="sh rv"><p class="kk"><span class="u">Step 02</span><span class="kn">Set it up</span></p><h2>Set it up in 2 minutes<i>.</i></h2><p class="sub">Have these ready, then answer a few questions.</p></div>
-  <div class="sgrid r">
-    <div><h3 class="lh">Have these ready<i>.</i></h3><ul class="ready"><li class="rv" style="--i:0"><span class="tick" aria-hidden="true"></span><div><b>Cash now</b><span>What is in your bank and wallet today.</span></div></li><li class="rv" style="--i:1"><span class="tick" aria-hidden="true"></span><div><b>Salary and payday</b><span>Your monthly salary and the day it arrives.</span></div></li><li class="rv" style="--i:2"><span class="tick" aria-hidden="true"></span><div><b>Bills</b><span>Amount, due day, and how often (monthly, yearly or once).</span></div></li><li class="rv" style="--i:3"><span class="tick" aria-hidden="true"></span><div><b>Debts</b><span>What you owe, your monthly payment, and the interest rate if you know it.</span></div></li><li class="rv" style="--i:4"><span class="tick" aria-hidden="true"></span><div><b>Regular costs</b><span>Optional. Costs with no fixed date, like fuel or subscriptions.</span></div></li></ul></div>
-    <div><h3 class="lh">Then two taps.</h3><ol class="steps lt"><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg></span><div><h3>Tap “Set up in 2 minutes”</h3><p>Answer a few questions. The list above is all you need.</p></div></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span><div><h3>Tap “Show my number”</h3><p>Your safe amount for today is ready.</p></div></li></ol>
-      <div class="mini rv" aria-hidden="true"><span class="ok">On track</span><b class="u" id="mini">0.0</b><span class="ml">safe to spend today</span><i class="mb2"></i></div></div>
-  </div>
-</section>
+<div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><div><a href="#what">What is RAFIQ?</a><a href="#does">What it does</a><a href="#how">How it works</a><a href="#get">What you get</a><a href="#start">How to start</a><a href="#daily">Daily use</a><a href="#screens">The four screens</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></div></nav></div>
 
-<section class="band step s3" id="s3" data-tone="gold" data-name="Daily rhythm">
-  <div class="sh rv"><p class="kk"><span class="u">Step 03</span><span class="kn">Daily rhythm</span></p><h2>Your daily rhythm<i>.</i></h2><p class="sub">Ten seconds a day. That is the whole habit.</p></div>
-  <div class="sgrid r">
-    <ol class="rhythm"><li class="rv" style="--i:0"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></span><span class="when">Morning</span><b>Open RAFIQ. Read your number.</b></li><li class="rv" style="--i:1"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="when">When you pay</span><b>Tap + and log it. Ten seconds.</b></li><li class="rv" style="--i:2"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span class="when">Spent nothing?</span><b>Tap “Nothing”. It keeps the numbers right.</b></li><li class="rv" style="--i:3"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><span class="when">Payday</span><b>Tap “Got it” when your salary lands.</b></li></ol>
-    <figure class="shotf mid rv"><img src="img/add.jpg" alt="" width="780" height="1688" loading="lazy"><figcaption>Logging a payment: amount, type, save.</figcaption></figure>
-  </div>
-</section>
+<section id="what" class="sec"><div class="wrap two">
+  <div><h2>What is RAFIQ?</h2><p>RAFIQ is a money app. It helps you plan your spending between one salary and the next.</p><p>It is not a bank, and it does not connect to your bank. You type in the amounts yourself.</p><p>It opens from a link in your phone’s browser. You can add it to your Home Screen, and then it opens like any other app.</p></div>
+  <aside class="note-box"><p class="kick">In one line</p><p class="big">Every morning, RAFIQ gives you one number: how much you can safely spend today.</p></aside>
+</div></section>
 
-<section class="band step s4" id="s4" data-tone="ink" data-name="Four screens">
-  <div class="sh rv"><p class="kk"><span class="u">Step 04</span><span class="kn">Four screens</span></p><h2>Four screens. Four answers<i>.</i></h2><p class="sub">Tap a screen to see what it answers.</p></div>
-  <div class="tabs rv"><div class="tl2" role="tablist" id="tabs"><button class="tab" type="button" role="tab" id="tb0" aria-controls="tp0" aria-selected="true" tabindex="0"><span class="n u">01</span><span class="tn" dir="ltr">Today</span><span class="tq">How much can I spend today?</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="tab" type="button" role="tab" id="tb1" aria-controls="tp1" aria-selected="false" tabindex="-1"><span class="n u">02</span><span class="tn" dir="ltr">Ahead</span><span class="tq">Will I make it to payday?</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="tab" type="button" role="tab" id="tb2" aria-controls="tp2" aria-selected="false" tabindex="-1"><span class="n u">03</span><span class="tn" dir="ltr">Debts</span><span class="tq">When will I be debt-free?</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="tab" type="button" role="tab" id="tb3" aria-controls="tp3" aria-selected="false" tabindex="-1"><span class="n u">04</span><span class="tn" dir="ltr">Coach</span><span class="tq">How am I doing?</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div><div class="tps"><div class="tp" role="tabpanel" id="tp0" aria-labelledby="tb0"><figure class="shotf big"><img src="img/today.jpg" alt="RAFIQ · Today" width="780" height="1688" loading="lazy"></figure><div><p class="tg" dir="ltr">Today</p><h3>How much can I spend today?</h3><p>Your safe number, what is left today, and the + button.</p></div></div><div class="tp" role="tabpanel" id="tp1" aria-labelledby="tb1" hidden><figure class="shotf big"><img src="img/ahead.jpg" alt="RAFIQ · Ahead" width="780" height="1688" loading="lazy"></figure><div><p class="tg" dir="ltr">Ahead</p><h3>Will I make it to payday?</h3><p>Your cash for 45 days. Switch between plan and your real pace.</p></div></div><div class="tp" role="tabpanel" id="tp2" aria-labelledby="tb2" hidden><figure class="shotf big"><img src="img/debts.jpg" alt="RAFIQ · Debts" width="780" height="1688" loading="lazy"></figure><div><p class="tg" dir="ltr">Debts</p><h3>When will I be debt-free?</h3><p>Every debt, your debt-free date, and the extra-payment slider.</p></div></div><div class="tp" role="tabpanel" id="tp3" aria-labelledby="tb3" hidden><figure class="shotf big"><img src="img/coach.jpg" alt="RAFIQ · Coach" width="780" height="1688" loading="lazy"></figure><div><p class="tg" dir="ltr">Coach</p><h3>How am I doing?</h3><p>Money health, heads-ups, “can I afford it?” and your promises.</p></div></div></div></div>
-</section>
+<section id="does" class="sec alt"><div class="wrap">
+  <h2>What RAFIQ does<i>.</i></h2>
+  <ul class="cards"><li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></span><div><p class="tag"><span class="lat" dir="ltr">Today</span></p><h3>Shows your daily number</h3><p>How much you can spend today, and how much is left after what you spent.</p></div></li><li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div><p class="tag"><span class="lat" dir="ltr">Ahead</span></p><h3>Checks if you will reach payday</h3><p>Your money for the next 45 days, day by day.</p></div></li><li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><div><p class="tag"><span class="lat" dir="ltr">Debts</span></p><h3>Plans your debts</h3><p>The date your debts will be paid off, and how paying a little extra changes it.</p></div></li><li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><p class="tag"><span class="lat" dir="ltr">Coach</span></p><h3>Tells you how you are doing</h3><p>Warnings before problems, and a quick “Can I afford it?” check.</p></div></li></ul>
+  <p class="aside">It also saves for big bills. If a large yearly bill is coming, RAFIQ splits it across your salaries so the money is ready on time.</p>
+</div></section>
 
-<section class="band step s5" id="s5" data-tone="soft" data-name="Extras">
-  <div class="sh rv"><p class="kk"><span class="u">Step 05</span><span class="kn">Extras</span></p><h2>Three extras worth two minutes<i>.</i></h2><p class="sub">Optional. Open one when you have a moment.</p></div>
-  <div class="exs"><details class="ex rv" open><summary><span class="n u">01</span><span class="et">Apple Pay payments, noted for you.</span><span class="pm" aria-hidden="true"></span></summary><ol><li>In <b>Notes</b>, make a note called <code>RAFIQ inbox</code>.</li><li>In <b>Shortcuts</b>: <b>Automation</b> → <b>+</b> → <b>Transaction</b>. Pick your cards, choose <b>Run Immediately</b>.</li><li>Tap <b>New Blank Automation</b>. Add <b>Text</b> with <b>Current Date</b> · <b>Merchant</b> · <b>Amount</b> (date format <code>yyyy-MM-dd</code>).</li><li>Add <b>Append to Note</b> → <code>RAFIQ inbox</code>. Done.</li><li>Any time: copy the note. In RAFIQ tap <b>+</b> → <b>Apple Pay import</b> → <b>Paste</b> → <b>Save</b>.</li></ol><p class="note">iOS 17 or later. Payments you already saved are skipped.</p></details><details class="ex rv"><summary><span class="n u">02</span><span class="et">Reminders on your iPhone.</span><span class="pm" aria-hidden="true"></span></summary><ol><li>Go to <b>My data</b> → <b>Reminders and iPhone alerts</b>.</li><li>Pick what to be reminded of: logging, cash checks, bills, payday, backup.</li><li>Tap <b>Make my iPhone alerts</b>, open the file, then tap <b>Add All</b>.</li></ol><p class="note">The alerts live in your Calendar. RAFIQ itself sends nothing.</p></details><details class="ex rv"><summary><span class="n u">03</span><span class="et">A weekly backup.</span><span class="pm" aria-hidden="true"></span></summary><ol><li>Go to <b>My data</b> → <b>Save backup</b>. Save the file to Files or iCloud Drive.</li><li>New phone? Add RAFIQ to the Home Screen, then <b>Restore a backup file</b>.</li></ol><p class="note">Your data lives only on this phone, so the backup is your safety net.</p></details></div>
-</section>
+<section id="how" class="sec"><div class="wrap two">
+  <div><h2>How RAFIQ works<i>.</i></h2><p class="sub">Three steps. RAFIQ does the maths for you.</p><ol class="steps"><li><span class="num">1</span><div><h3>You type in your numbers</h3><p>Your cash now, your salary and payday, your bills and your debts.</p></div></li><li><span class="num">2</span><div><h3>RAFIQ sets money aside</h3><p>It takes away every bill and debt payment due before payday, and your regular costs.</p></div></li><li><span class="num">3</span><div><h3>You get your daily number</h3><p>It divides the money that is left by the days until payday.</p></div></li></ol></div>
+  <div class="example"><p class="kick">Example</p><table><tr><th scope="row">Cash now</th><td dir="ltr">420.00</td></tr><tr><th scope="row">Bills and debt payments before payday</th><td dir="ltr">− 190.00</td></tr><tr><th scope="row">Regular costs until payday</th><td dir="ltr">− 20.00</td></tr><tr class="sum"><th scope="row">Money left until payday</th><td dir="ltr">= 210.00</td></tr><tr><th scope="row">Days until payday</th><td dir="ltr">÷ 12</td></tr></table>
+    <p class="out"><span>You can spend today</span><b dir="ltr">17.5 JOD</b></p><p class="small">If you spend 12 today, RAFIQ shows 5.5 left for today. If you spend less, tomorrow’s number goes up.</p></div>
+</div></section>
 
-<section class="band priv" id="privacy" data-tone="ocean" data-name="Privacy">
-  <div class="hd rv"><span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg></span><p class="kk"><span class="kn">Privacy</span></p><h2>Your numbers stay on your phone<i>.</i></h2><p class="sub">No account. No server. No tracking.</p></div>
-  <ul class="store"><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><p>Stored only in this iPhone’s browser storage, for RAFIQ alone.</p></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/></svg></span><p>A security rule in the app blocks it from sending data anywhere.</p></li><li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4 16.5v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><p>If you remove RAFIQ from the Home Screen, its data goes too. Keep a backup.</p></li></ul>
-  <p class="rv"><a class="btn wt" href="../privacy/">Privacy policy<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
-</section>
+<section id="get" class="sec alt"><div class="wrap">
+  <h2>What you get<i>.</i></h2>
+  <ul class="ticks"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>You know each morning how much you can spend.</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>Bills do not surprise you. They are set aside before you see your number.</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>You can see early if your money will not last until payday.</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>You know when your debts will be paid off.</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>Your numbers stay on your phone. No account and no server.</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>It is free.</span></li></ul>
+  <p class="ctas"><a class="btn" href="../next/">Open RAFIQ<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
+</div></section>
 
-<section class="band final" id="start" data-tone="gold" data-name="Ready">
-  <div class="fgrid">
-    <div class="rv"><h2 class="huge">Ready?</h2><p class="sub">Free. Takes two minutes.</p>
-      <p class="ctas"><a class="btn dk big" href="../next/">Open RAFIQ<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
-      <figure class="qr"><img src="img/qr.svg" alt="" width="96" height="96"><figcaption>Scan to open RAFIQ</figcaption></figure></div>
-    <ul class="more rv">
-      <li><a href="full.html"><b>Read the full guide</b><span>Every screen and every number, explained.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="overview.html"><b>Try the live demo</b><span>The real app with sample numbers.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="../privacy/"><b>Privacy policy</b><span>No account. No server. No tracking.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="RAFIQ-guide-EN.pdf" download><b>Download the PDF</b><span>PDF · A4</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span></a></li>
-    </ul>
-  </div>
-</section>
+<section id="start" class="sec"><div class="wrap">
+  <h2>How to start<i>.</i></h2><p class="sub">It takes about two minutes.</p>
+  <h3 class="step-h">1. Add RAFIQ to your phone</h3>
+  <div class="devs"><div class="dev"><h4>iPhone</h4><ol><li>Open the link in <b>Safari</b>.</li><li>Tap <b>Share</b>.</li><li>Tap <b>Add to Home Screen</b>.</li></ol></div><div class="dev"><h4>Android</h4><ol><li>Open the link in <b>Chrome</b>.</li><li>Tap the menu <b>⋮</b>.</li><li>Tap <b>Add to Home screen</b>.</li></ol></div><div class="dev"><h4>Computer</h4><ol><li>Open the link in any browser.</li><li>Bookmark it.</li></ol></div><figure class="qr"><img src="img/qr.svg" alt="" width="104" height="104"><figcaption>On a computer? Scan this code with your phone camera.</figcaption></figure></div>
+  <h3 class="step-h">2. Have these numbers ready</h3>
+  <ul class="ready"><li><b>Cash now</b><span>What is in your bank and wallet today.</span></li><li><b>Salary and payday</b><span>Your monthly salary and the day it arrives.</span></li><li><b>Bills</b><span>Amount, due day, and how often (monthly, yearly or once).</span></li><li><b>Debts</b><span>What you owe, your monthly payment, and the interest rate if you know it.</span></li><li><b>Regular costs</b><span>Optional. Costs with no fixed date, like fuel or subscriptions.</span></li></ul>
+  <h3 class="step-h">3. Set it up</h3>
+  <ol class="plain"><li>Open RAFIQ from your Home Screen.</li><li>Tap <b>Set up in 2 minutes</b> and answer the questions.</li><li>Tap <b>Show my number</b>. Your daily number is ready.</li></ol>
+</div></section>
+
+<section id="daily" class="sec alt"><div class="wrap">
+  <h2>Daily use<i>.</i></h2><p class="sub">About ten seconds a day.</p>
+  <ul class="cards four"><li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></span><div><h3>Morning</h3><p>Open RAFIQ. Read your number.</p></div></li><li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg></span><div><h3>When you pay</h3><p>Tap + and log it. Ten seconds.</p></div></li><li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><div><h3>Spent nothing?</h3><p>Tap “Nothing”. It keeps the numbers right.</p></div></li><li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><div><h3>Payday</h3><p>Tap “Got it” when your salary lands.</p></div></li></ul>
+</div></section>
+
+<section id="screens" class="sec"><div class="wrap">
+  <h2>The four screens<i>.</i></h2><p class="sub">RAFIQ has four main screens. Each one answers one question.</p>
+  <div class="scrs"><figure class="scr"><img src="img/today.jpg" alt="RAFIQ Today" width="780" height="1688" loading="lazy"><figcaption><p class="tag"><span class="lat" dir="ltr">Today</span></p><h3>How much can I spend today?</h3><p>Your safe number, what is left today, and the + button.</p></figcaption></figure><figure class="scr"><img src="img/ahead.jpg" alt="RAFIQ Ahead" width="780" height="1688" loading="lazy"><figcaption><p class="tag"><span class="lat" dir="ltr">Ahead</span></p><h3>Will I make it to payday?</h3><p>Your cash for 45 days. Switch between plan and your real pace.</p></figcaption></figure><figure class="scr"><img src="img/debts.jpg" alt="RAFIQ Debts" width="780" height="1688" loading="lazy"><figcaption><p class="tag"><span class="lat" dir="ltr">Debts</span></p><h3>When will I be debt-free?</h3><p>Every debt, your debt-free date, and the extra-payment slider.</p></figcaption></figure><figure class="scr"><img src="img/coach.jpg" alt="RAFIQ Coach" width="780" height="1688" loading="lazy"><figcaption><p class="tag"><span class="lat" dir="ltr">Coach</span></p><h3>How am I doing?</h3><p>Money health, heads-ups, “can I afford it?” and your promises.</p></figcaption></figure></div>
+  <h3 class="step-h">Extras</h3><p class="sub">Optional. You can set these up later.</p>
+  <div class="acc"><details><summary>Apple Pay payments, noted for you.</summary><ol><li>In <b>Notes</b>, make a note called <code>RAFIQ inbox</code>.</li><li>In <b>Shortcuts</b>: <b>Automation</b> → <b>+</b> → <b>Transaction</b>. Pick your cards, choose <b>Run Immediately</b>.</li><li>Tap <b>New Blank Automation</b>. Add <b>Text</b> with <b>Current Date</b> · <b>Merchant</b> · <b>Amount</b> (date format <code>yyyy-MM-dd</code>).</li><li>Add <b>Append to Note</b> → <code>RAFIQ inbox</code>. Done.</li><li>Any time: copy the note. In RAFIQ tap <b>+</b> → <b>Apple Pay import</b> → <b>Paste</b> → <b>Save</b>.</li></ol><p class="note">iOS 17 or later. Payments you already saved are skipped.</p></details><details><summary>Reminders on your iPhone.</summary><ol><li>Go to <b>My data</b> → <b>Reminders and iPhone alerts</b>.</li><li>Pick what to be reminded of: logging, cash checks, bills, payday, backup.</li><li>Tap <b>Make my iPhone alerts</b>, open the file, then tap <b>Add All</b>.</li></ol><p class="note">The alerts live in your Calendar. RAFIQ itself sends nothing.</p></details><details><summary>A weekly backup.</summary><ol><li>Go to <b>My data</b> → <b>Save backup</b>. Save the file to Files or iCloud Drive.</li><li>New phone? Add RAFIQ to the Home Screen, then <b>Restore a backup file</b>.</li></ol><p class="note">Your data lives only on this phone, so the backup is your safety net.</p></details></div>
+</div></section>
+
+<section id="privacy" class="sec alt"><div class="wrap">
+  <h2>Privacy<i>.</i></h2>
+  <ul class="cards three"><li><span class="ic"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><p>Stored only in this iPhone’s browser storage, for RAFIQ alone.</p></li><li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/></svg></span><p>A security rule in the app blocks it from sending data anywhere.</p></li><li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4 16.5v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><p>If you remove RAFIQ from the Home Screen, its data goes too. Keep a backup.</p></li></ul>
+  <p><a class="txt" href="../privacy/">Read the privacy policy<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
+</div></section>
+
+<section id="faq" class="sec"><div class="wrap narrow">
+  <h2>Common questions<i>.</i></h2>
+  <div class="acc"><details><summary>Is RAFIQ free?</summary><p>Yes. It is free to use.</p></details><details><summary>Do I need an account?</summary><p>No. There is no sign-up and no password.</p></details><details><summary>Does it connect to my bank?</summary><p>No. You type in the amounts yourself. On iPhone you can also bring in Apple Pay payments (see Extras).</p></details><details><summary>Does it need the internet?</summary><p>Only to open it the first time. After you add it to your Home Screen, it also works offline.</p></details><details><summary>Where are my numbers kept?</summary><p>Only on your phone. If you remove RAFIQ from your Home Screen, its data goes too, so save a backup.</p></details><details><summary>Is this financial advice?</summary><p>No. RAFIQ helps you plan. It is not financial advice.</p></details></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Ready to start?</h2><p>It is free and takes about two minutes.</p>
+  <p class="ctas"><a class="btn gold" href="../next/">Open RAFIQ<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
+</div></section>
 </main>
 
-<footer class="foot">
-  <p class="by"><span class="bt">brought to you by</span><img src="img/logo-black.png" alt="OOS"><span class="sep" aria-hidden="true"></span><span class="eg" dir="ltr" lang="en">engineering change<b>.</b></span></p>
+<footer class="foot"><div class="wrap">
+  <h2 class="mh">More help</h2>
+  <ul class="more"><li><a href="full.html"><b>Full guide</b><span>Every screen and every number, explained.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="overview.html"><b>Live demo</b><span>The real app with sample numbers.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="RAFIQ-guide-EN.pdf" download><b>PDF guide</b><span>Download and print.</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li></ul>
+  <div class="fb">
+    <p class="made"><span>brought to you by</span><img src="img/logo-black.png" alt="OOS" width="96" height="26"></p>
+    <p class="fl"><span class="lang"><a href="index.html" data-lang="en" hreflang="en" lang="en" aria-current="page">English</a><a href="ar.html" data-lang="ar" hreflang="ar" lang="ar">العربية</a></span><a href="../privacy/">Privacy policy</a></p>
+  </div>
   <p class="legal">RAFIQ helps you plan. It is not financial advice. Screens show sample numbers.</p>
-  <p class="links"><a href="../privacy/">Privacy policy</a><a href="full.html">Read the full guide</a><a href="ar.html" data-lang="ar" hreflang="ar">عربي</a></p>
-</footer>
-<script>try{localStorage.setItem('rafiq.lang','en')}catch(e){}</script>
-<script src="front.js?b56d90dd"></script>
+</div></footer>
+<script>try{localStorage.setItem('rafiq.lang','en');document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){localStorage.setItem('rafiq.lang',a.dataset.lang)})})}catch(e){}</script>
 </body>
 </html>

@@ -18,7 +18,7 @@ A personal money coach that lives on your iPhone. It tells you how much you can 
 | `next/index.html` | The whole app in one file: screens, maths, fonts, logo. |
 | `next/sw.js` | Lets the app work offline. Bump `CACHE` on every release. |
 | `next/manifest.webmanifest`, `next/icon-*.png` | Name and icons for "Add to Home Screen". |
-| `guide/` | The guide's front door (`index.html`, `ar.html`, made by `front.py`, looks in `front.css`, motion in `front.js`): a scroll story in the OOS style, a short pitch, then the guide in five clear steps, privacy, and links to the full guide, the live demo and the app. The overview page (EN `overview.html`, AR `overview-ar.html`), its look (`guide.css`), copy (`build.py`), screens (`img/`) and the 30-second setup videos (`video/`, made by `video.py`). The pages remember the chosen language, and the privacy page follows it. |
+| `guide/` | The guide's home page (`index.html`, `ar.html`, made by `home.py`, looks in `home.css`): a plain app guide in simple words. It says what RAFIQ is, what it does, how it works and what you get, then how to start, daily use, the four screens, extras, privacy and common questions. The header always shows English, العربية, Privacy policy and Open RAFIQ. The overview page (EN `overview.html`, AR `overview-ar.html`), its look (`guide.css`), copy (`build.py`), screens (`img/`) and the 30-second setup videos (`video/`, made by `video.py`). The pages remember the chosen language, and the privacy page follows it. |
 
 ## Where the data lives
 
