@@ -206,8 +206,7 @@ h1 i,h2 i,h3 i,.slogan i{font-style:normal;color:var(--gold)}
   .ph3{height:94%}
   .tabs{margin-top:10px}
   .s3-in{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
-  .flow{flex-direction:row;flex-wrap:wrap;justify-content:center;margin-top:18px}
-  .flow .nt,.flow .fa{display:none}
+  .flow{margin-top:18px;gap:8px}
   .qrc{margin-top:0}
   .s3 .foot{margin-top:auto}
 }
@@ -254,12 +253,16 @@ h1 i,h2 i,h3 i,.slogan i{font-style:normal;color:var(--gold)}
   .sc .sn{top:50%;margin-top:-11px}
   .andr{font-size:11px;margin-top:10px}
   .flow{margin-top:14px}
+  .nt{padding:10px 14px;border-radius:14px}
+  .nth{font-size:13px;margin-bottom:2px}
+  .nt li{font-size:12px;padding:4px 0}
   .qrc{background:none;padding:0;width:100%}
   .qrc img,.qrc p{display:none}
   .qrc .btn{width:100%;background:#fff;color:var(--ink);padding:13px 20px}
   .foot{flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto;padding-top:12px}
 }
 @media (max-width:640px) and (max-height:600px){
+  .flow .nt,.flow .fa{display:none}
   .feats li>span:last-child{display:none}
   .lead,.start .stl,.sub{display:none}
 }
