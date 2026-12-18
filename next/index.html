@@ -664,7 +664,7 @@ function countUps(){
     const from=id in lastVals?lastVals[id]:0;lastVals[id]=to;
     if(RM.matches||from===to){el.textContent=fmt(to,dec);return}
     const t0=performance.now(),dur=650;
-    (function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e,dec);if(p<1)requestAnimationFrame(f)})(t0);
+    (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e,dec);if(p<1)requestAnimationFrame(f)})(t0);
   });
 }
 function cu(v,dec,id){return '<span class="num" data-count="'+v+'" data-dec="'+dec+'" data-cid="'+id+'">'+fmt(v,dec)+'</span>'}
@@ -1428,7 +1428,7 @@ function splitNow(){const M=compute(),sal=+S.profile.salary||0,debtM=S.debts.fil
   const jarM=M.jars.reduce((s,j)=>s+(j.remaining/j.salaries),0);return {M,sal,debtM,billM,regM,jarM,life:sal-debtM-billM-regM-jarM}}
 const TOUR=[
  {tab:'today',el:'.top .brand',h:'Meet RAFIQ.',b:'Your money coach. Tell it your cash, salary, bills and debts once. Every day it tells you what is safe to spend, what is coming, and what to do next.'},
- {tab:'today',el:'.hero .heroTop',h:'Your number.',b:()=>{const M=compute();return 'Today you can spend '+fmt(M.shown,0)+' JOD and still cover every bill until '+(M.flex?'your next pay':'payday')+'. Spend less and tomorrow’s number grows.'}},
+ {tab:'today',el:'.hero .heroTop',h:'Your number.',b:()=>{const M=compute();return 'You can still spend '+fmt(Math.max(0,M.leftToday),1)+' JOD today and cover every bill until '+(M.flex?'your next pay':'payday')+'. Spend less and tomorrow’s number grows.'}},
  {tab:'today',el:'.hero .stand',h:'Your status.',b:'On track, Tight or Short. Tight: your real pace is above plan. Short: even your minimum will not last until payday.'},
  {tab:'today',el:'.hero .band',h:'Three numbers.',b:'Free until payday: money not promised to bills or debts. Spent 7 days: your last week. Days to payday: how long it has to last.'},
  {tab:'today',el:card('this week'),h:'Your streak.',b:'A gold dot means you logged that day. Spent nothing? Log “Nothing”, so the numbers stay right and the streak grows.'},
@@ -1453,12 +1453,12 @@ function startTour(){closeSheetIfOpen();gbClear();TI=0;TS=TOUR.slice();
 function tourEl(s){return typeof s.el==='function'?s.el():$(s.el)}
 function tourStep(i){
   if(i<0)i=0;
-  if(UI.tab!==TS[Math.min(i,TS.length-1)].tab||!$('.screen')){UI.tab=TS[Math.min(i,TS.length-1)].tab;render()}
-  while(i<TS.length&&!tourEl(TS[i])){i+=i>=TI?1:-1;if(i<0){i=0;break}if(i<TS.length&&UI.tab!==TS[i].tab){UI.tab=TS[i].tab;render()}}
+  if(UI.tab!==TS[Math.min(i,TS.length-1)].tab||!$('.screen')){UI.tab=TS[Math.min(i,TS.length-1)].tab;render();window.scrollTo({top:0,behavior:'instant'})}
+  while(i<TS.length&&!tourEl(TS[i])){i+=i>=TI?1:-1;if(i<0){i=0;break}if(i<TS.length&&UI.tab!==TS[i].tab){UI.tab=TS[i].tab;render();window.scrollTo({top:0,behavior:'instant'})}}
   if(i>=TS.length)return endTour(true);
   TI=i;const s=TS[i],el=tourEl(s);
   const fixed=el.closest('#dock,.top')&&getComputedStyle(el.closest('#dock,.top')).position!=='static';
-  if(!fixed)el.scrollIntoView({block:'center',behavior:'auto'});
+  if(!fixed)el.scrollIntoView({block:'center',behavior:'instant'});
   requestAnimationFrame(()=>{
     const r=el.getBoundingClientRect(),P=8,ho=$('#tHole');
     Object.assign(ho.style,{left:(r.left-P)+'px',top:(r.top-P)+'px',width:(r.width+2*P)+'px',height:(r.height+2*P)+'px'});

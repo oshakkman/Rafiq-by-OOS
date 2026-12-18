@@ -158,7 +158,7 @@ def page(t):
       <p class="ctas rv" style="--d:7"><a class="btn lt" href="{APP}">{t['cta']}{arw}</a><a class="txt" href="#get">{t['more']}<span class="dn" aria-hidden="true">{ICON['down']}</span></a></p>
       <div class="start rv" style="--d:8"><p class="stl">{t['start']}</p><ol class="steps">{steps}</ol></div>
     </div>
-    <div class="fan" aria-hidden="true"><i class="glow"></i>{ph('ahead', 'f1')}{ph('today', 'f2')}{ph('coach', 'f3')}</div>
+    <div class="fan" aria-hidden="true"><i class="glow"></i>{ph('plan', 'f1')}{ph('today', 'f2')}{ph('coach', 'f3')}</div>
   </div>
 </section>
 
