@@ -1,4 +1,4 @@
-/* RAFIQ guide: reveals, header colour per section, progress line, the 3D phone (tap, swipe, tilt)
+/* RAFIQ guide: reveals, header colour per section, progress line, the 3D phone (swipe to change screens, tap to open the real app, tilt)
    and the real app with sample numbers in a full-screen phone. The phone screens play once by
    themselves the first time they come into view. Sections snap into place with CSS alone. */
 (function () {
@@ -83,9 +83,11 @@
     if (sx === null) return;
     var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + ((dx < 0) !== rtl ? 1 : -1));
-    else if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && e.target.closest('.ph3')) show(cur + 1);
+    else if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && e.target.closest('.ph3')) open();  // the phone is the door to the real app
     hint.classList.remove('show');
   });
+
+  ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 
   once(stage, 0.5, function () { if (RM) showHint(); else runAuto(); });
 

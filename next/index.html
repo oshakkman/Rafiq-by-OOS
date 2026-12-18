@@ -297,7 +297,7 @@ input,textarea,pre,.prompt{-webkit-user-select:text;user-select:text}
 <main class="app" id="app"></main>
 <nav class="dock hidden" id="dock" aria-label="Main">
   <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Today</span></button>
-  <button class="tab" data-tab="ahead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg><span>Ahead</span></button>
+  <button class="tab" data-tab="ahead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg><span>Plan</span></button>
   <button class="plus" id="plus" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="tab" data-tab="debts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>Debts</span></button>
   <button class="tab" data-tab="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.3 5.8L12 16l-5 3 1.3-5.8L4 9.3l5.6-.7z"/></svg><span>Coach</span></button>
@@ -432,7 +432,14 @@ function debtOcc(d,from,to){
     if(s>=from&&s>=since&&(!d.end||ym(s)<=d.end))out.push(s)}
   return out;
 }
-function payDates(from,to){const out=[];const f=pd(from),p=+S.profile.payday||1;
+const isFlex=()=>!(+S.profile.payday>0);
+function lastSalary(){let d='';for(const t of S.txns)if(t.type==='income'&&(t.key||'').startsWith('s:')&&t.date>d)d=t.date;
+  const lp=S.profile.lastPayDate||'';if(lp>d)d=lp;return d||META.setupDay||today()}
+/* no fixed payday: expect the next pay about 30 days after the last one; if it is late, plan a week at a time until it lands */
+function flexPay(T){const last=lastSalary(),exp=addDays(last,30);return {last:last>T?T:last,exp,next:exp>T?exp:addDays(T,7)}}
+function payOpen(d){return isFlex()?d>lastSalary():!S.salaryGot[ym(d)]}
+function payDates(from,to){if(isFlex()){const F=flexPay(today()),out=[];if(F.last>=from&&F.last<=to)out.push(F.last);for(let d=F.next;d<=to;d=addDays(d,30))if(d>=from)out.push(d);return out}
+  const out=[];const f=pd(from),p=+S.profile.payday||1;
   for(let i=-1;i<30;i++){const s=dom(f.getFullYear(),f.getMonth()+i,p);if(s>to)break;if(s>=from)out.push(s)}return out}
 function jarBal(id){let j=0;for(const t of S.txns)if(t.type==='jar'&&t.key==='j:'+id)j+=+t.amount||0;return Math.max(0,r2(j))}
 
@@ -451,12 +458,16 @@ function logged(day){return !!META.noSpend[day]||S.txns.some(t=>t.type==='spend'
 /* ===== the main calculation (spec section 5) ===== */
 function compute(T){
   T=T||today();const P=S.profile,M={today:T};
+  let next;M.flex=isFlex();
+  if(M.flex){const F=flexPay(T);next=F.next;M.nextPay=next;M.lastPay=F.last;M.expected=F.exp;M.payLate=F.exp<=T;M.payToday=false}
+  else{
   const pdDay=+P.payday||1,t=pd(T);
-  let thisPay=dom(t.getFullYear(),t.getMonth(),pdDay),next;
+  let thisPay=dom(t.getFullYear(),t.getMonth(),pdDay);
   if(T<thisPay)next=S.salaryGot[ym(thisPay)]?dom(t.getFullYear(),t.getMonth()+1,pdDay):thisPay;else if(T===thisPay&&!S.salaryGot[ym(thisPay)])next=thisPay;
   else next=dom(t.getFullYear(),t.getMonth()+1,pdDay);
-  const np=pd(next);M.nextPay=next;M.lastPay=dom(np.getFullYear(),np.getMonth()-1,pdDay);if(M.lastPay>T)M.lastPay=T; /* salary came early */
-  M.payToday=(T===thisPay&&!S.salaryGot[ym(thisPay)]);
+  const np=pd(next);M.nextPay=next;M.expected=next;M.lastPay=dom(np.getFullYear(),np.getMonth()-1,pdDay);if(M.lastPay>T)M.lastPay=T; /* salary came early */
+  M.payToday=(T===thisPay&&!S.salaryGot[ym(thisPay)]);}
+  M.payAsk=(M.flex?diff(M.expected,T)<=1:M.payToday)&&META.payAskSnooze!==T;
   M.days=Math.max(1,diff(next,T));M.periodDays=Math.max(1,diff(next,M.lastPay));
   M.cash=cashNow();
   M.spentToday=spentOn(T,false);M.pocketToday=spentOn(T,true);
@@ -511,7 +522,7 @@ function forecast(M,mode,H){
   H=H||45;const pts=[];let c=M.cash;const T=M.today,P=S.profile;
   const daySpend=mode==='pace'&&M.pace!=null?M.pace:M.shown;
   for(let i=0;i<=H;i++){const d=addDays(T,i),ev=[];
-    if(payDates(d,d).length&&(i>0||M.payToday)&&!S.salaryGot[ym(d)]){c+=+P.salary||0;ev.push('payday')}
+    if(payDates(d,d).length&&(i>0||M.payToday)&&payOpen(d)){c+=+P.salary||0;ev.push('payday')}
     for(const b of S.bills)for(const o of billOcc(b,i===0?M.lastPay:d,d))if(!S.paid['b:'+b.id+':'+o]){c-=+b.amount||0;ev.push(b.name)}
     for(const x of S.debts)for(const o of debtOcc(x,i===0?M.lastPay:d,d))if(!S.paid['d:'+x.id+':'+o]&&debtBal(x)>0){c-=Math.min(+x.payment||0,debtBal(x));ev.push(x.name)}
     c-=M.regPerDay;c-=i===0?Math.max(0,daySpend-M.pocketToday):daySpend;
@@ -541,7 +552,7 @@ function monthsFromNow(n){const t=pd(today());return MON[(t.getMonth()+n)%12]+' 
 function freshItems(){
   const it=[];const V=META.verified;
   it.push({key:'cash',label:'Cash now',val:S.cash?fmt(cashNow())+' JOD':'not set',ts:Math.max(S.cash?S.cash.ts:0,V.cash||0),lim:FRESH.cash,kind:'cash'});
-  it.push({key:'salary',label:'Salary and payday',val:fmt(S.profile.salary)+' JOD · day '+S.profile.payday,ts:Math.max(S.profile.u||0,V.salary||0),lim:FRESH.salary,kind:'salary'});
+  it.push({key:'salary',label:'Salary and payday',val:fmt(S.profile.salary)+' JOD · '+(isFlex()?'date not fixed':'day '+S.profile.payday),ts:Math.max(S.profile.u||0,V.salary||0),lim:FRESH.salary,kind:'salary'});
   for(const d of S.debts)it.push({key:'debt:'+d.id,label:d.name,val:fmt(debtBal(d))+' JOD owed',ts:Math.max(d.u||0,V['debt:'+d.id]||0),lim:FRESH.debt,kind:'debt',id:d.id});
   for(const b of S.bills)it.push({key:'bill:'+b.id,label:b.name,val:fmt(b.amount)+' JOD · '+b.repeat,ts:Math.max(b.u||0,V['bill:'+b.id]||0),lim:FRESH.bill,kind:'bill',id:b.id});
   for(const r of S.regular)it.push({key:'reg:'+r.id,label:r.name,val:fmt(r.amount)+' JOD a '+r.per,ts:Math.max(r.u||0,V['reg:'+r.id]||0),lim:FRESH.regular,kind:'regular',id:r.id});
@@ -714,7 +725,7 @@ function render(){
   app.innerHTML=topBar()+'<div class="screen">'+scr(M)+'</div>'+footer();
   $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
   countUps();
-  if(UI.tab==='ahead')bindChart(M);
+  if(UI.tab==='today')bindChart(M);
   if(UI.tab==='debts')bindDebts();
   requestAnimationFrame(()=>$$('.bar>b[data-w]').forEach(b=>b.style.width=b.dataset.w));
 }
@@ -734,6 +745,8 @@ function vToday(M){
   else if(M.overToday)sent='You are '+fmt(M.pocketToday-M.shown)+' over today. Tomorrow adjusts.';
   else if(M.pocketToday>0)sent='Spent '+fmt(M.pocketToday)+' of '+fmt(M.shown)+' today.';
   else if(st==='tight')sent='Tight. At your real pace the money runs out'+(M.runOut?' on '+nice(M.runOut,true):'')+'.';
+  else if(M.flex&&M.payLate)sent='Your pay is due. Tell RAFIQ when it lands.';
+  else if(M.flex)sent='On track until your next pay, expected around '+nice(M.expected,true)+'.';
   else sent='You are on track to reach payday on '+nice(M.nextPay,true)+'.';
   let h='<section class="card hero"><div class="in"><div class="rowh" style="margin-bottom:14px"><span class="stand '+st+'"><span class="dot"></span>'+STAND[st]+'</span>'+
     (M.cap&&M.daily>M.cap?'<span class="tiny muted">limit '+fmt(M.cap,0)+'/day</span>':'')+'</div>'+
@@ -742,7 +755,9 @@ function vToday(M){
     '<div class="band"><div><div class="v">'+cu(M.free,0,'free')+'</div><div class="k">free until payday</div></div>'+
     '<div><div class="v">'+cu(M.spent7,0,'s7')+'</div><div class="k">spent 7 days</div></div>'+
     '<div><div class="v">'+cu(M.days,0,'days')+'</div><div class="k">days to payday</div></div></div></section>';
+  h+=payAskCard(M);
   h+=weekCard(T);
+  h+=aheadCard(M);
   const hu=headsUp(M);if(META.reminders.heads&&hu.length)h+='<section class="card"><h3>heads-up<span class="dotend">.</span></h3><ul class="list">'+hu.map(x=>'<li><span class="fresh '+x.c+'"></span><div class="t"><b>'+esc(x.t)+'</b><span>'+esc(x.s)+'</span></div></li>').join('')+'</ul></section>';
   h+=stepsCard(M);
   h+=whyCard(M);
@@ -799,7 +814,14 @@ function txRow(t){const sign=t.type==='income'?'+':'−';const lab=t.type==='inc
   return '<li data-act="editTx" data-id="'+t.id+'"><div class="t"><b>'+esc(t.note||lab)+'</b><span>'+esc(lab)+(t.noCash?' · not from cash':'')+' · '+nice(t.date)+'</span></div><span class="amt '+(t.type==='income'?'good':'')+'">'+sign+fmt(t.amount)+'</span></li>'}
 
 /* ---------- AHEAD ---------- */
-function vAhead(M){
+function payAskCard(M){
+  if(!M.payAsk)return '';
+  const sal=+S.profile.salary||0,lead=M.flex?(M.payLate?'Your pay was expected around '+nice(M.expected,true)+'.':'Your pay is expected around '+nice(M.expected,true)+'.'):'Today is payday.';
+  return '<section class="card payask"><h3>did your pay arrive<span class="dotend">?</span></h3><p class="sentence" style="margin:0 0 12px">'+esc(lead)+' Tell RAFIQ when it lands and your plan updates.</p>'+
+   '<div class="btns"><button class="btn gold" data-act="payFull">Yes, in full · '+fmt(sal,0)+'</button><button class="btn" data-act="payPart">Part of it</button></div>'+
+   '<button class="btn ghost block" style="margin-top:8px" data-act="payNot">Not yet</button></section>';
+}
+function aheadCard(M){
   const f=forecast(M,UI.mode,45),idx=f.findIndex(p=>p.d===addDays(M.nextPay,-1));
   const eve=idx>=0?f[idx]:f[f.length-1];
   const neg=f.find(p=>p.c<0&&p.d<M.nextPay);
@@ -807,30 +829,34 @@ function vAhead(M){
   if(UI.mode==='pace'&&M.pace==null)verdict='Log 3 days of spending to see your real pace. Showing RAFIQ\'s plan for now.';
   else if(neg)verdict=(UI.mode==='pace'?'At your real pace':'Following RAFIQ')+' cash goes below zero on '+nice(neg.d,true)+'.';
   else verdict=(UI.mode==='pace'?'At your real pace ('+fmt(M.pace)+'/day)':'Following RAFIQ')+' you reach payday with about '+fmt(eve.c,0)+' JOD.';
-  let h='<section class="card"><h3>ahead<span class="dotend">.</span></h3><p class="sentence" style="margin:0 0 12px">'+esc(verdict)+'</p>'+
+  let h='<section class="card"><h3>the next 45 days<span class="dotend">.</span></h3><p class="sentence" style="margin:0 0 12px">'+esc(verdict)+'</p>'+
    '<div class="seg"><button data-act="mode" data-m="rafiq" class="'+(UI.mode==='rafiq'?'on':'')+'">Following RAFIQ</button><button data-act="mode" data-m="pace" class="'+(UI.mode==='pace'?'on':'')+'">My real pace</button></div>'+
    '<div class="chart" id="chart">'+chartSVG(f,M)+'<div class="tip hidden" id="tip"></div></div><p class="tiny muted" style="margin:6px 0 0">Drag across the chart to see each day. Next 45 days.</p></section>';
+  return h;
+}
+function vAhead(M){
+  let h='';
   /* coming up */
   const T=M.today,to=addDays(T,45),ev=[];
   for(const x of M.due.filter(x=>x.overdue))ev.push({d:x.date,n:x.name,a:x.amount,k:x.kind,id:x.id,over:true});
   for(const b of S.bills)for(const o of billOcc(b,T,to))if(!S.paid['b:'+b.id+':'+o])ev.push({d:o,n:b.name,a:+b.amount,k:'bill',id:b.id});
   for(const d of S.debts){if(debtBal(d)<=0)continue;for(const o of debtOcc(d,T,to))if(!S.paid['d:'+d.id+':'+o])ev.push({d:o,n:d.name,a:Math.min(+d.payment,debtBal(d)),k:'debt',id:d.id})}
-  for(const p of payDates(T,to))if(!S.salaryGot[ym(p)])ev.push({d:p,n:'Payday',a:+S.profile.salary,k:'pay'});
+  for(const p of payDates(T,to))if(payOpen(p))ev.push({d:p,n:'Payday',a:+S.profile.salary,k:'pay'});
   ev.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.k==='pay'?-1:1));
-  h+='<section class="card"><h3>coming up<span class="dotend">.</span></h3>'+(ev.length?'<ul class="list">'+ev.slice(0,14).map(e=>'<li><div class="t"><b>'+esc(e.n)+'</b><span class="'+(e.over?'short':'')+'">'+(e.over?'Overdue · ':'')+nice(e.d,true)+' · '+(e.k==='pay'?'salary':e.k==='debt'?'debt payment':'bill')+'</span></div><span class="amt '+(e.k==='pay'?'good':'')+'">'+(e.k==='pay'?'+':'')+fmt(e.a)+'</span>'+
-    (e.k==='pay'?(e.d===T?'<button class="btn sm gold" data-act="salary">Got it</button>':''):'<button class="btn sm" data-act="'+(e.k==='debt'?'payDebt':'payBill')+'" data-id="'+e.id+'" data-d="'+e.d+'">Paid</button>')+'</li>').join('')+'</ul>':'<p class="empty">Nothing in the next 45 days.</p>')+'</section>';
-  /* folds */
+  /* salary split first */
   const sal=+S.profile.salary||0,debtM=S.debts.filter(d=>debtBal(d)>0).reduce((s,d)=>s+(+d.payment||0),0);
   const billM=S.bills.filter(b=>b.repeat==='monthly').reduce((s,b)=>s+(+b.amount||0),0);
   const regM=S.regular.reduce((s,r)=>s+(r.per==='year'?(+r.amount||0)/12:+r.amount||0),0);
   const jarM=M.jars.reduce((s,j)=>s+(j.remaining/j.salaries),0);
   const life=sal-debtM-billM-regM-jarM;
-  h+='<section class="card" style="padding-top:8px;padding-bottom:8px">';
-  h+='<details class="fold" style="border:0;margin:0"><summary>salary split</summary><div class="body">'+
+    h+='<section class="card" style="padding-top:8px;padding-bottom:8px"><details class="fold" open style="border:0;margin:0"><summary>salary split</summary><div class="body">'+
     [['Salary',sal],['Debt payments',-debtM],['Monthly bills',-billM],['Regular costs',-regM],['Big-bill jars',-jarM]].map(r=>'<div class="kv"><span>'+r[0]+'</span><span class="num">'+(r[1]<0?'− ':'')+fmt(Math.abs(r[1]))+'</span></div>').join('')+
     '<div class="kv" style="border-top:1px solid var(--line);padding-top:8px;font-weight:600"><span style="color:var(--text)">Left for daily life</span><span class="num '+(life<0?'short':'goldc')+'">'+fmt(life)+'</span></div>'+
-    '<p class="small muted">About '+fmt(Math.max(0,life)*12/365,1)+' JOD a day across a month.</p></div></details>';
-  h+='<details class="fold"><summary>big bills (jars)</summary><div class="body">'+(M.jars.length?'<ul class="list">'+M.jars.map(j=>'<li><div class="t"><b>'+esc(j.name)+'</b><span>'+fmt(j.jar)+' of '+fmt(j.amount)+' set aside · due '+nice(j.due)+'</span><div class="share"><b style="width:'+Math.min(100,100*j.jar/Math.max(1,j.amount))+'%"></b></div></div>'+(j.share>0?'<button class="btn sm gold" data-act="jar" data-id="'+j.id+'">Put '+fmt(j.share)+'</button>':'<span class="tiny muted">'+(j.doneThis?'done this salary':'')+'</span>')+'</li>').join('')+'</ul>':'<p class="empty">No yearly or one-off bills. Add one as a bill with repeat "yearly" or "once".</p>')+'</div></details>';
+    '<p class="small muted">About '+fmt(Math.max(0,life)*12/365,1)+' JOD a day across a month.</p></div></details></section>';
+  h+='<section class="card"><h3>coming up<span class="dotend">.</span></h3>'+(ev.length?'<ul class="list">'+ev.slice(0,14).map(e=>'<li><div class="t"><b>'+esc(e.n)+'</b><span class="'+(e.over?'short':'')+'">'+(e.over?'Overdue · ':'')+nice(e.d,true)+' · '+(e.k==='pay'?'salary':e.k==='debt'?'debt payment':'bill')+'</span></div><span class="amt '+(e.k==='pay'?'good':'')+'">'+(e.k==='pay'?'+':'')+fmt(e.a)+'</span>'+
+    (e.k==='pay'?(e.d===T?'<button class="btn sm gold" data-act="salary">Got it</button>':''):'<button class="btn sm" data-act="'+(e.k==='debt'?'payDebt':'payBill')+'" data-id="'+e.id+'" data-d="'+e.d+'">Paid</button>')+'</li>').join('')+'</ul>':'<p class="empty">Nothing in the next 45 days.</p>')+'</section>';
+  h+='<section class="card" style="padding-top:8px;padding-bottom:8px">';
+  h+='<details class="fold" style="border:0;margin:0"><summary>big bills (jars)</summary><div class="body">'+(M.jars.length?'<ul class="list">'+M.jars.map(j=>'<li><div class="t"><b>'+esc(j.name)+'</b><span>'+fmt(j.jar)+' of '+fmt(j.amount)+' set aside · due '+nice(j.due)+'</span><div class="share"><b style="width:'+Math.min(100,100*j.jar/Math.max(1,j.amount))+'%"></b></div></div>'+(j.share>0?'<button class="btn sm gold" data-act="jar" data-id="'+j.id+'">Put '+fmt(j.share)+'</button>':'<span class="tiny muted">'+(j.doneThis?'done this salary':'')+'</span>')+'</li>').join('')+'</ul>':'<p class="empty">No yearly or one-off bills. Add one as a bill with repeat "yearly" or "once".</p>')+'</div></details>';
   h+='<details class="fold"><summary>bills and regular costs</summary><div class="body"><p class="lbl" style="margin:4px 0">bills</p>'+
     (S.bills.length?'<ul class="list">'+S.bills.map(b=>'<li data-act="editBill" data-id="'+b.id+'"><div class="t"><b>'+esc(b.name)+'</b><span>'+b.repeat+' · next '+nice(nextBillDate(b,T))+'</span></div><span class="amt">'+fmt(b.amount)+'</span></li>').join('')+'</ul>':'<p class="empty">No bills yet.</p>')+
     '<p class="lbl" style="margin:12px 0 4px">regular costs</p>'+(S.regular.length?'<ul class="list">'+S.regular.map(r=>'<li data-act="editReg" data-id="'+r.id+'"><div class="t"><b>'+esc(r.name)+'</b><span>a '+r.per+'</span></div><span class="amt">'+fmt(r.amount)+'</span></li>').join('')+'</ul>':'<p class="empty">No regular costs yet.</p>')+
@@ -940,7 +966,7 @@ const RULES_HTML='<ol style="padding-left:18px;margin:4px 0">'+RULES.map(r=>'<li
 /* ---------- welcome / setup ---------- */
 function oldKeys(){const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^rafiq/i.test(k)&&!/^rafiq\.(demo|lang)/i.test(k)&&![KEY,MKEY,TKEY].includes(k))out.push(k)}return out}
 function welcome(){
-  const D=UI.draft||(UI.draft={cash:S.cash?cashNow():'',salary:S.profile.salary||'',payday:S.profile.payday||25,debts:S.debts.map(d=>Object.assign({},d,{balance:debtBal(d)}))});
+  const D=UI.draft||(UI.draft={cash:S.cash?cashNow():'',salary:S.profile.salary||'',payday:S.profile.payday||'',debts:S.debts.map(d=>Object.assign({},d,{balance:debtBal(d)}))});
   const st=UI.wstep,prog='<div class="progress">'+[1,2,3,4].map(i=>'<b class="'+(i<=st?'on':'')+'"></b>').join('')+'</div>';
   const top='<header class="top"><div class="brand"><img class="mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAADVklEQVR4AexXX0hTURjfvevFxGHW8CEcCM7JhMJy2UNPFmFgRZAP+TdNMTEtm25a5B/MAvPRSjGwpRFh9JJzTKKXYBDRFHRRIb1t4cP2uLHRdvtkcBm7u3fn3rN7b8KRj8t3vvOd8/3+7MpGHyo6sq+D1uzzP0JAbQOJA8QBTAXIRwhTQOzjxAFsCTEvIA5gCoh9nDiALSHmBcQBMQKera3t6Gi322337400NFy1VFfn5+eLuSBDrxQHuro6px5O8kVLc3PaHK1We7u/b3Pj28rK25kn03bbkNV6d37uudvtWnrlSGsWu5RC4ERVVU/PTb7o7u5KBVFcXOx0fhgbGzUYDKn1XOVSCGxtbQuMLy0tZXf1ev2623XKYmErOU+kENjY3BTAkZeXV2EyQQNFUQ7HYklJCeTyhQgCLAiv1xuLxdglN6msrITiwMCd0zU1kMgaUghEo9GdnR0BWCZTeWFhYX/fLYGeXG1JIQCzfb7v8OSLMmOZbWhQp9PxNeSwLpHA9rbQe1xuNDY2NaKgZBgGpU2gRyIB4ffYbDbrCgrYqZFIxOPxzD59Zh8eaW273tzSCgH54kvHlqAQ7A0CiUQCXu8Gonhu9/qx41X1Fy+Pjo4tLLxYXXWurbkgILdaB8fHJwTAoWxJJBAOh0OhUNYBoPG1xqZgMJi1U3KDRAIo83w+n81mR+nE6ZGRwNSjx/F4HAccylm5COzu7sKnHwUBZo9cBNDf8v+UQCAQwESGeFwuB/x+PyICzDa5CASD2f/JYkJPHpeLQPJ2BZ6EALbIZ8yJN8N/P8/sBSSwFHWlmg7QFNN/KT7bmzAbKN3BvYAElr31cdhCpKEmgZNG5kadBn55pmKFZWcdYzGhfs1Wk0D7+cwoaZpqO5d5K5VqMleTgOkoL0qBrSRu9ikPAfZ6+RM1Cfz0U3wEBbbSjqhJwPExM4FEgllcz7yVhh6WahL48oN+/QkwpMe8i/76CxUYal/6EI3GWF5RdFjPF0vLy9wj3Mr0O+2VSeq9RxMIMhCQwHLOKQKViFbu+JxUfv+hJ5a1Fx4cgIAElqKuVZ+AKLjcZkKAq4myFeKAsnpzpxEHuJooWyEOKKs3dxpxgKuJshXigLJ6c6cRB7iaKFtR3QFcuv8AAAD//2ZbOCoAAAAGSURBVAMAaAgGUHvSE0gAAAAASUVORK5CYII=" alt=""><span class="word">rafiq<i>.</i></span></div>'+(st>0?'<button class="gear" data-act="wback" aria-label="Back">'+IC.back+'</button>':'')+'</header>';
   let h='';
@@ -953,20 +979,20 @@ function welcome(){
     (S.cash?'<button class="btn ghost block" style="margin-top:10px" data-act="wcancel">Back to my numbers</button>':'')+
     '<p class="small muted" style="text-align:center;margin-top:16px">Everything stays on this device. Nothing is sent anywhere.</p>';
   }else if(st===1){h=prog+'<section class="welcome"><h1>cash now<i>.</i></h1><p class="sentence">How much money do you have right now? Bank plus wallet. If today is payday, wait until the salary lands.</p></section><section class="card">'+fNum('wcash','Cash now (JOD)',D.cash)+'</section><button class="btn gold block" data-act="wnext">Next</button>'}
-  else if(st===2){h=prog+'<section class="welcome"><h1>salary<i>.</i></h1><p class="sentence">What lands each month, and on which day.</p></section><section class="card">'+fNum('wsal','Monthly salary (JOD)',D.salary)+fNum('wpay','Payday (day of the month, 1-31)',D.payday,'25')+'</section><button class="btn gold block" data-act="wnext">Next</button>'}
+  else if(st===2){h=prog+'<section class="welcome"><h1>salary<i>.</i></h1><p class="sentence">What lands each month, and on which day. No fixed day? Leave the day empty. RAFIQ will ask you when it lands.</p></section><section class="card">'+fNum('wsal','Monthly salary (JOD)',D.salary)+fNum('wpay','Payday, day of the month (optional)',D.payday,'e.g. 25')+'</section><button class="btn gold block" data-act="wnext">Next</button>'}
   else if(st===3){h=prog+'<section class="welcome"><h1>debts<i>.</i></h1><p class="sentence">Loans and cards you are paying off. Skip if none.</p></section>'+
     (D.debts.length?'<section class="card"><ul class="list">'+D.debts.map((d,i)=>'<li><div class="t"><b>'+esc(d.name)+'</b><span>'+fmt(d.payment)+'/mo · '+d.rate+'%'+(d.end?' · ends '+d.end:'')+'</span></div><span class="amt">'+fmt(d.balance)+'</span><button class="btn sm ghost" data-act="wdel" data-i="'+i+'" aria-label="Remove">'+IC.x+'</button></li>').join('')+'</ul></section>':'')+
     '<section class="card"><h3>add a debt<span class="dotend">.</span></h3>'+fTxt('wdn','Name','','e.g. Car loan')+'<div class="two">'+fNum('wdb','Owed now')+fNum('wdp','Monthly payment')+'</div><div class="two">'+fNum('wdr','Rate % a year','','0')+'<label class="field"><span>End month</span><input class="inp" type="month" id="wde"></label></div><button class="btn block" data-act="wadd">Add this debt</button></section>'+
     '<button class="btn gold block" data-act="wnext">'+(D.debts.length?'Next':'No debts, next')+'</button>'}
   else {h=prog+'<section class="welcome"><h1>ready<i>.</i></h1><p class="sentence">You can add bills, regular costs and big yearly bills any time from the + button or My data.</p></section>'+
-    '<section class="card"><div class="kv"><span>Cash now</span><span class="num">'+fmt(D.cash)+'</span></div><div class="kv"><span>Salary</span><span class="num">'+fmt(D.salary)+' · day '+D.payday+'</span></div><div class="kv"><span>Debts</span><span class="num">'+D.debts.length+'</span></div></section>'+
+    '<section class="card"><div class="kv"><span>Cash now</span><span class="num">'+fmt(D.cash)+'</span></div><div class="kv"><span>Salary</span><span class="num">'+fmt(D.salary)+' · '+(D.payday?'day '+D.payday:'date not fixed')+'</span></div><div class="kv"><span>Debts</span><span class="num">'+D.debts.length+'</span></div></section>'+
     '<button class="btn gold block" data-act="wfinish">Show my number</button>'}
   return top+h+footer();
 }
 function bindWelcome(){const f=$('input',$('#app'));if(f&&UI.wstep>0&&UI.wstep<3)setTimeout(()=>f.focus(),300)}
 function wCollect(){const D=UI.draft;
   if(UI.wstep===1){const v=nval('wcash');if(!isFinite(v))return bad('wcash','Enter your cash now. 0 is fine.');D.cash=r2(v)}
-  if(UI.wstep===2){const s=nval('wsal'),p=Math.round(nval('wpay'));if(!isFinite(s)||s<0)return bad('wsal','Enter your monthly salary.');if(!(p>=1&&p<=31))return bad('wpay','Payday must be a day from 1 to 31.');D.salary=r2(s);D.payday=p}
+  if(UI.wstep===2){const s=nval('wsal'),p=val('wpay')===''?0:Math.round(nval('wpay'));if(!isFinite(s)||s<0)return bad('wsal','Enter your monthly salary.');if(p!==0&&!(p>=1&&p<=31))return bad('wpay','Use a day from 1 to 31, or leave it empty.');D.salary=r2(s);D.payday=p}
   if(UI.wstep===3&&val('wdn'))return wAdd();
   return true}
 function wAdd(){const n=val('wdn'),b=nval('wdb'),p=nval('wdp'),r=nval('wdr')||0;
@@ -977,7 +1003,7 @@ function wFinish(){const D=UI.draft,now=Date.now(),T=today();
   S.cash={amount:D.cash,ts:now};
   const keep=new Set(D.debts.map(d=>d.id));S.debts.filter(d=>!keep.has(d.id)).forEach(d=>S.deleted.push(d.id));
   S.debts=D.debts.map(d=>({id:d.id,name:d.name,balance:d.balance,asOf:now,payment:d.payment,rate:d.rate,end:d.end||'',day:d.day||D.payday,since:d.since||T,u:now}));
-  if(T===dom(pd(T).getFullYear(),pd(T).getMonth(),D.payday))S.salaryGot[ym(T)]=now; /* set up on payday: cash already holds this salary */
+  if(D.payday&&T===dom(pd(T).getFullYear(),pd(T).getMonth(),D.payday))S.salaryGot[ym(T)]=now; /* set up on payday: cash already holds this salary */
   S.setupDone=true;if(!META.setupDay)META.setupDay=T;META.verified.cash=now;META.verified.salary=now;
   UI.draft=null;UI.wstep=0;UI.tab='today';save();render();toast('All set. This is your number.');if(!META.toured)setTimeout(askTour,1400);
 }
@@ -1007,7 +1033,7 @@ function openAdd(type,preset){
 }
 function addHTML(){
   const t=ADD.type;let h='<div class="types">'+TYPES.map(x=>'<button class="pill'+(x[0]===t?' on':'')+'" data-type="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
-  if(t==='import')return h+'<p class="small muted">Paste your Apple Pay payments: from the RAFIQ inbox note (Wallet Shortcut), or copied from Wallet. RAFIQ finds amounts, dates and shop names, and skips ones already saved.</p><textarea class="inp" id="apText" placeholder="Paste here"></textarea><div class="btns" style="margin-top:10px"><button class="btn" id="apPaste" style="flex:1">Paste</button><button class="btn gold" style="flex:2" id="apGo">Read payments</button></div><div id="apOut"></div>';
+  if(t==='import')return h+'<p class="small muted">Paste your Apple Pay payments: from the RAFIQ inbox note, or copied from Wallet. RAFIQ finds amounts, dates and shop names, and skips ones already saved. <a href="#" data-act="shortcut" style="color:var(--gold);font-weight:600">Set up the note</a></p><textarea class="inp" id="apText" placeholder="Paste here"></textarea><div class="btns" style="margin-top:10px"><button class="btn" id="apPaste" style="flex:1">Paste</button><button class="btn gold" style="flex:2" id="apGo">Read payments</button></div><div id="apOut"></div>';
   h+='<div class="amtShow num" id="amtShow">'+(ADD.amt||'0')+'<small>JOD</small></div>';
   if(t==='cash')h+='<p class="small muted" style="text-align:center;margin:0">Your real total right now. Bank plus wallet.</p>';
   if(t==='spend')h+='<div class="chips" style="justify-content:center">'+CATS.map(c=>'<button class="pill'+(c===ADD.cat?' on':'')+'" data-cat="'+c+'">'+c+'</button>').join('')+'</div>';
@@ -1056,14 +1082,16 @@ function saveAdd(){
     if(t==='regular')S.regular.push({id:uid(),name:vals.name,amount:a,per:vals.per||'month',u:now});
   });
 }
-function recordSalary(a){const M=compute(),now=Date.now(),T=M.today;
-  const prev=M.payToday?T:M.lastPay,nxt=M.nextPay;
+function recordSalary(a,partial){const M=compute(),now=Date.now(),T=M.today;let k;
+  if(M.flex)k=S.salaryGot[ym(T)]?T:ym(T);
+  else{const prev=M.payToday?T:M.lastPay,nxt=M.nextPay;
   /* a payday before setup is already inside the confirmed cash; otherwise pick the nearer payday */
   const prevOpen=prev>=(META.setupDay||T)&&!S.salaryGot[ym(prev)];
-  const k=ym(prevOpen&&diff(T,prev)<diff(nxt,T)?prev:nxt);
-  S.salaryGot[k]=now;S.profile.salaryStatus='received';
-  S.txns.push({id:uid(),type:'income',amount:a,cat:'Salary',date:today(),ts:now,note:'Salary',key:'s:'+k,u:now});
-  if(Math.abs(a-(+S.profile.salary||0))>0.005&&a>0){S.profile.salary=a;S.profile.u=now}
+  k=ym(prevOpen&&diff(T,prev)<diff(nxt,T)?prev:nxt)}
+  S.salaryGot[k]=now;S.profile.salaryStatus='received';S.profile.lastPayDate=T;
+  S.txns.push({id:uid(),type:'income',amount:a,cat:'Salary',date:today(),ts:now,note:partial?'Salary (part)':'Salary',key:'s:'+k,u:now});
+  if(!partial&&Math.abs(a-(+S.profile.salary||0))>0.005&&a>0){S.profile.salary=a;S.profile.u=now}
+  delete META.payAskSnooze;
 }
 function payDebtNow(id,amount,date){const d=S.debts.find(x=>x.id===id);if(!d)return;const now=Date.now(),T=today();
   const occ=date||debtOcc(d,addDays(T,-40),addDays(T,40)).find(o=>!S.paid['d:'+d.id+':'+o]);
@@ -1113,7 +1141,7 @@ function delItem(list,id){S[list]=S[list].filter(x=>x.id!==id);S.deleted.push(id
 function editDebt(id){const d=S.debts.find(x=>x.id===id)||{};const isNew=!d.id;
   openSheet(isNew?'add debt':'edit debt',fTxt('eN','Name',d.name,'e.g. Car loan')+'<div class="two">'+fNum('eB','Owed now',d.id?debtBal(d):'')+fNum('eP','Monthly payment',d.payment)+'</div><div class="two">'+fNum('eR','Rate % a year',d.rate,'0')+fNum('eD','Payment day (1-31)',d.day||S.profile.payday,'')+'</div><label class="field"><span>End month (optional)</span><input class="inp" type="month" id="eE" value="'+esc(d.end||'')+'"></label>'+
    '<button class="btn gold block" id="eS">Save</button>'+(isNew?'':'<button class="btn ghost block danger" style="margin-top:8px" id="eX">Delete debt</button>'),sh=>{
-   $('#eS',sh).onclick=()=>{const n=val('eN'),b=nval('eB'),p=nval('eP'),r=nval('eR')||0,dd=Math.round(nval('eD'))||+S.profile.payday;
+   $('#eS',sh).onclick=()=>{const n=val('eN'),b=nval('eB'),p=nval('eP'),r=nval('eR')||0,dd=Math.round(nval('eD'))||+S.profile.payday||1;
      if(!n)return bad('eN','Name it.');if(!(b>=0))return bad('eB','Enter what is owed.');if(!(p>=0))return bad('eP','Enter the payment.');if(!(dd>=1&&dd<=31))return bad('eD','Day 1 to 31.');
      closeSheet();act(isNew?'Debt added':'Debt saved',()=>{const now=Date.now();
        if(isNew)S.debts.push({id:uid(),name:n,balance:r2(b),asOf:now,payment:r2(p),rate:r2(r),day:dd,end:val('eE'),since:today(),u:now});
@@ -1133,14 +1161,20 @@ function editReg(id){const r=S.regular.find(x=>x.id===id)||{};const isNew=!r.id;
      closeSheet();act(isNew?'Regular cost added':'Saved',()=>{const o={name:n,amount:r2(a),per:val('eP'),u:Date.now()};if(isNew)S.regular.push(Object.assign({id:uid()},o));else Object.assign(r,o)})};
    if(!isNew)$('#eX',sh).onclick=()=>{closeSheet();act('Deleted',()=>delItem('regular',id))};
   })}
-function editSalary(){openSheet('salary',fNum('eS1','Monthly salary (JOD)',S.profile.salary)+fNum('eS2','Payday (day of month)',S.profile.payday)+'<button class="btn gold block" id="eS">Save</button>',sh=>{
-  $('#eS',sh).onclick=()=>{const s=nval('eS1'),p=Math.round(nval('eS2'));if(!(s>=0))return bad('eS1','Enter the salary.');if(!(p>=1&&p<=31))return bad('eS2','Day 1 to 31.');
+function editSalary(){openSheet('salary',fNum('eS1','Monthly salary (JOD)',S.profile.salary)+fNum('eS2','Payday, day of month (empty if it changes)',S.profile.payday||'','e.g. 25')+'<button class="btn gold block" id="eS">Save</button>',sh=>{
+  $('#eS',sh).onclick=()=>{const s=nval('eS1'),p=val('eS2')===''?0:Math.round(nval('eS2'));if(!(s>=0))return bad('eS1','Enter the salary.');if(p!==0&&!(p>=1&&p<=31))return bad('eS2','Day 1 to 31, or empty.');
     closeSheet();act('Salary saved',()=>{S.profile.salary=r2(s);S.profile.payday=p;S.profile.u=Date.now()})}})}
+function openShortcut(){closeSheetIfOpen();setTimeout(()=>openSheet('apple pay, automatically',
+  '<p class="sentence" style="margin:0 0 12px">Your iPhone can write every Apple Pay payment into a note for you. Paste the note into RAFIQ once a day. No typing.</p><ul class="list">'+
+  [['Open Shortcuts','Automation tab, tap +, then Transaction.'],['Pick your cards','Choose Run Immediately, then Next.'],['Add “Append to Note”','Make a note called RAFIQ inbox.'],['Set the text','Merchant · Amount · Current Date. Tap Done.'],['Paste into RAFIQ','Tap +, Apple Pay import, Paste. Repeats are skipped.']]
+  .map((x,i)=>'<li><span class="u goldc">'+(i+1)+'</span><div class="t"><b>'+x[0]+'</b><span>'+x[1]+'</span></div></li>').join('')+'</ul>'+
+  '<p class="small muted" style="margin-top:10px">Needs iOS 17 or later. The note stays on your phone.</p><button class="btn gold block" id="scGo">Open Apple Pay import</button>',
+  sh=>{$('#scGo',sh).onclick=()=>{closeSheet();setTimeout(()=>openAdd('import'),330)}}),sheetOpen()?330:0)}
 function editTx(id){const t=S.txns.find(x=>x.id===id);if(!t)return;
   openSheet('edit payment',fNum('tA','Amount',t.amount)+(t.type==='spend'&&!(t.key||'').startsWith('b:')?fSel('tC','Category',CATS.map(c=>[c,c]),t.cat):'')+fTxt('tN','Note',t.note)+fDate('tD','Date',t.date)+
    '<button class="btn gold block" id="tS">Save</button><button class="btn ghost block danger" style="margin-top:8px" id="tX">Delete</button>',sh=>{
    $('#tS',sh).onclick=()=>{const a=nval('tA');if(!(a>0))return bad('tA','Enter the amount.');closeSheet();act('Saved',()=>{t.amount=r2(a);if($('#tC'))t.cat=val('tC');t.note=val('tN');t.date=val('tD')||t.date;t.u=Date.now()})};
-   $('#tX',sh).onclick=()=>{closeSheet();act('Payment deleted',()=>{if(t.key&&(t.key.startsWith('b:')||t.key.startsWith('d:')))delete S.paid[t.key];if(t.key&&t.key.startsWith('s:'))delete S.salaryGot[t.key.slice(2)];delItem('txns',id)})};
+   $('#tX',sh).onclick=()=>{closeSheet();act('Payment deleted',()=>{if(t.key&&(t.key.startsWith('b:')||t.key.startsWith('d:')))delete S.paid[t.key];if(t.key&&t.key.startsWith('s:')){delete S.salaryGot[t.key.slice(2)];delete S.profile.lastPayDate}delItem('txns',id)})};
   })}
 
 /* ---------- My data (gear) ---------- */
@@ -1151,7 +1185,7 @@ function openData(){
     '<div class="btns" style="margin-top:10px"><button class="btn sm" data-act="editDebt">Add debt</button><button class="btn sm" data-act="editBill">Add bill</button><button class="btn sm" data-act="editReg">Add regular cost</button></div></section>';
   h+='<section class="card"><h3>daily limits<span class="dotend">.</span></h3><div class="two">'+fNum('dMin','Essentials minimum',P.minDaily,'5')+fNum('dCap','Daily limit (empty = none)',P.cap||'','8')+'</div><button class="btn block" data-act="saveLimits">Save limits</button></section>';
   h+='<section class="card"><h3>backup<span class="dotend">.</span></h3><p class="small muted" style="margin:-4px 0 10px">Last backup: '+ago(META.lastBackup)+'. Save it to Files or iCloud Drive.</p><div class="btns"><button class="btn gold" data-act="backup">Save backup</button><button class="btn" data-act="restore">Restore</button></div></section>';
-  h+='<section class="card"><h3>more<span class="dotend">.</span></h3><ul class="list"><li data-act="tour"><div class="t"><b>Take the tour</b><span>One minute, every part of the screen</span></div></li><li data-act="reminders"><div class="t"><b>Reminders and iPhone alerts</b><span>'+(['log','cash','backup','bills','payday'].filter(k=>R[k].on).length)+' of 5 on</span></div></li><li data-act="prompt"><div class="t"><b>AI prompt builder</b><span>Copy a question for any AI</span></div></li><li><a href="../guide/" target="_blank" rel="noopener"><div class="t"><b>How to use RAFIQ</b><span>Live demo and full guide</span></div><span class="chev"></span></a></li><li><a href="../privacy/" target="_blank" rel="noopener"><div class="t"><b>Privacy</b><span>Your numbers never leave this phone</span></div><span class="chev"></span></a></li></ul>'+
+  h+='<section class="card"><h3>more<span class="dotend">.</span></h3><ul class="list"><li data-act="tour"><div class="t"><b>Take the tour</b><span>One minute, every part of the screen</span></div></li><li data-act="shortcut"><div class="t"><b>Log Apple Pay automatically</b><span>Set up an iPhone Shortcut once</span></div></li><li data-act="reminders"><div class="t"><b>Reminders and iPhone alerts</b><span>'+(['log','cash','backup','bills','payday'].filter(k=>R[k].on).length)+' of 5 on</span></div></li><li data-act="prompt"><div class="t"><b>AI prompt builder</b><span>Copy a question for any AI</span></div></li><li><a href="../guide/" target="_blank" rel="noopener"><div class="t"><b>How to use RAFIQ</b><span>Live demo and full guide</span></div><span class="chev"></span></a></li><li><a href="../privacy/" target="_blank" rel="noopener"><div class="t"><b>Privacy</b><span>Your numbers never leave this phone</span></div><span class="chev"></span></a></li></ul>'+
    '<p class="lbl" style="margin:12px 0 8px">look</p><div class="seg"><button data-act="theme" data-t="light" class="'+(th==='light'?'on':'')+'">Light</button><button data-act="theme" data-t="auto" class="'+(th==='auto'?'on':'')+'">Match iPhone</button><button data-act="theme" data-t="dark" class="'+(th==='dark'?'on':'')+'">Dark</button></div></section>';
   h+='<section class="card"><h3>service<span class="dotend">.</span></h3><div class="kv"><span>App</span><span>RAFIQ by OOS · '+VERSION+'</span></div><div class="kv"><span>Where data lives</span><span>This iPhone only</span></div><div class="kv"><span>Storage</span><span id="persist">checking…</span></div><div class="kv"><span>Made by</span><span>OOS</span></div>'+
    '<div class="btns" style="margin-top:10px"><button class="btn sm" data-act="rerun">Run setup again</button><button class="btn sm danger" data-act="startOver">Start over</button></div></section>';
@@ -1269,7 +1303,7 @@ function buildPrompt(){
   }
   if(PR.goal!=='github'){
   L.push('MY DATA (from RAFIQ on '+nice(T,true)+')');
-  L.push('- Salary: '+R(S.profile.salary)+' on day '+S.profile.payday+'. Next payday '+nice(M.nextPay,true)+' ('+M.days+' days).');
+  L.push('- Salary: '+R(S.profile.salary)+(isFlex()?' (no fixed day, expected around '+nice(M.expected,true)+')':' on day '+S.profile.payday)+'. Next payday '+nice(M.nextPay,true)+' ('+M.days+' days).');
   L.push('- Cash now: '+R(M.cash)+' (checked '+ago(Math.max(S.cash?S.cash.ts:0,META.verified.cash||0))+').');
   L.push('- Standing: '+STAND[M.standing]+'. Safe daily amount: '+R(M.shown)+'. Free until payday: '+R(M.free)+'.'+(M.shortfall?' Short by '+R(M.shortfall)+'.':''));
   L.push('- Essentials minimum '+R(M.min)+'/day'+(M.cap?', daily limit '+R(M.cap)+'/day':'')+'. Real pace (14 days): '+(M.pace==null?'not enough data':R(M.pace)+'/day')+'.');
@@ -1305,15 +1339,20 @@ const ACTS={
   nothing:()=>act('No spending today. Streak kept.',()=>{META.noSpend[today()]=true}),
   step:el=>{const id=el.dataset.id,M=compute();
     if(id==='cash')openAdd('cash');else if(id==='log')openAdd('spend');else if(id==='backup')doBackup();
-    else if(id==='salary')openAdd('salary');else if(id==='slow'){UI.tab='ahead';UI.mode='pace';render();window.scrollTo(0,0)}else if(id==='spare'){UI.tab='debts';render();window.scrollTo(0,0)}
+    else if(id==='salary')openAdd('salary');else if(id==='slow'){UI.tab='today';UI.mode='pace';render();const c=$('#chart');if(c)c.scrollIntoView({block:'center'})}else if(id==='spare'){UI.tab='debts';render();window.scrollTo(0,0)}
     else if(id==='jar'){const j=M.jars.find(x=>x.share>0);if(j)ACTS.jar({dataset:{id:j.id}})}
     else if(id==='overdue'||id==='debtpay'){const x=M.due.find(d=>d.overdue&&(id==='overdue'||d.kind==='debt'));if(!x)return;
       confirmSheet('did you pay?',x.name+' · '+fmt(x.amount)+' JOD was due '+nice(x.date,true)+'.','Yes, paid',()=>act('Marked paid',()=>x.kind==='bill'?payBillNow(x.id,x.date):payDebtNow(x.id,x.amount,x.date)))}},
   payBill:el=>act('Bill paid',()=>payBillNow(el.dataset.id,el.dataset.d)),
   payDebt:el=>{const d=S.debts.find(x=>x.id===el.dataset.id);if(d)act('Payment recorded',()=>payDebtNow(d.id,Math.min(+d.payment||0,debtBal(d)),el.dataset.d))},
   salary:()=>openAdd('salary'),
+  payFull:()=>act('Salary recorded. Your plan is updated.',()=>recordSalary(+S.profile.salary||0)),
+  payPart:()=>openSheet('how much arrived?',fNum('pP','Amount that arrived (JOD)','')+'<p class="small muted">RAFIQ counts only what arrived. Your usual salary stays as it is.</p><button class="btn gold block" id="pPs">Save</button>',sh=>{
+    $('#pPs',sh).onclick=()=>{const a=nval('pP');if(!(a>0))return bad('pP','Enter the amount that arrived.');closeSheet();act('Part of your salary recorded',()=>recordSalary(r2(a),true))}}),
+  payNot:()=>{META.payAskSnooze=today();saveMeta();const y=scrollY;render();scrollTo(0,y);toast(isFlex()?'OK. RAFIQ plans a week at a time until it lands.':'OK. Log it with + when it lands.')},
+  shortcut:()=>openShortcut(),
   jar:el=>{const M=compute(),j=M.jars.find(x=>x.id===el.dataset.id);if(!j)return;act(fmt(j.share)+' set aside for '+j.name,()=>S.txns.push({id:uid(),type:'jar',amount:j.share,cat:'Jar',date:today(),ts:Date.now(),note:j.name,key:'j:'+j.id,u:Date.now()}))},
-  mode:el=>{UI.mode=el.dataset.m;render()},
+  mode:el=>{UI.mode=el.dataset.m;const y=scrollY;render();scrollTo(0,y)},
   editDebt:el=>{const w=sheetOpen();closeSheetIfOpen();setTimeout(()=>editDebt(el.dataset.id),w?330:0)},
   editBill:el=>{const w=sheetOpen();closeSheetIfOpen();setTimeout(()=>editBill(el.dataset.id),w?330:0)},
   editReg:el=>{const w=sheetOpen();closeSheetIfOpen();setTimeout(()=>editReg(el.dataset.id),w?330:0)},
@@ -1382,22 +1421,31 @@ function installCoach(force){
 }
 /* 2. after setup: a guided tour of every part of the screen */
 const card=h=>()=>$$('.screen section.card').find(c=>{const x=c.querySelector('h3,summary');return x&&x.textContent.trim().toLowerCase().startsWith(h)});
+const fold=h=>()=>{const d=$$('.screen details.fold').find(x=>{const m=x.querySelector('summary');return m&&m.textContent.trim().toLowerCase().startsWith(h)});if(d&&!d.open)d.open=true;return d};
+const openIn=f=>()=>{const c=f();if(c){const d=c.querySelector('details');if(d&&!d.open)d.open=true}return c};
+function splitNow(){const M=compute(),sal=+S.profile.salary||0,debtM=S.debts.filter(d=>debtBal(d)>0).reduce((s,d)=>s+(+d.payment||0),0);
+  const billM=S.bills.filter(b=>b.repeat==='monthly').reduce((s,b)=>s+(+b.amount||0),0),regM=S.regular.reduce((s,r)=>s+(r.per==='year'?(+r.amount||0)/12:+r.amount||0),0);
+  const jarM=M.jars.reduce((s,j)=>s+(j.remaining/j.salaries),0);return {M,sal,debtM,billM,regM,jarM,life:sal-debtM-billM-regM-jarM}}
 const TOUR=[
- {tab:'today',el:'.hero .heroTop',h:'Your number.',b:'What you can safely spend today and still reach payday. It goes down as you log spending, and resets each morning.'},
+ {tab:'today',el:'.top .brand',h:'Meet RAFIQ.',b:'Your money coach. Tell it your cash, salary, bills and debts once. Every day it tells you what is safe to spend, what is coming, and what to do next.'},
+ {tab:'today',el:'.hero .heroTop',h:'Your number.',b:()=>{const M=compute();return 'Today you can spend '+fmt(M.shown,0)+' JOD and still cover every bill until '+(M.flex?'your next pay':'payday')+'. Spend less and tomorrow’s number grows.'}},
  {tab:'today',el:'.hero .stand',h:'Your status.',b:'On track, Tight or Short. Tight: your real pace is above plan. Short: even your minimum will not last until payday.'},
- {tab:'today',el:'.hero .bar',h:'Today, at a glance.',b:'The bar fills as you spend. The sentence below tells you exactly where you stand.'},
  {tab:'today',el:'.hero .band',h:'Three numbers.',b:'Free until payday: money not promised to bills or debts. Spent 7 days: your last week. Days to payday: how long it has to last.'},
- {tab:'today',el:card('this week'),h:'Your week.',b:'A gold dot means you logged that day. Spent nothing? Log “Nothing”, so the numbers stay right and the streak grows.'},
- {tab:'today',el:card('heads-up'),h:'Heads-up.',b:'Bills and payments coming soon appear here, with the amount and the day.'},
+ {tab:'today',el:card('this week'),h:'Your streak.',b:'A gold dot means you logged that day. Spent nothing? Log “Nothing”, so the numbers stay right and the streak grows.'},
+ {tab:'today',el:card('the next 45'),h:'Your next 45 days.',b:'Your cash day by day, payday included. Tap “My real pace” to see where your actual spending takes you. Drag across to check any day.'},
  {tab:'today',el:card('next steps'),h:'Next steps.',b:'Your best next move, one at a time. Do it, tick it, and the next one appears.'},
- {tab:'today',el:card('why this number'),h:'Why this number.',b:'Open it to see the exact sum: cash, minus bills and debts before payday, minus regular costs, divided by the days left.'},
- {tab:'today',el:'#plus',h:'Log a payment.',b:'Tap + whenever you pay: amount, category, save. Ten seconds. It also logs money in, new bills and regular costs.'},
- {tab:'ahead',el:'.screen section.card',h:'Ahead.',b:'Your cash for the next 45 days, payday included. Switch between the plan and your real pace. Mark bills as paid here.'},
+ {tab:'today',el:openIn(card('why this number')),h:'Why this number.',b:'This is the exact sum, opened for you: your cash, minus bills and debts due before payday, minus regular costs, shared across the days left.'},
+ {tab:'today',el:'#plus',h:'Log a payment.',b:'Tap + whenever you pay. Ten seconds. On iPhone, an Apple Pay Shortcut can collect payments for you: see My data.'},
+ {tab:'ahead',el:fold('salary split'),h:'Your salary split.',b:()=>{const x=splitNow();return 'From your '+fmt(x.sal,0)+' JOD salary, RAFIQ sets aside '+fmt(x.debtM,0)+' for debts, '+fmt(x.billM+x.regM,0)+' for bills and regular costs, and '+fmt(x.jarM,0)+' for big bills. That leaves '+fmt(x.life,0)+' for daily life, about '+fmt(Math.max(0,x.life)*12/365,1)+' a day.'}},
+ {tab:'ahead',el:card('coming up'),h:'Coming up.',b:'Every bill, debt payment and payday in the next 45 days. Tap Paid when you pay one, and your number updates.'},
+ {tab:'ahead',el:fold('big bills'),h:'Big-bill jars.',b:()=>{const j=compute().jars;return j.length?'Yearly bills are split into small amounts from each salary. '+esc(j[0].name)+': '+fmt(j[0].jar,0)+' of '+fmt(j[0].amount,0)+' JOD put aside so far. Tap Put to add this month’s share.':'Yearly or one-off bills are split into small amounts from each salary, so they never surprise you.'}},
+ {tab:'ahead',el:fold('bills and regular'),h:'Bills and regular costs.',b:'Everything that leaves each month: rent, phone, subscriptions, fuel. Tap one to change it, or add a new one.'},
  {tab:'debts',el:'.screen section.card',h:'Debts.',b:'What you owe in total and your debt-free date. Further down, slide to see what paying extra saves you.'},
  {tab:'coach',el:'.screen section.card',h:'Coach.',b:'Your money health score out of 100. Below: tips, “can I afford it?”, and promises you make to yourself.'},
- {tab:'today',el:'.top .gear',h:'My data.',b:'Everything you entered lives here: cash, salary, bills, debts and regular costs. Confirm or fix any number, set reminders, save a backup.'},
+ {tab:'today',el:'.top .gear',h:'My data.',b:'Everything you entered lives here: cash, salary, bills, debts. Set reminders, set up Apple Pay logging, save a backup.'},
  {tab:'today',el:'.top .chip',h:'Private by design.',b:'Saved only on this phone. No account, nothing sent anywhere. Save a backup every week from My data.'}
 ];
+
 let TI=0,TS=[];
 function askTour(){openSheet('quick tour','<p class="sentence">Want a one-minute tour? We point at every part of the screen and say what it means.</p><div class="btns" style="margin-top:14px"><button class="btn gold" id="ty">Show me</button><button class="btn ghost" data-act="closeSheet">Later</button></div><p class="small muted" style="margin-top:12px">You can take it any time from My data.</p>',sh=>{$('#ty',sh).onclick=()=>{closeSheet();setTimeout(startTour,350)}},()=>{META.toured=META.toured||1;saveMeta()})}
 function startTour(){closeSheetIfOpen();gbClear();TI=0;TS=TOUR.slice();
@@ -1416,7 +1464,7 @@ function tourStep(i){
     Object.assign(ho.style,{left:(r.left-P)+'px',top:(r.top-P)+'px',width:(r.width+2*P)+'px',height:(r.height+2*P)+'px'});
     $$('.gb').forEach(e=>e.remove());
     const b=document.createElement('div');b.className='gb';b.setAttribute('role','dialog');b.setAttribute('aria-live','polite');
-    b.innerHTML='<span class="k">'+(i+1)+' / '+TS.length+'</span><b class="h">'+s.h+'</b>'+s.b+'<div class="row">'+(i<TS.length-1?'<button class="sk" id="tSk">Skip</button>':'')+(i?'<button class="bk" id="tBk">Back</button>':'')+'<button class="go" id="tGo">'+(i<TS.length-1?'Next':'Done')+'</button></div><span class="tail"></span>';
+    b.innerHTML='<span class="k">'+(i+1)+' / '+TS.length+'</span><b class="h">'+s.h+'</b>'+(typeof s.b==='function'?s.b():s.b)+'<div class="row">'+(i<TS.length-1?'<button class="sk" id="tSk">Skip</button>':'')+(i?'<button class="bk" id="tBk">Back</button>':'')+'<button class="go" id="tGo">'+(i<TS.length-1?'Next':'Done')+'</button></div><span class="tail"></span>';
     document.body.appendChild(b);
     const W=innerWidth,H=innerHeight,bw=b.offsetWidth,bh=b.offsetHeight,cx=r.left+r.width/2,below=r.bottom+P+14+bh<H-10||r.top<bh+30;
     const L=Math.max(12,Math.min(W-12-bw,cx-bw/2));b.style.left=L+'px';
