@@ -53,7 +53,7 @@ T = {
   noteT='RAFIQ inbox', noteRows=[('Carrefour', '12.50'), ('Zain', '5.00'), ('Costa', '3.25')], added='3 payments added',
   scNote='Needs iOS 17 or later. Full steps in the app: My data, Log Apple Pay automatically.',
   android='Android: Chrome menu ⋮, then Add to Home screen.',
-  qr='Scan to open', legal='RAFIQ helps you plan. It is not financial advice.'),
+  vidT='Watch how to set it up', vidS='Home Screen, setup, Apple Pay', vidA='Play the setup video', legal='RAFIQ helps you plan. It is not financial advice.'),
 
 'ar': dict(
   lang='ar', dir='rtl', priv='../privacy/ar.html',
@@ -80,7 +80,7 @@ T = {
   noteT='RAFIQ inbox', noteRows=[('Carrefour', '12.50'), ('Zain', '5.00'), ('Costa', '3.25')], added='انضافت 3 دفعات',
   scNote='بدها iOS 17 أو أحدث. الخطوات كاملة جوّا التطبيق: My data، Log Apple Pay automatically.',
   android='أندرويد: قائمة Chrome ⋮، وبعدين Add to Home screen.',
-  qr='امسحوا وافتحوا', legal='RAFIQ بيساعدكم تخطّطوا. مش نصيحة مالية.'),
+  vidT='شوفوا كيف تجهّزوه', vidS='الشاشة الرئيسية، التجهيز، Apple Pay', vidA='شغّلوا فيديو التجهيز', legal='RAFIQ بيساعدكم تخطّطوا. مش نصيحة مالية.'),
 }
 
 
@@ -113,7 +113,6 @@ def page(t):
                     for k, (i, x) in enumerate(t['steps']))
     sc = ''.join(f'<li class="rv" style="--d:{k+3}"><span class="sn" dir="ltr">{k+1}</span><span class="ic">{ICON[i]}</span><b>{h}</b><p>{x}</p></li>'
                  for k, (i, h, x) in enumerate(t['sc']))
-    rows = ''.join(f'<li><span dir="ltr">{a}</span><span class="num" dir="ltr">{b}</span></li>' for a, b in t['noteRows'])
 
     head = f'''<!DOCTYPE html>
 <html lang="{t['lang']}" dir="{t['dir']}">
@@ -188,11 +187,14 @@ def page(t):
       <ol class="sc">{sc}</ol>
       <p class="andr rv" style="--d:6">{t['scNote']}</p>
     </div>
-    <div class="flow rv" style="--d:2" aria-hidden="true">
-      <div class="nt"><p class="nth"><span class="ic">{ICON['note']}</span><span dir="ltr">{t['noteT']}</span></p><ul>{rows}</ul></div>
-      <span class="fa">{ICON['down']}</span>
-      <div class="ok"><img src="img/mark.png" alt="" width="28" height="28"><b>{t['added']}</b></div>
-      <div class="qrc"><img src="img/qr.svg" alt="" width="104" height="104"><div><p>{t['qr']}</p><a class="btn ink" href="{APP}">{t['open']}{arw}</a></div></div>
+    <div class="flow rv" style="--d:2">
+      <button class="vc" type="button" aria-label="{t['vidA']}">
+        <img src="video/setup-{me}.jpg?v={V('video/setup-'+me+'.jpg')}" alt="" width="540" height="960" loading="lazy" decoding="async">
+        <span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="vd" dir="ltr">0:33</span>
+        <span class="vl"><b>{t['vidT']}</b><span>{t['vidS']}</span></span>
+      </button>
+      <a class="btn ink open" href="{APP}">{t['open']}{arw}</a>
     </div>
     <footer class="foot"><img src="img/logo-white.png" alt="OOS" width="74" height="20"><p>{t['legal']}</p></footer>
   </div>
@@ -206,6 +208,11 @@ def page(t):
     <button class="x" type="button" aria-label="{t['close']}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="sh-ph"><div class="ph4"><div class="scrn"><img class="ph-bg" src="img/today.jpg?v={V('img/today.jpg')}" alt="" width="780" height="1688"><div class="lvbox"></div><i class="spin" aria-hidden="true"></i></div></div></div>
+</div>
+
+<div class="vs" role="dialog" aria-modal="true" aria-label="{t['vidT']}" hidden>
+  <video playsinline controls preload="none" data-src="video/setup-{me}.mp4?v={V('video/setup-'+me+'.mp4')}" poster="video/setup-{me}.jpg?v={V('video/setup-'+me+'.jpg')}"></video>
+  <button class="x vx" type="button" aria-label="{t['close']}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
 <script>try{{localStorage.setItem('rafiq.lang','{me}');document.querySelectorAll('[data-lang]').forEach(function(a){{a.addEventListener('click',function(){{localStorage.setItem('rafiq.lang',a.dataset.lang)}})}})}}catch(e){{}}</script>

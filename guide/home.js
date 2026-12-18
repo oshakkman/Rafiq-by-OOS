@@ -156,3 +156,43 @@
   /* a tap on the dark area around the phone closes it */
   sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.classList.contains('sh-ph')) close(); });
 })();
+
+/* the setup video: nothing loads until it is tapped; then it fills the screen and plays */
+(function () {
+  var d = document, vc = d.querySelector('.vc'), vs = d.querySelector('.vs');
+  if (!vc || !vs) return;
+  var v = vs.querySelector('video'), x = vs.querySelector('.vx'), last = null;
+  vs.hidden = false;
+  function isFull() { return d.fullscreenElement || d.webkitFullscreenElement; }
+  function open() {
+    last = d.activeElement;
+    if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+    vs.classList.add('open');
+    d.documentElement.classList.add('vlock');
+    try { if (v.ended) v.currentTime = 0; } catch (e) {}
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    /* phones that allow it (Android, iPad) drop the browser bars too; iPhone keeps the full-window player */
+    var fs = vs.requestFullscreen || vs.webkitRequestFullscreen;
+    if (fs && window.matchMedia && matchMedia('(pointer: coarse)').matches) {
+      try { var r = fs.call(vs); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+    }
+    try { x.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close() {
+    if (!vs.classList.contains('open')) return;
+    v.pause();
+    vs.classList.remove('open');
+    d.documentElement.classList.remove('vlock');
+    var ex = d.exitFullscreen || d.webkitExitFullscreen;
+    if (isFull() && ex) { try { var r = ex.call(d); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+    if (last && last.focus) try { last.focus({ preventScroll: true }); } catch (e) {}
+  }
+  vc.addEventListener('click', open);
+  x.addEventListener('click', close);
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vs.classList.contains('open')) close(); });
+  /* leaving the phone's full screen (swipe or back) also closes the player */
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) {
+    d.addEventListener(n, function () { if (!isFull() && vs.classList.contains('open')) close(); });
+  });
+  v.addEventListener('webkitendfullscreen', close);
+})();
