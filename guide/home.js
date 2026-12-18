@@ -105,6 +105,7 @@
   tour.addEventListener('click', function () {
     if (!fr) return;
     try { fr.contentWindow.RAFIQ.tour(); } catch (e) { fr.src = APP + '?demo=1&tour=1'; }
+    setTimeout(function () { stage.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }, 120);
   });
   addEventListener('resize', fit);
   if (ph) ph.addEventListener('transitionend', fit);
