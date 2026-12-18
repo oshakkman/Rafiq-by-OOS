@@ -120,10 +120,12 @@
     fr.addEventListener('load', function () {
       tame(fr.contentWindow);
       fit();
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
+      // Let the app's own count-up and entrance settle behind the still
+      // screenshot (same numbers), so the swap is invisible.
+      setTimeout(function () {
         sheet.classList.add('ready');
-        if (wantTour) { wantTour = false; setTimeout(startTour, 250); }
-      }); });
+        if (wantTour) { wantTour = false; setTimeout(startTour, 350); }
+      }, 850);
     });
     fr.src = APP + '?demo=1';
     lvbox.appendChild(fr);
