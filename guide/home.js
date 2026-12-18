@@ -38,8 +38,8 @@
 
   /* ---------- the 3D phone ---------- */
   var tabs = [].slice.call(d.querySelectorAll('.tab')), scrs = d.querySelectorAll('.scr'), descs = d.querySelectorAll('.desc');
-  var stage = d.querySelector('.stage'), ph = d.querySelector('.ph3'), hint = d.querySelector('.hint');
-  var cur = 0, timer = null;
+  var stage = d.querySelector('.stage'), ph = d.querySelector('.ph3'), fx = d.querySelector('.tapfx');
+  var cur = 0, timer = null, opened = false;
 
   function show(i) {
     cur = (i + tabs.length) % tabs.length;
@@ -47,22 +47,26 @@
     each(scrs, function (s, k) { s.classList.toggle('on', k === cur); });
     each(descs, function (s, k) { s.classList.toggle('on', k === cur); });
   }
+  /* the finger taps the phone three times, then fades: "tap me" without words */
+  function tapHint() {
+    if (RM || opened) return;
+    fx.classList.remove('go'); void fx.offsetWidth; fx.classList.add('go');
+  }
   function clearRun() { tabs.forEach(function (t) { t.classList.remove('run'); }); }
   function stopAuto() { if (timer) { clearTimeout(timer); timer = null; } clearRun(); stage.classList.remove('sway'); }
-  function showHint() { hint.classList.add('show'); setTimeout(function () { hint.classList.remove('show'); }, 5000); }
   function runAuto() {
     var k = 0, T = 1900;
     stage.classList.add('sway');
     (function step() {
       clearRun(); show(k); void tabs[k].offsetWidth; tabs[k].classList.add('run'); k++;
-      timer = setTimeout(k < tabs.length ? step : function () { timer = null; clearRun(); stage.classList.remove('sway'); show(0); showHint(); }, T);
+      timer = setTimeout(k < tabs.length ? step : function () { timer = null; clearRun(); stage.classList.remove('sway'); show(0); tapHint(); }, T);
     })();
   }
   function setTilt(rx, ry) { ph.style.setProperty('--rx', rx + 'deg'); ph.style.setProperty('--ry', ry + 'deg'); }
   function rest() { ph.style.removeProperty('--rx'); ph.style.removeProperty('--ry'); }
 
   tabs.forEach(function (t) {
-    t.addEventListener('click', function () { stopAuto(); hint.classList.remove('show'); show(+t.dataset.i); });
+    t.addEventListener('click', function () { stopAuto(); show(+t.dataset.i); });
   });
 
   /* tilt with the mouse */
@@ -75,7 +79,7 @@
   });
   stage.addEventListener('pointerleave', rest);
 
-  /* swipe or tap the phone to change screens */
+  /* swipe to change screens; a tap on the phone opens the real app */
   var sx = null, sy = 0;
   stage.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; stopAuto(); });
   stage.addEventListener('pointercancel', function () { sx = null; });
@@ -83,23 +87,17 @@
     if (sx === null) return;
     var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + ((dx < 0) !== rtl ? 1 : -1));
-    else if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && e.target.closest('.ph3')) open();  // the phone is the door to the real app
-    hint.classList.remove('show');
+    else if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && e.target.closest('.ph3')) open();
   });
-
   ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 
-  once(stage, 0.5, function () { if (RM) showHint(); else runAuto(); });
+  /* on arrival: the screens play by themselves and the finger shows the phone can be tapped */
+  once(stage, 0.5, function () { tapHint(); if (!RM) setTimeout(runAuto, 600); });
 
-  /* ---------- the real app with sample numbers, in a full-screen phone ---------- */
-  var sheet = d.querySelector('.sheet'), liveBtn = d.querySelector('.live'), closeBtn = sheet.querySelector('.x');
-  var tourBtn = sheet.querySelector('.tour'), lvbox = sheet.querySelector('.lvbox'), ph4 = sheet.querySelector('.ph4');
+  /* ---------- the real app with sample numbers, over the whole screen, tour starting by itself ---------- */
+  var sheet = d.querySelector('.sheet'), closeBtn = sheet.querySelector('.lx'), lvbox = sheet.querySelector('.lvbox');
   var APP = window.RAFIQ_APP || '../next/', fr = null, wantTour = false;
   sheet.hidden = false;
-
-  /* the app is drawn at iPhone size (390 x 844) and scaled to the screen, before each paint, so it never jumps */
-  function fit() { var w = lvbox.clientWidth; if (w) lvbox.style.setProperty('--k', (w / 390).toFixed(4)); }
-  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(lvbox); else addEventListener('resize', fit);
 
   /* keep the tour's scrolling inside the app, so the page behind never moves */
   function tame(w) {
@@ -113,68 +111,93 @@
       HP.focus = function (o) { return focus.call(this, Object.assign({}, o, { preventScroll: true })); };
     } catch (e) {}
   }
-  function startTour() {
-    try { fr.contentWindow.RAFIQ.tour(); } catch (e) {}
-  }
+  function startTour() { try { fr.contentWindow.RAFIQ.tour(); } catch (e) {} }
   function load() {
     fr = d.createElement('iframe');
     fr.title = 'RAFIQ';
     fr.addEventListener('load', function () {
       tame(fr.contentWindow);
-      fit();
-      // Let the app's own count-up and entrance settle behind the still
-      // screenshot (same numbers), so the swap is invisible.
       setTimeout(function () {
         sheet.classList.add('ready');
-        if (wantTour) { wantTour = false; setTimeout(startTour, 350); }
-      }, 850);
+        if (wantTour) { wantTour = false; setTimeout(startTour, 450); }
+      }, 500);
     });
     fr.src = APP + '?demo=1';
     lvbox.appendChild(fr);
   }
+  function isFull() { return d.fullscreenElement || d.webkitFullscreenElement; }
+  function goFull(el) {
+    /* phones and tablets that allow it also hide the browser bars */
+    var fs = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (fs && window.matchMedia && matchMedia('(pointer: coarse)').matches) {
+      try { var r = fs.call(el); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+    }
+  }
+  function leaveFull() {
+    var ex = d.exitFullscreen || d.webkitExitFullscreen;
+    if (isFull() && ex) { try { var r = ex.call(d); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  }
   var lastFocus = null;
   function open() {
-    stopAuto(); hint.classList.remove('show');
+    stopAuto(); opened = true; fx.classList.remove('go');
     lastFocus = d.activeElement;
-    fit();
-    if (!fr) load();
+    if (!fr) { wantTour = true; load(); }
+    else if (sheet.classList.contains('ready')) setTimeout(startTour, 450);
     root.classList.add('lock');
     sheet.classList.add('open');
+    goFull(sheet);
     setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 50);
   }
   function close() {
+    if (!sheet.classList.contains('open')) return;
     sheet.classList.remove('open');
     root.classList.remove('lock');
+    leaveFull();
     if (lastFocus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    setTimeout(offerPdf, 500);
   }
-  liveBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('open')) close(); });
-  tourBtn.addEventListener('click', function () {
-    if (sheet.classList.contains('ready')) startTour(); else wantTour = true;
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) {
+    d.addEventListener(n, function () { if (!isFull() && sheet.classList.contains('open')) close(); });
   });
-  /* a tap on the dark area around the phone closes it */
-  sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.classList.contains('sh-ph')) close(); });
+
+  /* after the live app closes: a small "Want the tour as a PDF?" with a finger on the button, once */
+  var pdfw = d.querySelector('.pdfw'), asked = false;
+  function offerPdf() {
+    if (asked || !pdfw) return; asked = true;
+    pdfw.classList.add('nudge');
+    setTimeout(function () { pdfw.classList.remove('nudge'); }, 5200);
+  }
+  if (pdfw) pdfw.querySelector('.pdf').addEventListener('click', function () { pdfw.classList.remove('nudge'); asked = true; });
 })();
 
-/* the setup video: nothing loads until it is tapped; then it fills the screen and plays */
+/* ---------- the setup video ----------
+   The first time the last section comes into view it pops up and plays by itself (muted, as phones require;
+   one tap turns the sound on). When it ends, or is closed, the big play button plays it again with sound. */
 (function () {
-  var d = document, vc = d.querySelector('.vc'), vs = d.querySelector('.vs');
-  if (!vc || !vs) return;
-  var v = vs.querySelector('video'), x = vs.querySelector('.vx'), last = null;
+  var d = document, btn = d.querySelector('.vbig'), vs = d.querySelector('.vs');
+  if (!btn || !vs) return;
+  var v = vs.querySelector('video'), x = vs.querySelector('.vx'), snd = vs.querySelector('.snd'), last = null;
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   vs.hidden = false;
   function isFull() { return d.fullscreenElement || d.webkitFullscreenElement; }
-  function open() {
+  function setMuted(m) { v.muted = m; vs.classList.toggle('muted', m); }
+  function open(auto) {
+    if (vs.classList.contains('open')) return;
     last = d.activeElement;
     if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+    setMuted(!!auto);
     vs.classList.add('open');
     d.documentElement.classList.add('vlock');
-    try { if (v.ended) v.currentTime = 0; } catch (e) {}
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
-    /* phones that allow it (Android, iPad) drop the browser bars too; iPhone keeps the full-window player */
-    var fs = vs.requestFullscreen || vs.webkitRequestFullscreen;
-    if (fs && window.matchMedia && matchMedia('(pointer: coarse)').matches) {
-      try { var r = fs.call(vs); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+    try { v.currentTime = 0; } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { if (!v.muted) { setMuted(true); v.play().catch(function () { close(); }); } else close(); });
+    if (!auto) {
+      var fs = vs.requestFullscreen || vs.webkitRequestFullscreen;
+      if (fs && window.matchMedia && matchMedia('(pointer: coarse)').matches) {
+        try { var r = fs.call(vs); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+      }
     }
     try { x.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -185,14 +208,33 @@
     d.documentElement.classList.remove('vlock');
     var ex = d.exitFullscreen || d.webkitExitFullscreen;
     if (isFull() && ex) { try { var r = ex.call(d); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
-    if (last && last.focus) try { last.focus({ preventScroll: true }); } catch (e) {}
+    try { (last && last !== d.body ? last : btn).focus({ preventScroll: true }); } catch (e) {}
   }
-  vc.addEventListener('click', open);
+  btn.addEventListener('click', function () { open(false); });
   x.addEventListener('click', close);
+  snd.addEventListener('click', function () { setMuted(false); try { if (v.currentTime > 3) v.currentTime = 0; } catch (e) {} v.play(); });
+  v.addEventListener('click', function () { if (v.muted) { setMuted(false); try { v.currentTime = 0; } catch (e) {} } else if (v.paused) v.play(); else v.pause(); });
+  v.addEventListener('ended', function () { setTimeout(close, 700); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vs.classList.contains('open')) close(); });
-  /* leaving the phone's full screen (swipe or back) also closes the player */
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) {
     d.addEventListener(n, function () { if (!isFull() && vs.classList.contains('open')) close(); });
   });
   v.addEventListener('webkitendfullscreen', close);
+
+  /* pop up once per visit when the last section settles into view */
+  var sec = d.getElementById('start'), seen = false;
+  try { seen = sessionStorage.getItem('rafiq.vid') === '1'; } catch (e) {}
+  if (!seen && !RM && sec && 'IntersectionObserver' in window) {
+    var t = null, o = new IntersectionObserver(function (es) {
+      var e = es[0];
+      if (e.intersectionRatio > 0.75) {
+        t = t || setTimeout(function () {
+          o.disconnect();
+          try { sessionStorage.setItem('rafiq.vid', '1'); } catch (er) {}
+          if (!d.querySelector('.sheet.open')) open(true);
+        }, 700);
+      } else if (t) { clearTimeout(t); t = null; }
+    }, { threshold: [0, 0.75, 0.9, 1] });
+    o.observe(sec);
+  }
 })();

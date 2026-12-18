@@ -1,8 +1,11 @@
 """The RAFIQ guide: one landing page, guide/index.html (EN) and guide/ar.html (AR).
-Header: English, العربية, Privacy policy, Open RAFIQ. Nothing else.
-Three full-screen sections that snap into place: 1 What it is (OOS black), 2 What you get
-(RAFIQ cream), 3 Apple Pay with iPhone Shortcuts (deep blue), with the QR. Section 2 is hands-on: phone screens you tap or
-swipe, played once by themselves, and the real app with sample numbers in a full-screen phone.
+Header: English, العربية, Privacy policy, Get RAFIQ. Nothing else.
+Three full-screen sections that snap into place:
+ 1 What it is (OOS black): one short headline, three traits, three phones.
+ 2 What you get (RAFIQ cream): phone screens play by themselves with a tapping-finger hint; a tap opens the
+   real app over the whole screen and its tour starts by itself; the tour as a PDF (pdf/), offered after you close it.
+ 3 How to start (deep blue): the setup video pops up and plays once (muted, tap for sound), then a big play button,
+   Get my own RAFIQ, and the six steps as plain lists.
 Looks: home.css. Motion: home.js. Run:  python3 guide/build.py"""
 import hashlib, pathlib, re
 HERE = pathlib.Path(__file__).parent
@@ -24,63 +27,57 @@ ICON = {
  'note': '<svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>',
  'bolt': '<svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg>',
  'paste': '<svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5V3.5h5v1M9 11h6M12 8v6"/></svg>',
+ 'pdf': '<svg viewBox="0 0 24 24"><path d="M13.5 3.5H7A2.5 2.5 0 004.5 6v12A2.5 2.5 0 007 20.5h10a2.5 2.5 0 002.5-2.5V9.5z"/><path d="M13.5 3.5v6h6M12 12.5v5M9.5 15l2.5 2.5 2.5-2.5"/></svg>',
+ 'play': '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
  'hand': '<svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v2m0-1a1.5 1.5 0 013 0v4.5c0 3.6-2.4 6.5-6 6.5-2.4 0-3.8-1-5-2.8L5 15.5a1.4 1.4 0 012.2-1.7L9 15.5"/></svg>',
 }
+
+FINGER = ('<svg class="fg" viewBox="0 0 48 56" aria-hidden="true"><path d="M17 27V9.5a3.5 3.5 0 017 0V23v-3.2a3.5 3.5 0 017 0V24v-2.2a3.5 3.5 0 017 0V25.5v-.8a3.3 3.3 0 016.6 0V36c0 9-6 16-14.6 16-6 0-9.7-2.6-12.8-7L9 36.2a3.6 3.6 0 015.6-4.5z"/></svg>')
 
 T = {
 'en': dict(
   lang='en', dir='ltr', priv='../privacy/',
-  title='RAFIQ · Your free money coach',
-  desc='RAFIQ is a free money coach on your phone. A safe amount to spend each day, and a plan for bills, debts and payday.',
-  langs=('English', 'العربية'), privacy='Privacy policy', privS='Privacy', open='Open RAFIQ', openS='Open', by='by OOS',
-  l1='What it is', h1='More than a number. A money coach.',
-  lead='See what you can spend today. Plan your bills, debts and payday.',
-  slogan='Free. Smart. Private.',
-  feats=[('free', 'Free', 'No sign-up'), ('smart', 'Smart', 'Score and tips'), ('lock', 'Private', 'Only on your phone')],
-  cta='Get started', more='See what you get',
+  title='RAFIQ · One number a day, and a coach for the rest',
+  desc='RAFIQ is a free money coach on your phone. One safe number to spend each day, smart next steps, and a ready prompt for any AI.',
+  langs=('English', 'العربية'), privacy='Privacy policy', privS='Privacy', open='Get RAFIQ', openS='Get it', by='by OOS',
+  l1='What it is', h1='One number a day.', kick='Smart next steps. A ready prompt for any AI.',
+  feats=[('free', 'Free', 'No sign-up'), ('smart', 'Smart', 'Tips and AI prompts'), ('lock', 'Private', 'Stays on your phone')],
+  more='See what you get',
   l2='What you get', h2='Your money, clear at a glance.',
   tabs=[('today', 'Today', 'What you can spend today.'), ('plan', 'Plan', 'Where your salary goes.'),
         ('debts', 'Debts', 'Your debt-free date.'), ('coach', 'Coach', 'Your money score and tips.')],
-  hint='These are pictures. Tap the phone to use the real app.', live='Try the real app', badge='Tap to try it live', back='Back to screens',
-  liveNote='Sample numbers. Tap anything.', tour='Show me around', close='Close',
-  start='Start in 2 minutes',
-  steps=[('safari', 'Open in Safari'), ('share', 'Share, then Add to Home Screen'), ('spark', 'Open RAFIQ, set up')],
-  l3='Works with your iPhone', h3='Apple Pay, logged for you.',
-  sub='Set up one iPhone Shortcut. Each Apple Pay payment lands in a note. Paste it into RAFIQ once a day. No typing.',
-  sc=[('bolt', 'Shortcuts app', 'Automation, +, Transaction. Pick your cards. Run Immediately.'),
-      ('note', 'Append to Note', 'Note name: RAFIQ inbox. Text: Merchant, Amount, Date.'),
-      ('paste', 'Paste in RAFIQ', '+, Apple Pay import, Paste. Repeats are skipped.')],
-  noteT='RAFIQ inbox', noteRows=[('Carrefour', '12.50'), ('Zain', '5.00'), ('Costa', '3.25')], added='3 payments added',
-  scNote='Needs iOS 17 or later. Full steps in the app: My data, Log Apple Pay automatically.',
-  android='Android: Chrome menu ⋮, then Add to Home screen.',
-  vidT='Watch how to set it up', vidS='Home Screen, setup, Apple Pay', vidA='Play the setup video', legal='RAFIQ helps you plan. It is not financial advice.'),
+  badge='Tap to try it live', live='Try the real app, with a guided tour', close='Close',
+  pdf='The tour as a PDF', pdfS='17 steps, 7 pages', pdfAsk='Want the tour as a PDF?',
+  l3='How to start', h3='Set it up once.',
+  startT='Start in 2 minutes',
+  steps=['Open the link in Safari', 'Share, then Add to Home Screen', 'Open RAFIQ and answer 3 questions'],
+  payT='Apple Pay, logged for you',
+  pay=['Shortcuts: Automation, Transaction', 'Add Append to Note: RAFIQ inbox', 'Paste it in RAFIQ once a day'],
+  scNote='Apple Pay logging needs iOS 17 or later. Android: Chrome menu ⋮, Add to Home screen.',
+  get='Get my own RAFIQ', sound='Tap for sound',
+  vidT='Watch how to set it up', vidA='Play the setup video', legal='RAFIQ helps you plan. It is not financial advice.'),
 
 'ar': dict(
   lang='ar', dir='rtl', priv='../privacy/ar.html',
-  title='RAFIQ · مدرّبكم المالي المجاني',
-  desc='RAFIQ مدرّب مصاري مجاني على تلفونكم. مبلغ آمن تصرفوه كل يوم، وخطة للفواتير والديون والراتب.',
-  langs=('English', 'العربية'), privacy='سياسة الخصوصية', privS='الخصوصية', open='افتحوا RAFIQ', openS='افتحوا', by='من OOS',
-  l1='شو هو', h1='أكثر من رقم. مدرّب مصاري.',
-  lead='اعرفوا قديش بتقدروا تصرفوا اليوم. وخطّطوا لفواتيركم وديونكم وراتبكم.',
-  slogan='مجاني. ذكي. خاص.',
-  feats=[('free', 'مجاني', 'بدون تسجيل'), ('smart', 'ذكي', 'علامة ونصايح'), ('lock', 'خاص', 'بيضل على تلفونكم')],
-  cta='بلّشوا هلأ', more='شوفوا شو بتاخدوا',
+  title='RAFIQ · رقم واحد كل يوم، ومدرّب للباقي',
+  desc='RAFIQ مدرّب مصاري مجاني على تلفونكم. رقم واحد آمن تصرفوه كل يوم، خطوات ذكية، وبرومبت جاهز لأي ذكاء اصطناعي.',
+  langs=('English', 'العربية'), privacy='سياسة الخصوصية', privS='الخصوصية', open='خدوا RAFIQ', openS='خدوه', by='من OOS',
+  l1='شو هو', h1='رقم واحد كل يوم.', kick='خطوات ذكية، وبرومبت جاهز لأي ذكاء اصطناعي.',
+  feats=[('free', 'مجاني', 'بدون تسجيل'), ('smart', 'ذكي', 'نصايح وبرومبت للـ AI'), ('lock', 'خاص', 'بيضل على تلفونكم')],
+  more='شوفوا شو بتاخدوا',
   l2='شو بتاخدوا', h2='مصاريكم واضحة من أول نظرة.',
   tabs=[('today', 'Today', 'قديش بتقدروا تصرفوا اليوم.'), ('plan', 'Plan', 'وين بيروح راتبكم.'),
         ('debts', 'Debts', 'إمتى بتخلصوا ديونكم.'), ('coach', 'Coach', 'علامة مصاريكم ونصايح.')],
-  hint='هدول صور. اضغطوا على التلفون وجرّبوا التطبيق الحقيقي.', live='جرّبوا التطبيق الحقيقي', badge='اضغطوا وجرّبوه مباشر', back='ارجعوا للشاشات',
-  liveNote='أرقام تجريبية. اضغطوا على أي اشي.', tour='خدوني بجولة', close='سكّروا',
-  start='جاهز بدقيقتين',
-  steps=[('safari', 'افتحوه على Safari'), ('share', 'مشاركة، وبعدين Add to Home Screen'), ('spark', 'افتحوا RAFIQ وجهّزوه')],
-  l3='بيشتغل مع الآيفون', h3='Apple Pay بيتسجّل لحاله.',
-  sub='جهّزوا اختصار واحد على الآيفون. كل دفعة Apple Pay بتنكتب بملاحظة. الصقوها بـ RAFIQ مرة باليوم. بدون كتابة.',
-  sc=[('bolt', 'تطبيق Shortcuts', 'Automation، +، Transaction. اختاروا بطاقاتكم، و Run Immediately.'),
-      ('note', 'Append to Note', 'اسم الملاحظة: RAFIQ inbox. النص: المحل، المبلغ، التاريخ.'),
-      ('paste', 'الصقوا بـ RAFIQ', '+، Apple Pay import، Paste. المكرر بيتجاهله.')],
-  noteT='RAFIQ inbox', noteRows=[('Carrefour', '12.50'), ('Zain', '5.00'), ('Costa', '3.25')], added='انضافت 3 دفعات',
-  scNote='بدها iOS 17 أو أحدث. الخطوات كاملة جوّا التطبيق: My data، Log Apple Pay automatically.',
-  android='أندرويد: قائمة Chrome ⋮، وبعدين Add to Home screen.',
-  vidT='شوفوا كيف تجهّزوه', vidS='الشاشة الرئيسية، التجهيز، Apple Pay', vidA='شغّلوا فيديو التجهيز', legal='RAFIQ بيساعدكم تخطّطوا. مش نصيحة مالية.'),
+  badge='اضغطوا وجرّبوه مباشر', live='جرّبوا التطبيق الحقيقي مع جولة', close='سكّروا',
+  pdf='الجولة كملف PDF', pdfS='17 خطوة، 7 صفحات', pdfAsk='بدكم الجولة كملف PDF؟',
+  l3='كيف تبلّشوا', h3='جهّزوه مرة وحدة.',
+  startT='جاهز بدقيقتين',
+  steps=['افتحوا الرابط على Safari', 'مشاركة، وبعدين Add to Home Screen', 'افتحوا RAFIQ وجاوبوا 3 أسئلة'],
+  payT='Apple Pay بيتسجّل لحاله',
+  pay=['افتحوا Shortcuts، وبعدين Automation و Transaction', 'أضيفوا Append to Note على RAFIQ inbox', 'الصقوها بـ RAFIQ مرة باليوم'],
+  scNote='تسجيل Apple Pay بدّه iOS 17 أو أحدث. أندرويد: قائمة Chrome ⋮، و Add to Home screen.',
+  get='بدّي RAFIQ تبعي', sound='اضغطوا للصوت',
+  vidT='شوفوا كيف تجهّزوه', vidA='شغّلوا فيديو التجهيز', legal='RAFIQ بيساعدكم تخطّطوا. مش نصيحة مالية.'),
 }
 
 
@@ -102,17 +99,17 @@ def page(t):
     ph = lambda img, cls: f'<figure class="ph {cls}"><img src="img/{img}.jpg?v={V('img/'+img+'.jpg')}" alt="" width="780" height="1688" decoding="async"></figure>'
     lab = lambda n, s: f'<p class="lab rv"><span class="n" dir="ltr">0{n}</span>{s}</p>'
 
-    feats = ''.join(f'<li class="rv" style="--d:{k+4}"><span class="ic">{ICON[i]}</span><b>{h}</b><span>{s}</span></li>'
-                    for k, (i, h, s) in enumerate(t['feats']))
+    feats = ''.join(f'<li class="rv" style="--d:{k+3}"><span class="ic">{ICON[i]}</span><b>{h}</b><span>{x}</span></li>'
+                    for k, (i, h, x) in enumerate(t['feats']))
     tabs = ''.join(f'<button class="tab" type="button" role="tab" data-i="{k}" aria-selected="{str(k == 0).lower()}">'
                    f'<b dir="ltr">{n}</b><i class="fill"></i></button>' for k, (_, n, _d) in enumerate(t['tabs']))
     descs = ''.join(f'<p class="desc{" on" if k == 0 else ""}" data-i="{k}">{d}</p>' for k, (_, _n, d) in enumerate(t['tabs']))
     screens = ''.join(f'<img class="scr{" on" if k == 0 else ""}" data-i="{k}" src="img/{img}.jpg?v={V('img/'+img+'.jpg')}" alt="RAFIQ {n}" width="780" height="1688" loading="lazy" decoding="async">'
                       for k, (img, n, _d) in enumerate(t['tabs']))
-    steps = ''.join(f'<li><span class="sn" dir="ltr">{k+1}</span><span class="ic">{ICON[i]}</span><p>{x}</p></li>'
-                    for k, (i, x) in enumerate(t['steps']))
-    sc = ''.join(f'<li class="rv" style="--d:{k+3}"><span class="sn" dir="ltr">{k+1}</span><span class="ic">{ICON[i]}</span><b>{h}</b><p>{x}</p></li>'
-                 for k, (i, h, x) in enumerate(t['sc']))
+    ol = lambda xs: ''.join(f'<li><span class="sn" dir="ltr">{k+1}</span><span>{x}</span></li>' for k, x in enumerate(xs))
+    pdf = f'pdf/rafiq-tour-{me}.pdf'
+    pdfv = V(pdf) if (HERE / pdf).exists() else '0'
+    vid = f'video/setup-{me}'
 
     head = f'''<!DOCTYPE html>
 <html lang="{t['lang']}" dir="{t['dir']}">
@@ -151,13 +148,11 @@ def page(t):
     <div class="tx">
       {lab(1, t['l1'])}
       <h1 class="rv" style="--d:1">{dot(t['h1'])}</h1>
-      <p class="lead rv" style="--d:2">{t['lead']}</p>
-      <p class="slogan rv" style="--d:3">{t['slogan'].replace('.', '<i>.</i>')}</p>
+      <p class="kick rv" style="--d:2">{t['kick']}</p>
       <ul class="feats">{feats}</ul>
-      <p class="ctas rv" style="--d:7"><a class="btn lt" href="{APP}">{t['cta']}{arw}</a><a class="txt" href="#get">{t['more']}<span class="dn" aria-hidden="true">{ICON['down']}</span></a></p>
-      <div class="start rv" style="--d:8"><p class="stl">{t['start']}</p><ol class="steps">{steps}</ol></div>
     </div>
     <div class="fan" aria-hidden="true"><i class="glow"></i>{ph('plan', 'f1')}{ph('today', 'f2')}{ph('coach', 'f3')}</div>
+    <a class="cue" href="#get" aria-label="{t['more']}"><span>{ICON['down']}</span></a>
   </div>
 </section>
 
@@ -168,11 +163,11 @@ def page(t):
       <h2 class="rv" style="--d:1">{dot(t['h2'])}</h2>
       <div class="tabs rv" style="--d:2" role="tablist">{tabs}</div>
       <div class="descs rv" style="--d:3">{descs}</div>
-      <p class="lv rv" style="--d:4"><button class="live" type="button"><span class="dotl"></span>{t['live']}{arw}</button></p>
-      <p class="hint rv" style="--d:5"><span class="ic">{ICON['hand']}</span>{t['hint']}</p>
+      <p class="pdfw rv" style="--d:4"><a class="pdf" href="{pdf}?v={pdfv}" download><span class="ic">{ICON['pdf']}</span><span class="pt"><b>{t['pdf']}</b><small>{t['pdfS']}</small></span></a><span class="ask" aria-hidden="true">{t['pdfAsk']}</span>{FINGER}</p>
     </div>
     <div class="stage rv" style="--d:1">
       <div class="ph3" role="button" tabindex="0" aria-label="{t['live']}"><div class="scrn">{screens}</div><span class="tryb" aria-hidden="true"><span class="dotl"></span>{t['badge']}</span></div>
+      <span class="tapfx" aria-hidden="true"><i class="rp"></i>{FINGER}</span>
       <div class="shadow" aria-hidden="true"></div>
     </div>
   </div>
@@ -183,18 +178,16 @@ def page(t):
     <div class="tx">
       {lab(3, t['l3'])}
       <h2 class="rv" style="--d:1">{dot(t['h3'])}</h2>
-      <p class="sub rv" style="--d:2">{t['sub']}</p>
-      <ol class="sc">{sc}</ol>
-      <p class="andr rv" style="--d:6">{t['scNote']}</p>
+      <div class="how">
+        <div class="hw rv" style="--d:3"><p class="ht">{t['startT']}</p><ol>{ol(t['steps'])}</ol></div>
+        <div class="hw rv" style="--d:4"><p class="ht">{t['payT']}</p><ol>{ol(t['pay'])}</ol></div>
+      </div>
+      <p class="andr rv" style="--d:5">{t['scNote']}</p>
     </div>
     <div class="flow rv" style="--d:2">
-      <button class="vc" type="button" aria-label="{t['vidA']}">
-        <img src="video/setup-{me}.jpg?v={V('video/setup-'+me+'.jpg')}" alt="" width="540" height="960" loading="lazy" decoding="async">
-        <span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="vd" dir="ltr">0:33</span>
-        <span class="vl"><b>{t['vidT']}</b><span>{t['vidS']}</span></span>
-      </button>
-      <a class="btn ink open" href="{APP}">{t['open']}{arw}</a>
+      <button class="vbig" type="button" aria-label="{t['vidA']}"><span class="vp">{ICON['play']}</span></button>
+      <p class="vt">{t['vidT']} <span dir="ltr">0:33</span></p>
+      <a class="btn get" href="{APP}">{t['get']}{arw}</a>
     </div>
     <footer class="foot"><img src="img/logo-white.png" alt="OOS" width="74" height="20"><p>{t['legal']}</p></footer>
   </div>
@@ -202,16 +195,13 @@ def page(t):
 </main>
 
 <div class="sheet" role="dialog" aria-modal="true" aria-label="RAFIQ" hidden>
-  <div class="sh-bar">
-    <button class="tour" type="button">{t['tour']}</button>
-    <p class="lnote">{t['liveNote']}</p>
-    <button class="x" type="button" aria-label="{t['close']}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <div class="sh-ph"><div class="ph4"><div class="scrn"><img class="ph-bg" src="img/today.jpg?v={V('img/today.jpg')}" alt="" width="780" height="1688"><div class="lvbox"></div><i class="spin" aria-hidden="true"></i></div></div></div>
+  <div class="lvbox"></div><i class="spin" aria-hidden="true"></i>
+  <button class="x lx" type="button" aria-label="{t['close']}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
 <div class="vs" role="dialog" aria-modal="true" aria-label="{t['vidT']}" hidden>
-  <video playsinline controls preload="none" data-src="video/setup-{me}.mp4?v={V('video/setup-'+me+'.mp4')}" poster="video/setup-{me}.jpg?v={V('video/setup-'+me+'.jpg')}"></video>
+  <video playsinline preload="none" data-src="{vid}.mp4?v={V(vid+'.mp4')}" poster="{vid}.jpg?v={V(vid+'.jpg')}"></video>
+  <button class="snd" type="button"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>{t['sound']}</button>
   <button class="x vx" type="button" aria-label="{t['close']}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
@@ -222,8 +212,8 @@ def page(t):
 </html>
 '''
     if ar:  # English app words inside Arabic text: keep them whole and in the right order
-        for w in ['Add to Home Screen', 'Add to Home screen', 'Set up in 2 minutes', 'Log Apple Pay automatically', 'Apple Pay import', 'Append to Note', 'RAFIQ inbox', 'Run Immediately', 'Transaction', 'Automation', 'Shortcuts', 'My data', 'Apple Pay', 'iOS 17', 'Paste', 'Safari', 'Chrome', 'RAFIQ']:
-            body = re.sub(rf'(?<=[\s،(>])({re.escape(w)})(?=[\s.،<)])', r'<span class="lat" dir="ltr">\1</span>', body)
+        for w in ['AI', 'PDF', 'Add to Home Screen', 'Add to Home screen', 'Set up in 2 minutes', 'Log Apple Pay automatically', 'Apple Pay import', 'Append to Note', 'RAFIQ inbox', 'Run Immediately', 'Transaction', 'Automation', 'Shortcuts', 'My data', 'Apple Pay', 'iOS 17', 'Paste', 'Safari', 'Chrome', 'RAFIQ']:
+            body = re.sub(rf'(?<!"ltr">)(?<=[\s،(>])({re.escape(w)})(?=[\s.،<)])', r'<span class="lat" dir="ltr">\1</span>', body)
     return head + body
 
 

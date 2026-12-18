@@ -306,7 +306,7 @@ input,textarea,pre,.prompt{-webkit-user-select:text;user-select:text}
 <div class="sheet hidden" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const VERSION='2026.12.17-4';
+const VERSION='2026.12.18-1';
 'use strict';
 /* ===== RAFIQ core: storage, dates, numbers, money rules =====
    Keys: rafiq.v7 (data), rafiq.meta7 (UI state), rafiq.theme
@@ -692,7 +692,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefer
 let sheetOnClose=null,sheetGen=0;
 function openSheet(title,html,mount,onClose){
   const sh=$('#sheet'),sc=$('#scrim');sheetGen++;
-  sh.innerHTML='<div class="grab"></div><div class="sheetHead"><h2>'+esc(title)+'<span class="goldc">.</span></h2><button class="x" data-act="closeSheet" aria-label="Close">'+IC.x+'</button></div><div id="sheetBody">'+html+'</div>';
+  const q=/[?!]$/.test(title),tt=q?title.slice(0,-1):title,te=q?title.slice(-1):'.';
+  sh.innerHTML='<div class="grab"></div><div class="sheetHead"><h2>'+esc(tt)+'<span class="goldc">'+te+'</span></h2><button class="x" data-act="closeSheet" aria-label="Close">'+IC.x+'</button></div><div id="sheetBody">'+html+'</div>';
   sc.classList.remove('hidden');sh.classList.remove('hidden');sh.scrollTop=0;
   requestAnimationFrame(()=>{sc.classList.add('show');sh.classList.add('show')});
   sheetOnClose=onClose||null;if(mount)mount(sh);
