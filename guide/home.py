@@ -79,7 +79,7 @@ def dot(s):
 def page(t):
     ar = t['lang'] == 'ar'
     me = t['lang']
-    redirect = ("if(s==='en')location.replace('index.html');" if ar
+    redirect = ("" if ar
                 else "if(s==='ar'||(!s&&/^ar/i.test(navigator.language||'')))location.replace('ar.html');")
     arw = f'<span class="arw" aria-hidden="true">{ICON["arrow"]}</span>'
     cur = ' aria-current="page"'
