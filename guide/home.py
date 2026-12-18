@@ -1,102 +1,84 @@
-"""The guide's home page: guide/index.html (EN) and guide/ar.html (AR).
-RAFIQ as your money coach, shown more than told: phone mockups, numbered sections,
-a "you are here" bar under the header, and gentle 3D reveals as each section comes in.
-The header always shows English, العربية, Privacy policy and Open RAFIQ. No menu.
-Looks: home.css. Motion: home.js (the page reads fine without it).
-Built by build.py, which passes its copy (C) for the extras and links."""
+"""The RAFIQ guide: one landing page, guide/index.html (EN) and guide/ar.html (AR).
+Header: English, العربية, Privacy policy, Open RAFIQ. Nothing else.
+Three sections: 1 What it is (white), 2 What you get (blue), 3 How to start (yellow).
+Section 2 is hands-on: phone screens you tap or swipe, the real app with sample numbers,
+and a small calculator. Each plays once by itself the first time it comes into view.
+Looks: home.css. Motion: home.js. Run:  python3 guide/build.py"""
 import hashlib, pathlib, re
 HERE = pathlib.Path(__file__).parent
 V = lambda f: hashlib.md5((HERE / f).read_bytes()).hexdigest()[:8]
+APP = '../next/'
+SITE = 'https://oshakkman.github.io/Rafiq-by-OOS/'
+FONTS = ('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600'
+         '&family=Alexandria:wght@600;700;800&display=swap')
+
+ICON = {
+ 'safari': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>',
+ 'share': '<svg viewBox="0 0 24 24"><path d="M8.5 9.5H6.5v11h11v-11h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/></svg>',
+ 'spark': '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+ 'arrow': '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ 'down': '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+ 'free': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>',
+ 'smart': '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg>',
+ 'lock': '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg>',
+ 'hand': '<svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v2m0-1a1.5 1.5 0 013 0v4.5c0 3.6-2.4 6.5-6 6.5-2.4 0-3.8-1-5-2.8L5 15.5a1.4 1.4 0 012.2-1.7L9 15.5"/></svg>',
+}
 
 T = {
 'en': dict(
-  title='RAFIQ · Your money coach',
-  desc='RAFIQ is a free money coach on your phone. It plans your salary, bills and debts, and tells you each day what you can safely spend.',
-  langs=('English', 'العربية'), privacy='Privacy policy', open='Open RAFIQ', by='by OOS', here='You are here',
-  kicker='Free money coach app',
-  h1='Your money coach, in your pocket.',
-  lead='RAFIQ plans your salary, bills and debts, and tells you each day what you can safely spend.',
-  chips=['Free', 'No sign-up', 'Private', 'Works offline'],
-  seeHow='See how it works',
-  s1=('What it does', 'Four jobs. One coach.', 'Each screen answers one money question.'),
-  jobs=[('today', 'Today', 'What can I spend today?', 'Your safe amount for the day.'),
-        ('ahead', 'Ahead', 'Will I reach payday?', 'Your money for the next 45 days.'),
-        ('debts', 'Debts', 'When will I be debt-free?', 'Your date, and what paying extra changes.'),
-        ('coach', 'Coach', 'How am I doing?', 'Your money health, warnings and tips.')],
-  s2=('How it works', 'You type it in. RAFIQ does the maths.', None),
-  flow=[('wallet', 'You add', 'cash, salary, bills, debts'), ('shield', 'It sets aside', 'what is due before payday'), ('sun', 'You get', 'one safe number a day')],
-  bar=('Example', 'Cash now', 'Bills and debts', 'Regular costs', 'Free until payday', 'days to payday', 'a day'),
-  s3=('What you get', 'Less guessing. More control.', None),
-  stats=[('1', 'number to check each morning'), ('45', 'days of money seen ahead'), ('10s', 'to log a payment'), ('0', 'servers that see your numbers')],
-  plus='Also: savings for big yearly bills, iPhone reminders and backups.',
-  s4=('Get started', 'Ready in two minutes.', None),
-  start=[('safari', 'Open the link in Safari'), ('share', 'Tap Share, then Add to Home Screen'), ('spark', 'Tap “Set up in 2 minutes”')],
+  lang='en', dir='ltr', priv='../privacy/',
+  title='RAFIQ · Your free money coach',
+  desc='RAFIQ is a free money coach on your phone. A safe amount to spend each day, and a plan for bills, debts and payday.',
+  langs=('English', 'العربية'), privacy='Privacy policy', open='Open RAFIQ', by='by OOS',
+  l1='What it is', h1='More than a number. A money coach.',
+  lead='See what you can spend today. Plan your bills, debts and payday.',
+  slogan='Free. Smart. Private.',
+  feats=[('free', 'Free', 'No sign-up'), ('smart', 'Smart', 'Score and tips'), ('lock', 'Private', 'Stays on your phone')],
+  cta='Get started', more='See what you get',
+  l2='What you get', h2='Your money, clear at a glance.',
+  tabs=[('today', 'Today', 'What you can spend today.'), ('ahead', 'Ahead', 'Your next 45 days.'),
+        ('debts', 'Debts', 'Your debt-free date.'), ('coach', 'Coach', 'Your money score and tips.')],
+  hint='Tap a screen, or swipe.', live='Try it live', back='Back to screens',
+  liveNote='Sample numbers. Tap anything.', tour='Show me around',
+  cH='Try your number.', cl=('Cash now', 'Due before payday', 'Days to payday'),
+  per='JOD a day', cNote='RAFIQ works this out for you, every day.', drag='Drag me',
+  l3='How to start', h3='Ready in 2 minutes.',
+  steps=[('safari', 'Open the link in Safari'), ('share', 'Tap Share, then Add to Home Screen'), ('spark', 'Open RAFIQ, tap “Set up in 2 minutes”')],
   android='Android: Chrome menu ⋮, then Add to Home screen.',
-  readyH='Have these ready', ready=['Cash now', 'Salary and payday', 'Bills', 'Debts'],
-  qr='Scan with your phone',
-  s5=('Every day', 'Ten seconds a day.', None),
-  day=[('sun', 'Morning', 'Check your number'), ('plus', 'You pay', 'Tap + and save'), ('check', 'Spent nothing', 'Tap “Nothing”'), ('wallet', 'Payday', 'Tap “Got it”')],
-  s6=('Privacy', 'Your numbers stay on your phone.', None),
-  priv=['No account', 'No server', 'No tracking'],
-  privMore='Read the privacy policy',
-  s7=('Questions', 'Quick answers.', None),
-  faq=[('Is it free?', 'Yes.'),
-       ('Do I need an account?', 'No. No sign-up and no password.'),
-       ('Does it connect to my bank?', 'No. You type in the amounts yourself.'),
-       ('Does it need the internet?', 'Only the first time. Once it is on your Home Screen, it works offline.'),
-       ('Is it financial advice?', 'No. RAFIQ helps you plan. It is not financial advice.')],
-  endH='Meet your money coach.', endS='Free. Ready in two minutes.',
-  more=[('Full guide', 'Every screen and number, explained.'), ('Live demo', 'The real app with sample numbers.'), ('PDF guide', 'Download and print.')],
-  legal='RAFIQ helps you plan. It is not financial advice. Screens show sample numbers.'),
+  qr='Scan to open', legal='RAFIQ helps you plan. It is not financial advice.'),
 
 'ar': dict(
-  title='RAFIQ · مدرّبكم المالي',
-  desc='RAFIQ مدرّب مصاري مجاني على تلفونكم. بيخطط راتبكم وفواتيركم وديونكم، وبيحكيلكم كل يوم قديش بتقدروا تصرفوا وانتو مرتاحين.',
-  langs=('English', 'العربية'), privacy='سياسة الخصوصية', open='افتحوا RAFIQ', by='من OOS', here='انتو هون',
-  kicker='تطبيق مدرّب مصاري مجاني',
-  h1='مدرّبكم المالي، بجيبتكم.',
-  lead='RAFIQ بيخطط راتبكم وفواتيركم وديونكم، وبيحكيلكم كل يوم قديش بتقدروا تصرفوا وانتو مرتاحين.',
-  chips=['مجاني', 'بدون تسجيل', 'خاص', 'بيشتغل بدون إنترنت'],
-  seeHow='شوفوا كيف بيشتغل',
-  s1=('شو بيعمل', 'أربع شغلات. مدرّب واحد.', 'كل شاشة بتجاوب على سؤال مصاري.'),
-  jobs=[('today', 'Today', 'قديش بقدر أصرف اليوم؟', 'المبلغ الآمن لليوم.'),
-        ('ahead', 'Ahead', 'رح أوصل للراتب؟', 'مصاريكم لـ 45 يوم جايين.'),
-        ('debts', 'Debts', 'إمتى بخلص ديوني؟', 'التاريخ، وشو بيغيّر الدفع الزيادة.'),
-        ('coach', 'Coach', 'كيف وضعي؟', 'صحة مصاريكم، تنبيهات ونصايح.')],
-  s2=('كيف بيشتغل', 'انتو بتكتبوا، وهو بيحسب.', None),
-  flow=[('wallet', 'بتضيفوا', 'المصاري، الراتب، الفواتير، الديون'), ('shield', 'بيحجز', 'كل اللي مستحق قبل الراتب'), ('sun', 'بتاخدوا', 'رقم آمن واحد كل يوم')],
-  bar=('مثال', 'المصاري اللي معكم', 'فواتير وديون', 'مصاريف ثابتة', 'الحر لحد الراتب', 'يوم لحد الراتب', 'باليوم'),
-  s3=('شو بتستفيدوا', 'تخمين أقل. تحكّم أكثر.', None),
-  stats=[('1', 'رقم تشوفوه كل صبح'), ('45', 'يوم بتشوفوا مصاريكم فيها لقدّام'), ('10s', 'لتسجيل أي دفعة'), ('0', 'سيرفرات بتشوف أرقامكم')],
-  plus='وكمان: توفير للفواتير السنوية الكبيرة، تذكيرات على الآيفون، ونسخ احتياطية.',
-  s4=('بلّشوا', 'جاهز بدقيقتين.', None),
-  start=[('safari', 'افتحوا الرابط على Safari'), ('share', 'اضغطوا مشاركة، وبعدين Add to Home Screen'), ('spark', 'اضغطوا Set up in 2 minutes')],
+  lang='ar', dir='rtl', priv='../privacy/ar.html',
+  title='RAFIQ · مدرّبكم المالي المجاني',
+  desc='RAFIQ مدرّب مصاري مجاني على تلفونكم. مبلغ آمن تصرفوه كل يوم، وخطة للفواتير والديون والراتب.',
+  langs=('English', 'العربية'), privacy='سياسة الخصوصية', open='افتحوا RAFIQ', by='من OOS',
+  l1='شو هو', h1='أكثر من رقم. مدرّب مصاري.',
+  lead='اعرفوا قديش بتقدروا تصرفوا اليوم. وخطّطوا لفواتيركم وديونكم وراتبكم.',
+  slogan='مجاني. ذكي. خاص.',
+  feats=[('free', 'مجاني', 'بدون تسجيل'), ('smart', 'ذكي', 'علامة ونصايح'), ('lock', 'خاص', 'بيضل على تلفونكم')],
+  cta='بلّشوا هلأ', more='شوفوا شو بتاخدوا',
+  l2='شو بتاخدوا', h2='مصاريكم واضحة من أول نظرة.',
+  tabs=[('today', 'Today', 'قديش بتقدروا تصرفوا اليوم.'), ('ahead', 'Ahead', 'الـ 45 يوم الجايين.'),
+        ('debts', 'Debts', 'إمتى بتخلصوا ديونكم.'), ('coach', 'Coach', 'علامة مصاريكم ونصايح.')],
+  hint='اضغطوا على شاشة، أو اسحبوا.', live='جرّبوه مباشر', back='ارجعوا للشاشات',
+  liveNote='أرقام تجريبية. اضغطوا على أي اشي.', tour='خدوني بجولة',
+  cH='جرّبوا رقمكم.', cl=('المصاري اللي معكم', 'المستحق قبل الراتب', 'أيام لحد الراتب'),
+  per='دينار باليوم', cNote='RAFIQ بيحسبها عنكم كل يوم.', drag='اسحبوني',
+  l3='كيف تبلّشوا', h3='جاهز بدقيقتين.',
+  steps=[('safari', 'افتحوا الرابط على Safari'), ('share', 'اضغطوا مشاركة، وبعدين Add to Home Screen'), ('spark', 'افتحوا RAFIQ واضغطوا Set up in 2 minutes')],
   android='أندرويد: قائمة Chrome ⋮، وبعدين Add to Home screen.',
-  readyH='جهّزوا هدول', ready=['المصاري اللي معكم', 'الراتب ويومه', 'الفواتير', 'الديون'],
-  qr='امسحوا بالتلفون',
-  s5=('كل يوم', 'عشر ثواني باليوم.', None),
-  day=[('sun', 'الصبح', 'شوفوا رقمكم'), ('plus', 'لما تدفعوا', 'اضغطوا + واحفظوا'), ('check', 'ما صرفتوا اشي', 'اضغطوا Nothing'), ('wallet', 'يوم الراتب', 'اضغطوا Got it')],
-  s6=('الخصوصية', 'أرقامكم بتضل على تلفونكم.', None),
-  priv=['بدون حساب', 'بدون سيرفر', 'بدون تتبّع'],
-  privMore='اقرأوا سياسة الخصوصية',
-  s7=('أسئلة', 'أجوبة سريعة.', None),
-  faq=[('مجاني؟', 'آه.'),
-       ('بدي أعمل حساب؟', 'لا. ما في تسجيل وما في كلمة سر.'),
-       ('بيرتبط بالبنك؟', 'لا. انتو بتكتبوا المبالغ بإيدكم.'),
-       ('بدّه إنترنت؟', 'بس أول مرة. بعد ما تضيفوه للشاشة الرئيسية، بيشتغل بدون إنترنت.'),
-       ('هاي نصيحة مالية؟', 'لا. RAFIQ بيساعدكم تخططوا، ومش نصيحة مالية.')],
-  endH='تعرّفوا على مدرّبكم المالي.', endS='مجاني. جاهز بدقيقتين.',
-  more=[('الدليل الكامل', 'كل شاشة وكل رقم، مشروح.'), ('جرّبوا التطبيق', 'التطبيق الحقيقي بأرقام مثال.'), ('الدليل PDF', 'نزّلوه واطبعوه.')],
-  legal='RAFIQ بيساعدكم تخططوا، ومش نصيحة مالية. الأرقام بالصور مثال.'),
+  qr='امسحوا وافتحوا', legal='RAFIQ بيساعدكم تخطّطوا. مش نصيحة مالية.'),
 }
 
-IDS = ['does', 'how', 'get', 'start', 'daily', 'privacy', 'faq']
+
+def dot(s):
+    """Headlines end in a gold full stop."""
+    return s[:-1] + '<i>.</i>' if s.endswith('.') else s
 
 
-def page(c, ICON, dot, FONTS, APP, SITE):
-    t = T[c['lang']]; ar = c['lang'] == 'ar'
-    me = 'ar' if ar else 'en'
-    demo = 'overview-ar.html' if ar else 'overview.html'
+def page(t):
+    ar = t['lang'] == 'ar'
+    me = t['lang']
     redirect = ("if(s==='en')location.replace('index.html');" if ar
                 else "if(s==='ar'||(!s&&/^ar/i.test(navigator.language||'')))location.replace('ar.html');")
     arw = f'<span class="arw" aria-hidden="true">{ICON["arrow"]}</span>'
@@ -104,55 +86,24 @@ def page(c, ICON, dot, FONTS, APP, SITE):
     en_cur, ar_cur = ('', cur) if ar else (cur, '')
     lang_sw = (f'<a href="index.html" data-lang="en" hreflang="en" lang="en"{en_cur}>{t["langs"][0]}</a>'
                f'<a href="ar.html" data-lang="ar" hreflang="ar" lang="ar"{ar_cur}>{t["langs"][1]}</a>')
-    phone = lambda img, alt, cls='': f'<figure class="ph {cls}"><img src="img/{img}.jpg" alt="{alt}" width="780" height="1688" loading="lazy"></figure>'
+    ph = lambda img, cls: f'<figure class="ph {cls}"><img src="img/{img}.jpg" alt="" width="780" height="1688" decoding="async"></figure>'
+    lab = lambda n, s: f'<p class="lab rv"><span class="n" dir="ltr">0{n}</span>{s}</p>'
 
-    def head(k, s):
-        lab, h, sub = s
-        subp = f'<p class="sub">{sub}</p>' if sub else ''
-        return (f'<div class="bh rv"><p class="bn"><span class="num">0{k}</span><span class="lab">{lab}</span></p>'
-                f'<h2>{dot(h)}</h2>{subp}</div>')
+    feats = ''.join(f'<li class="rv" style="--d:{k+4}"><span class="ic">{ICON[i]}</span><b>{h}</b><span>{s}</span></li>'
+                    for k, (i, h, s) in enumerate(t['feats']))
+    tabs = ''.join(f'<button class="tab" type="button" role="tab" data-i="{k}" aria-selected="{str(k == 0).lower()}">'
+                   f'<b dir="ltr">{n}</b><i class="fill"></i></button>' for k, (_, n, _d) in enumerate(t['tabs']))
+    descs = ''.join(f'<p class="desc{" on" if k == 0 else ""}" data-i="{k}">{d}</p>' for k, (_, _n, d) in enumerate(t['tabs']))
+    screens = ''.join(f'<img class="scr{" on" if k == 0 else ""}" data-i="{k}" src="img/{img}.jpg" alt="RAFIQ {n}" width="780" height="1688" loading="lazy" decoding="async">'
+                      for k, (img, n, _d) in enumerate(t['tabs']))
+    steps = ''.join(f'<li class="rv" style="--d:{k+2}"><span class="sn" dir="ltr">{k+1}</span><span class="ic">{ICON[i]}</span><p>{x}</p></li>'
+                    for k, (i, x) in enumerate(t['steps']))
+    cl = t['cl']
+    sl = lambda k, mx, st, v: (f'<label class="sl"><span class="sk">{cl[k-1]}</span><output id="o{k}" dir="ltr">{v}</output>'
+                               f'<input type="range" id="i{k}" min="{1 if k == 3 else 0}" max="{mx}" step="{st}" value="{v}" dir="ltr"></label>')
 
-    def sec(k, s, body, cls=''):
-        return f'<section id="{IDS[k-1]}" class="blk {cls}" data-n="0{k}" data-t="{s[0]}"><div class="wrap">{head(k, s)}{body}</div></section>\n'
-
-    chips = ''.join(f'<li>{ICON["check"]}{x}</li>' for x in t['chips'])
-    jobs = ''.join(f'<li class="job rv" style="--d:{k}">{phone(img, "RAFIQ " + tg, "tilt")}'
-                   f'<div class="jt"><p class="tag" dir="ltr">{tg}</p><h3>{q}</h3><p>{d}</p></div></li>'
-                   for k, (img, tg, q, d) in enumerate(t['jobs']))
-    flow = ''.join(f'<li class="rv" style="--d:{k}"><span class="ic">{ICON[i]}</span><b>{h}</b><span>{p}</span></li>' for k, (i, h, p) in enumerate(t['flow']))
-    b = t['bar']
-    bar = (f'<div class="ex rv"><p class="tag">{b[0]}</p>'
-           f'<div class="sbar" aria-hidden="true"><i class="s1" style="flex:190">190</i><i class="s2" style="flex:20"></i><i class="s3" style="flex:210">210</i></div>'
-           f'<ul class="key"><li><i class="s0"></i>{b[1]} <b dir="ltr">420</b></li><li><i class="s1"></i>{b[2]} <b dir="ltr">190</b></li>'
-           f'<li><i class="s2"></i>{b[3]} <b dir="ltr">20</b></li><li><i class="s3"></i>{b[4]} <b dir="ltr">210</b></li></ul>'
-           f'<p class="eq"><span dir="ltr">210 ÷ 12</span> <span class="muted">{b[5]}</span> <span class="eqs">=</span> <b dir="ltr">17.5 JOD</b> <span class="muted">{b[6]}</span></p></div>')
-    stats = ''.join(f'<li class="rv" style="--d:{k}"><b dir="ltr">{n}</b><span>{x}</span></li>' for k, (n, x) in enumerate(t['stats']))
-    start = ''.join(f'<li class="rv" style="--d:{k}"><span class="sn">{k+1}</span><span class="ic">{ICON[i]}</span><p>{x}</p></li>' for k, (i, x) in enumerate(t['start']))
-    ready = ''.join(f'<li>{x}</li>' for x in t['ready'])
-    day = ''.join(f'<li class="rv" style="--d:{k}"><span class="ic">{ICON[i]}</span><b>{w}</b><span>{x}</span></li>' for k, (i, w, x) in enumerate(t['day']))
-    priv = ''.join(f'<li>{ICON["check"]}{x}</li>' for x in t['priv'])
-    extras = ''.join(f'<details><summary>{h}</summary><ol>{"".join(f"<li>{x}</li>" for x in st)}</ol><p class="note">{note}</p></details>'
-                     for h, st, note in c['ex'])
-    faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
-    more = ''.join(f'<li><a href="{u}"{" download" if u.endswith(".pdf") else ""}><b>{h}</b><span>{s}</span>{arw}</a></li>'
-                   for u, (h, s) in zip([c['file'], demo, c['pdf']], t['more']))
-
-    body = (
-      sec(1, t['s1'], f'<ul class="jobs">{jobs}</ul>')
-      + sec(2, t['s2'], f'<div class="how"><ol class="flow">{flow}</ol>{bar}</div>', 'alt')
-      + sec(3, t['s3'], f'<ul class="stats">{stats}</ul><p class="plus rv">{t["plus"]}</p>')
-      + sec(4, t['s4'], f'<div class="go"><ol class="startl">{start}</ol>'
-                        f'<figure class="qr rv"><img src="img/qr.svg" alt="" width="120" height="120"><figcaption>{t["qr"]}</figcaption></figure></div>'
-                        f'<p class="andr rv">{t["android"]}</p>'
-                        f'<div class="ready rv"><p class="tag">{t["readyH"]}</p><ul>{ready}</ul></div>', 'alt')
-      + sec(5, t['s5'], f'<div class="daily"><ol class="dayl">{day}</ol>{phone("add", "RAFIQ +", "tilt side rv")}</div>')
-      + sec(6, t['s6'], f'<div class="pv"><span class="lock rv" aria-hidden="true">{ICON["lock"]}</span><ul class="pchips rv">{priv}</ul>'
-                        f'<p class="rv"><a class="txt" href="{c["priv"]}">{t["privMore"]}{arw}</a></p></div>', 'dark')
-      + sec(7, t['s7'], f'<div class="acc">{faq}{extras}</div>')
-    )
-
-    html = f'''<!DOCTYPE html>
-<html lang="{c['lang']}" dir="{c['dir']}">
+    head = f'''<!DOCTYPE html>
+<html lang="{t['lang']}" dir="{t['dir']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -161,7 +112,7 @@ def page(c, ICON, dot, FONTS, APP, SITE):
 <meta property="og:title" content="{t['title']}">
 <meta property="og:description" content="{t['desc']}">
 <meta property="og:image" content="{SITE}guide/img/today.jpg">
-<meta name="theme-color" content="#F4F2ED">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="img/mark.png">
 <link rel="alternate" hreflang="en" href="{SITE}guide/"><link rel="alternate" hreflang="ar" href="{SITE}guide/ar.html">
 <script>try{{var s=localStorage.getItem('rafiq.lang');{redirect}}}catch(e){{}}document.documentElement.classList.add('js')</script>
@@ -169,62 +120,97 @@ def page(c, ICON, dot, FONTS, APP, SITE):
 <link href="{FONTS}" rel="stylesheet">
 <link rel="stylesheet" href="home.css?{V('home.css')}">
 </head>
-<body class="{me}">
+'''
+    body = f'''<body class="{me}">
 
-<header class="bar-top">
-  <div class="wrap bar-in">
-    <a class="brand" href="#top" aria-label="RAFIQ"><img src="img/mark.png" alt="" width="36" height="36"><span class="nm" dir="ltr">RAFIQ</span><span class="byo">{t['by']}</span></a>
-    <nav class="links">
-      <span class="lang">{lang_sw}</span>
-      <a class="priv" href="{c['priv']}">{t['privacy']}</a>
-      <a class="btn sm" href="{APP}">{t['open']}</a>
-    </nav>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#what" aria-label="RAFIQ"><img src="img/mark.png" alt="" width="30" height="30"><span class="nm" dir="ltr">RAFIQ</span><span class="byo">{t['by']}</span></a>
+    <span class="lang">{lang_sw}</span>
+    <a class="priv" href="{t['priv']}">{t['privacy']}</a>
+    <a class="btn sm" href="{APP}">{t['open']}</a>
   </div>
-  <div class="here" aria-hidden="true"><div class="wrap here-in"><span class="hk">{t['here']}</span><span class="hn"></span><span class="ht"></span></div><i class="pg"></i></div>
+  <i class="pg" aria-hidden="true"></i>
 </header>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hx">
-      <p class="kick">{t['kicker']}</p>
-      <h1>{dot(t['h1'])}</h1>
-      <p class="lead">{t['lead']}</p>
-      <ul class="chips">{chips}</ul>
-      <p class="ctas"><a class="btn" href="{APP}">{t['open']}{arw}</a><a class="btn ghost" href="#does">{t['seeHow']}</a></p>
+<main>
+<section id="what" class="s1">
+  <div class="wrap s1-in">
+    <div class="tx">
+      {lab(1, t['l1'])}
+      <h1 class="rv" style="--d:1">{dot(t['h1'])}</h1>
+      <p class="lead rv" style="--d:2">{t['lead']}</p>
+      <p class="slogan rv" style="--d:3">{t['slogan'].replace('.', '<i>.</i>')}</p>
+      <ul class="feats">{feats}</ul>
+      <p class="ctas rv" style="--d:7"><a class="btn" href="{APP}">{t['cta']}{arw}</a><a class="txt" href="#get">{t['more']}<span class="dn" aria-hidden="true">{ICON['down']}</span></a></p>
     </div>
-    <div class="fan" aria-hidden="true">{phone('ahead', '', 'f1')}{phone('today', '', 'f2')}{phone('coach', '', 'f3')}</div>
+    <div class="fan" aria-hidden="true">{ph('ahead', 'f1')}{ph('today', 'f2')}{ph('coach', 'f3')}</div>
   </div>
 </section>
-{body}
-<section class="end"><div class="wrap">
-  <img class="endmark rv" src="img/mark.png" alt="" width="72" height="72">
-  <h2 class="rv">{dot(t['endH'])}</h2><p class="rv">{t['endS']}</p>
-  <p class="ctas rv"><a class="btn gold" href="{APP}">{t['open']}{arw}</a></p>
-</div></section>
+
+<section id="get" class="s2">
+  <div class="wrap">
+    <div class="s2-top">
+      <div class="tx">
+        {lab(2, t['l2'])}
+        <h2 class="rv" style="--d:1">{dot(t['h2'])}</h2>
+        <div class="tabs rv" style="--d:2" role="tablist">{tabs}</div>
+        <div class="descs rv" style="--d:3">{descs}</div>
+        <p class="hint" aria-hidden="true"><span class="ic">{ICON['hand']}</span>{t['hint']}</p>
+        <p class="lv rv" style="--d:4"><button class="live" type="button" data-on="{t['live']}" data-off="{t['back']}"><span class="dotl"></span><span class="lt">{t['live']}</span></button><button class="tour" type="button">{t['tour']}</button></p>
+        <p class="lnote">{t['liveNote']}</p>
+      </div>
+      <div class="stage rv" style="--d:1">
+        <div class="ph3"><div class="scrn">{screens}<div class="lvbox"></div></div></div>
+        <div class="shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="calc rv">
+      <div class="ch"><h3>{dot(t['cH'])}</h3><p>{t['cNote']}</p></div>
+      <div class="cs">
+        {sl(1, 2000, 10, 420)}
+        {sl(2, 1000, 5, 190)}
+        {sl(3, 31, 1, 12)}
+        <span class="drag" aria-hidden="true"><span class="ic">{ICON['hand']}</span>{t['drag']}</span>
+      </div>
+      <div class="res"><b id="res" dir="ltr">19.1</b><span>{t['per']}</span><div class="days" id="days" aria-hidden="true"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="s3">
+  <div class="wrap">
+    {lab(3, t['l3'])}
+    <h2 class="rv" style="--d:1">{dot(t['h3'])}</h2>
+    <div class="go">
+      <ol class="steps">{steps}</ol>
+      <div class="qrc rv" style="--d:3">
+        <img src="img/qr.svg" alt="" width="128" height="128">
+        <p>{t['qr']}</p>
+        <a class="btn ink" href="{APP}">{t['open']}{arw}</a>
+      </div>
+    </div>
+    <p class="andr rv" style="--d:5">{t['android']}</p>
+    <footer class="foot"><img src="img/logo-black.png" alt="OOS" width="74" height="20"><p>{t['legal']}</p></footer>
+  </div>
+</section>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <ul class="more">{more}</ul>
-  <div class="fb">
-    <p class="made"><span>{c['by']}</span><img src="img/logo-black.png" alt="OOS" width="96" height="26"></p>
-    <p class="fl"><span class="lang">{lang_sw}</span><a href="{c['priv']}">{t['privacy']}</a></p>
-  </div>
-  <p class="legal">{t['legal']}</p>
-</div></footer>
 <script>try{{localStorage.setItem('rafiq.lang','{me}');document.querySelectorAll('[data-lang]').forEach(function(a){{a.addEventListener('click',function(){{localStorage.setItem('rafiq.lang',a.dataset.lang)}})}})}}catch(e){{}}</script>
+<script>window.RAFIQ_APP='{APP}'</script>
 <script src="home.js?{V('home.js')}" defer></script>
 </body>
 </html>
 '''
-    if ar:  # English app words inside Arabic: keep them whole and in the right order
-        html = re.sub(r'<b>([A-Za-z][^<]*)</b>', r'<b class="lat" dir="ltr">\1</b>', html)
-        for w in ['Add to Home Screen', 'Add to Home screen', 'Set up in 2 minutes', 'Safari', 'Chrome', 'Nothing', 'Got it']:
-            html = re.sub(rf'(?<=[\s،(])({re.escape(w)})(?=[\s.،<)])', r'<span class="lat" dir="ltr">\1</span>', html)
-    return html
+    if ar:  # English app words inside Arabic text: keep them whole and in the right order
+        for w in ['Add to Home Screen', 'Add to Home screen', 'Set up in 2 minutes', 'Safari', 'Chrome', 'RAFIQ']:
+            body = re.sub(rf'(?<=[\s،(>])({re.escape(w)})(?=[\s.،<)])', r'<span class="lat" dir="ltr">\1</span>', body)
+    return head + body
 
 
-def build(C, ICON, dot, FONTS, APP, SITE):
-    for c in C.values():
-        name = 'index.html' if c['lang'] == 'en' else 'ar.html'
-        (HERE / name).write_text(page(c, ICON, dot, FONTS, APP, SITE), encoding='utf-8')
+def build():
+    for t in T.values():
+        name = 'index.html' if t['lang'] == 'en' else 'ar.html'
+        (HERE / name).write_text(page(t), encoding='utf-8')
+    print('built index.html, ar.html')

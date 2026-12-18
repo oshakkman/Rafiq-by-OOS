@@ -5,8 +5,6 @@ A personal money coach that lives on your iPhone. It tells you how much you can 
 - **App:** https://oshakkman.github.io/Rafiq-by-OOS/ (opens `/next/`)
 - **Guide (EN):** https://oshakkman.github.io/Rafiq-by-OOS/guide/
 - **Guide (AR):** https://oshakkman.github.io/Rafiq-by-OOS/guide/ar.html
-- **Overview with live demo:** https://oshakkman.github.io/Rafiq-by-OOS/guide/overview.html
-- **Setup video (30 s):** `guide/video/setup-en.mp4`, `guide/video/setup-ar.mp4`
 - **Privacy:** https://oshakkman.github.io/Rafiq-by-OOS/privacy/
 - **OOS social pack:** `oos-social/` (posts, reels, long video, captions in `CAPTIONS.md`)
 
@@ -18,7 +16,7 @@ A personal money coach that lives on your iPhone. It tells you how much you can 
 | `next/index.html` | The whole app in one file: screens, maths, fonts, logo. |
 | `next/sw.js` | Lets the app work offline. Bump `CACHE` on every release. |
 | `next/manifest.webmanifest`, `next/icon-*.png` | Name and icons for "Add to Home Screen". |
-| `guide/` | The guide's home page (`index.html`, `ar.html`, made by `home.py`, looks in `home.css`, motion in `home.js`): RAFIQ as your money coach, told mostly with phone mockups and little text. Seven numbered sections (what it does, how it works, what you get, start, every day, privacy, questions), a "you are here" line under the header, and gentle 3D reveals that switch off when the device asks for less motion. The header always shows English, العربية, Privacy policy and Open RAFIQ. The overview page (EN `overview.html`, AR `overview-ar.html`), its look (`guide.css`), copy (`build.py`), screens (`img/`) and the 30-second setup videos (`video/`, made by `video.py`). The pages remember the chosen language, and the privacy page follows it. |
+| `guide/` | The guide: one landing page (`index.html`, `ar.html`), made by `home.py` (copy and layout; run `python3 guide/build.py`), looks in `home.css`, motion in `home.js`. Header: English, العربية, Privacy policy, Open RAFIQ, nothing else. Three sections: what it is (white), what you get (blue: a 3D phone you tap, swipe or tilt, the real app with sample numbers, and a small calculator, each playing once by itself the first time it is seen), how to start (yellow: three steps and a QR code). No footer links. Screens live in `img/`. `overview.html` and `full.html` (and their `-ar` pages) only forward old links to the guide. The page remembers the chosen language, and the privacy page follows it. |
 
 ## Where the data lives
 
