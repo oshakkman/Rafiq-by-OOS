@@ -54,8 +54,8 @@ h1 i,h2 i,h3 i,.slogan i{font-style:normal;color:var(--gold)}
 
 /* ---------- 1 · What it is (OOS black) ---------- */
 .s1{background:var(--ink)}
-.s1-in{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative}
-.s1 h1{font-size:clamp(30px,min(4.7vw,8vh),58px);line-height:1.05;white-space:nowrap}
+.s1-in{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center;position:relative}
+.s1 h1{font-size:clamp(30px,min(3.9vw,8vh),54px);position:relative;z-index:2;line-height:1.05;white-space:nowrap}
 .ar .s1 h1{line-height:1.25}
 .kick{font-size:clamp(16px,1.6vw,20px);line-height:1.4;color:rgba(255,255,255,.72);max-width:30ch;margin:14px 0 0}
 .kick b{color:#fff;font-weight:500}
