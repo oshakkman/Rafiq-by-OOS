@@ -68,8 +68,8 @@ h1{font-size:clamp(36px,5.4vw,64px);margin-bottom:18px}
 .fan{position:relative;height:560px;perspective:1600px;direction:ltr}
 .fan .ph{position:absolute;top:50%;left:50%;width:230px;transition:transform 1.2s var(--ease)}
 .fan .f2{z-index:2;transform:translate(-50%,-50%) translateZ(60px)}
-.fan .f1{transform:translate(-118%,-46%) rotateY(28deg) scale(.86)}
-.fan .f3{transform:translate(18%,-46%) rotateY(-28deg) scale(.86)}
+.fan .f1{transform:translate(-128%,-46%) rotateY(30deg) scale(.86)}
+.fan .f3{transform:translate(28%,-46%) rotateY(-30deg) scale(.86)}
 .js .fan:not(.in) .f1,.js .fan:not(.in) .f3{transform:translate(-50%,-46%) scale(.8)}
 
 /* sections: each a clear block with a big number */
@@ -111,7 +111,8 @@ h1{font-size:clamp(36px,5.4vw,64px);margin-bottom:18px}
 .key{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:15px;color:#d8d5cd}
 .key li{display:flex;align-items:center;gap:8px}
 .key i{width:12px;height:12px;border-radius:4px;flex:none}
-.key b{color:#fff;margin-inline-start:auto}
+.key b{color:#fff;margin-left:auto}
+.ar .key b{margin-left:0;margin-right:auto}
 .eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font-size:16px}
 .eq b{font:700 30px/1 'Unbounded',sans-serif;color:var(--gold)}
 .eq .muted,.eqs{color:#b9b6ae}
@@ -196,8 +197,8 @@ code{font-size:.9em;background:var(--soft);padding:1px 6px;border-radius:6px}
   .js .rv{opacity:1;transform:none;transition:none}
   .js .ph.side.rv{transform:rotateY(-16deg) rotateX(6deg)}
   .js .ar .ph.side.rv{transform:rotateY(16deg) rotateX(6deg)}
-  .js .fan:not(.in) .f1{transform:translate(-118%,-46%) rotateY(28deg) scale(.86)}
-  .js .fan:not(.in) .f3{transform:translate(18%,-46%) rotateY(-28deg) scale(.86)}
+  .js .fan:not(.in) .f1{transform:translate(-128%,-46%) rotateY(30deg) scale(.86)}
+  .js .fan:not(.in) .f3{transform:translate(28%,-46%) rotateY(-30deg) scale(.86)}
   .fan .ph,.job .ph,.here{transition:none}
 }
 
