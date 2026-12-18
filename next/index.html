@@ -1163,7 +1163,8 @@ function editReg(id){const r=S.regular.find(x=>x.id===id)||{};const isNew=!r.id;
   })}
 function editSalary(){openSheet('salary',fNum('eS1','Monthly salary (JOD)',S.profile.salary)+fNum('eS2','Payday, day of month (empty if it changes)',S.profile.payday||'','e.g. 25')+'<button class="btn gold block" id="eS">Save</button>',sh=>{
   $('#eS',sh).onclick=()=>{const s=nval('eS1'),p=val('eS2')===''?0:Math.round(nval('eS2'));if(!(s>=0))return bad('eS1','Enter the salary.');if(p!==0&&!(p>=1&&p<=31))return bad('eS2','Day 1 to 31, or empty.');
-    closeSheet();act('Salary saved',()=>{S.profile.salary=r2(s);S.profile.payday=p;S.profile.u=Date.now()})}})}
+    const lp=(!p&&!isFlex())?compute().lastPay:null;
+    closeSheet();act('Salary saved',()=>{if(lp&&!(S.profile.lastPayDate>lp))S.profile.lastPayDate=lp;S.profile.salary=r2(s);S.profile.payday=p;S.profile.u=Date.now()})}})}
 function openShortcut(){closeSheetIfOpen();setTimeout(()=>openSheet('apple pay, automatically',
   '<p class="sentence" style="margin:0 0 12px">Your iPhone can write every Apple Pay payment into a note for you. Paste the note into RAFIQ once a day. No typing.</p><ul class="list">'+
   [['Open Shortcuts','Automation tab, tap +, then Transaction.'],['Pick your cards','Choose Run Immediately, then Next.'],['Add “Append to Note”','Make a note called RAFIQ inbox.'],['Set the text','Merchant · Amount · Current Date. Tap Done.'],['Paste into RAFIQ','Tap +, Apple Pay import, Paste. Repeats are skipped.']]
