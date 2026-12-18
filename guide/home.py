@@ -3,7 +3,7 @@ A plain app guide in simple words: what RAFIQ is, what it does, how it works, wh
 then how to start, daily use, the four screens, extras, privacy and common questions.
 Everything shows at once. No menu, no scroll effects. Looks: home.css.
 Built by build.py, which passes its copy (C) for the setup steps, screens, extras and links."""
-import hashlib, pathlib
+import hashlib, pathlib, re
 HERE = pathlib.Path(__file__).parent
 V = lambda f: hashlib.md5((HERE / f).read_bytes()).hexdigest()[:8]
 
@@ -175,7 +175,7 @@ def page(c, ICON, dot, FONTS, APP, SITE):
                    for i, s, h, p in t['does'])
     how = ''.join(f'<li><span class="num">{k+1}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for k, (h, p) in enumerate(t['howSteps']))
     sumc = ' class="sum"'
-    rows = ''.join(f'<tr{sumc if k == 3 else ""}><th scope="row">{a}</th><td dir="ltr">{b}</td></tr>' for k, (a, b) in enumerate(t['exRows']))
+    rows = ''.join(f'<tr{sumc if k == 3 else ""}><th scope="row">{a}</th><td><span dir="ltr">{b}</span></td></tr>' for k, (a, b) in enumerate(t['exRows']))
     get = ''.join(f'<li>{ICON["check"]}<span>{x}</span></li>' for x in t['get'])
     inst = ''.join(f'<div class="dev"><h4>{d}</h4><ol>{"".join(f"<li>{x}</li>" for x in st)}</ol></div>' for d, st in t['inst'])
     ready = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in c['ready'])
@@ -194,7 +194,7 @@ def page(c, ICON, dot, FONTS, APP, SITE):
                    for u, (h, s) in zip(more_links, t['more']))
     x_out = t['exOut']
 
-    return f'''<!DOCTYPE html>
+    html = f'''<!DOCTYPE html>
 <html lang="{c['lang']}" dir="{c['dir']}">
 <head>
 <meta charset="utf-8">
@@ -216,8 +216,8 @@ def page(c, ICON, dot, FONTS, APP, SITE):
 
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="brand" href="#top" aria-label="RAFIQ"><img src="img/mark.png" alt="" width="36" height="36"><span class="nm" dir="ltr">RAFIQ</span><span class="byo" dir="ltr">{t['by']}</span></a>
-    <nav class="links" aria-label="{t['onPage']}">
+    <a class="brand" href="#top" aria-label="RAFIQ"><img src="img/mark.png" alt="" width="36" height="36"><span class="nm" dir="ltr">RAFIQ</span><span class="byo">{t['by']}</span></a>
+    <nav class="links">
       <span class="lang">{lang_sw}</span>
       <a class="priv" href="{c['priv']}">{t['privacy']}</a>
       <a class="btn sm" href="{APP}">{t['open']}</a>
@@ -316,6 +316,9 @@ def page(c, ICON, dot, FONTS, APP, SITE):
 </body>
 </html>
 '''
+    if ar:  # English app words inside Arabic: keep them whole and in the right order
+        html = re.sub(r'<b>([A-Za-z][^<]*)</b>', r'<b class="lat" dir="ltr">\1</b>', html)
+    return html
 
 
 def build(C, ICON, dot, FONTS, APP, SITE):
