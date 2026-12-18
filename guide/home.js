@@ -14,9 +14,9 @@
   rv.forEach(function (el) { io.observe(el); });
 
   /* the section whose body crosses the line just under the header is the one being viewed */
-  var blks = [].slice.call(d.querySelectorAll('.blk'));
+  var blks = [].slice.call(d.querySelectorAll('.blk')), bar = d.querySelector('.bar-top');
   function update() {
-    var line = 140, cur = null;
+    var line = bar.getBoundingClientRect().bottom + 30, cur = null;
     blks.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = b; });
     if (cur) { hn.textContent = cur.getAttribute('data-n'); ht.textContent = cur.getAttribute('data-t'); }
     here.classList.toggle('on', !!cur);
