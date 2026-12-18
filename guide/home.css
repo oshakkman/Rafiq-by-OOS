@@ -57,7 +57,7 @@ section{position:relative}
 .slogan{font:600 15px 'Unbounded',sans-serif;letter-spacing:-.01em;margin:22px 0 12px}
 .ar .slogan{font-size:18px}
 .feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:440px}
-.feats li{background:var(--soft);border-radius:16px;padding:12px 13px;display:grid;gap:1px;align-content:start}
+.feats li{background:var(--soft);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:1px}
 .feats .ic svg{width:22px;height:22px;color:var(--ocean);margin-bottom:6px}
 .feats b{font-size:14px;font-weight:600}
 .feats li>span:last-child{font-size:12px;color:var(--muted);line-height:1.35}

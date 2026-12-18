@@ -33,7 +33,7 @@ T = {
   l1='What it is', h1='More than a number. A money coach.',
   lead='See what you can spend today. Plan your bills, debts and payday.',
   slogan='Free. Smart. Private.',
-  feats=[('free', 'Free', 'No sign-up'), ('smart', 'Smart', 'Score and tips'), ('lock', 'Private', 'Stays on your phone')],
+  feats=[('free', 'Free', 'No sign-up'), ('smart', 'Smart', 'Score and tips'), ('lock', 'Private', 'Only on your phone')],
   cta='Get started', more='See what you get',
   l2='What you get', h2='Your money, clear at a glance.',
   tabs=[('today', 'Today', 'What you can spend today.'), ('ahead', 'Ahead', 'Your next 45 days.'),
