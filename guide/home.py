@@ -99,7 +99,7 @@ def page(t):
     en_cur, ar_cur = ('', cur) if ar else (cur, '')
     lang_sw = (f'<a href="index.html" data-lang="en" hreflang="en" lang="en"{en_cur}>{t["langs"][0]}</a>'
                f'<a href="ar.html" data-lang="ar" hreflang="ar" lang="ar"{ar_cur}>{t["langs"][1]}</a>')
-    ph = lambda img, cls: f'<figure class="ph {cls}"><img src="img/{img}.jpg" alt="" width="780" height="1688" decoding="async"></figure>'
+    ph = lambda img, cls: f'<figure class="ph {cls}"><img src="img/{img}.jpg?v={V('img/'+img+'.jpg')}" alt="" width="780" height="1688" decoding="async"></figure>'
     lab = lambda n, s: f'<p class="lab rv"><span class="n" dir="ltr">0{n}</span>{s}</p>'
 
     feats = ''.join(f'<li class="rv" style="--d:{k+4}"><span class="ic">{ICON[i]}</span><b>{h}</b><span>{s}</span></li>'
@@ -107,7 +107,7 @@ def page(t):
     tabs = ''.join(f'<button class="tab" type="button" role="tab" data-i="{k}" aria-selected="{str(k == 0).lower()}">'
                    f'<b dir="ltr">{n}</b><i class="fill"></i></button>' for k, (_, n, _d) in enumerate(t['tabs']))
     descs = ''.join(f'<p class="desc{" on" if k == 0 else ""}" data-i="{k}">{d}</p>' for k, (_, _n, d) in enumerate(t['tabs']))
-    screens = ''.join(f'<img class="scr{" on" if k == 0 else ""}" data-i="{k}" src="img/{img}.jpg" alt="RAFIQ {n}" width="780" height="1688" loading="lazy" decoding="async">'
+    screens = ''.join(f'<img class="scr{" on" if k == 0 else ""}" data-i="{k}" src="img/{img}.jpg?v={V('img/'+img+'.jpg')}" alt="RAFIQ {n}" width="780" height="1688" loading="lazy" decoding="async">'
                       for k, (img, n, _d) in enumerate(t['tabs']))
     steps = ''.join(f'<li><span class="sn" dir="ltr">{k+1}</span><span class="ic">{ICON[i]}</span><p>{x}</p></li>'
                     for k, (i, x) in enumerate(t['steps']))
@@ -205,7 +205,7 @@ def page(t):
     <p class="lnote">{t['liveNote']}</p>
     <button class="x" type="button" aria-label="{t['close']}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="sh-ph"><div class="ph4"><div class="scrn"><img class="ph-bg" src="img/today.jpg" alt="" width="780" height="1688"><div class="lvbox"></div><i class="spin" aria-hidden="true"></i></div></div></div>
+  <div class="sh-ph"><div class="ph4"><div class="scrn"><img class="ph-bg" src="img/today.jpg?v={V('img/today.jpg')}" alt="" width="780" height="1688"><div class="lvbox"></div><i class="spin" aria-hidden="true"></i></div></div></div>
 </div>
 
 <script>try{{localStorage.setItem('rafiq.lang','{me}');document.querySelectorAll('[data-lang]').forEach(function(a){{a.addEventListener('click',function(){{localStorage.setItem('rafiq.lang',a.dataset.lang)}})}})}}catch(e){{}}</script>
